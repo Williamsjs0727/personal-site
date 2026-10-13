@@ -5,14 +5,58 @@ import { fileURLToPath } from 'node:url';
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = resolve(siteRoot, 'dist');
 const runtimeFiles = [
-  'index.html',
-  'styles.css',
-  'editorial.css',
-  'script.js',
-  'immersive.css',
-  'immersive.js',
-  'experience-cmi.html',
-  'experience-cmi.js',
+  "index.html",
+  "experience.html",
+  "photography.html",
+  "field-notes.css",
+  "interior.css",
+  "field-notes.js",
+  "site-shell.js",
+  "gallery.js",
+  "experience-cmi.html"
+];
+const runtimeAssets = [
+  "assets/analytics-map.png",
+  "assets/arrow-down.svg",
+  "assets/arrow-up-right.svg",
+  "assets/close.svg",
+  "assets/columbia-wordmark-dark.svg",
+  "assets/columbia-wordmark-light.svg",
+  "assets/cormorant-400.ttf",
+  "assets/cormorant-500.ttf",
+  "assets/domie-cad.webp",
+  "assets/enino.png",
+  "assets/gallery-scene-dark.webp",
+  "assets/gallery-scene.webp",
+  "assets/manrope-400.ttf",
+  "assets/manrope-600.ttf",
+  "assets/menu.svg",
+  "assets/photo-01.webp",
+  "assets/photo-02.webp",
+  "assets/photo-03.webp",
+  "assets/photo-04.webp",
+  "assets/photo-05.webp",
+  "assets/photo-06.webp",
+  "assets/photo-07.webp",
+  "assets/photo-08.webp",
+  "assets/photo-09.webp",
+  "assets/photo-10.webp",
+  "assets/photo-11.webp",
+  "assets/photo-12.webp",
+  "assets/photo-13.webp",
+  "assets/photo-14.webp",
+  "assets/photo-15.webp",
+  "assets/photo-16.webp",
+  "assets/photo-17.webp",
+  "assets/photo-18.jpeg",
+  "assets/portrait-cutout.webp",
+  "assets/theme-dark.svg",
+  "assets/theme-light.svg",
+  "assets/theme-system.svg",
+  "assets/ucl-wordmark-dark.svg",
+  "assets/ucl-wordmark-light.svg",
+  "assets/wechat.jpg",
+  "assets/wechat_en.jpg"
 ];
 
 function insideSiteRoot(path) {
@@ -52,6 +96,7 @@ await assertRegularTree(resolve(siteRoot, 'assets'));
 await rm(outputRoot, { recursive: true, force: true });
 await mkdir(outputRoot, { recursive: true });
 await Promise.all(runtimeFiles.map(copyInput));
-await cp(resolve(siteRoot, 'assets'), resolve(outputRoot, 'assets'), { recursive: true, force: true, verbatimSymlinks: true });
+await mkdir(resolve(outputRoot, 'assets'), { recursive: true });
+await Promise.all(runtimeAssets.map(copyInput));
 
-console.log(`Built ${runtimeFiles.length} runtime files and assets/ into ${relative(siteRoot, outputRoot)}/`);
+console.log(`Built ${runtimeFiles.length} runtime files and ${runtimeAssets.length} assets into ${relative(siteRoot, outputRoot)}/`);

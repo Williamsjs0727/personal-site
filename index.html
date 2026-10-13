@@ -1,586 +1,103 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jingshan "William" Shi</title>
-    <meta name="description" content="Jingshan William Shi personal website: product management, operations, brand management, design, analytics, and photography.">
-    <meta property="og:title" content="Jingshan William Shi">
-    <meta property="og:description" content="Product, brand, operations, design, analytics, and photography portfolio.">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Jingshan William Shi">
-    <meta property="og:image" content="assets/og-home.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Jingshan William Shi portfolio portrait">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Jingshan William Shi">
-    <meta name="twitter:description" content="Product, brand, operations, design, analytics, and photography portfolio.">
-    <meta name="twitter:image" content="assets/og-home.webp">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f4ed">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12100d">
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="immersive.css?v=20261003-editorial">
-    <link rel="stylesheet" href="editorial.css?v=20261003-editorial">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Jingshan Shi",
-        "alternateName": "William Shi",
-        "alumniOf": [
-          { "@type": "CollegeOrUniversity", "name": "Columbia University" },
-          { "@type": "CollegeOrUniversity", "name": "University College London" }
-        ],
-        "worksFor": { "@type": "Organization", "name": "China Mobile International" },
-        "sameAs": [
-          "https://www.linkedin.com/in/jingshan-shi/",
-          "https://www.instagram.com/s_jingshan/"
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#introduction" data-story-copy-en="Skip to content" data-story-copy-zh="跳至正文">Skip to content</a>
-    <header class="site-header" data-header>
-      <a class="wordmark" href="#top" aria-label="Jingshan William Shi home">
-        <span>Jingshan</span>
-        <span>William Shi</span>
-      </a>
-      <button
-        class="nav-toggle"
-        data-nav-toggle
-        type="button"
-        aria-controls="site-navigation"
-        aria-expanded="false"
-      >
-        <span data-nav-toggle-label>Menu</span>
-      </button>
-      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="#introduction">Introduction</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#ucl">UCL</a>
-        <a href="#photography">Photography</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="header-contact" aria-label="Quick contact">
-        <a data-contact-key="linkedin" href="https://www.linkedin.com/in/jingshan-shi/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <button data-contact-key="wechat" data-wechat-open type="button">WeChat</button>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4ecde">
+  <title>William Shi — A Personal Space</title><link rel="icon" href="data:,">
+  <script>
+    (() => {
+      const legacy = {'#experience': ['experience.html', '#career'], '#photography': ['photography.html', '#frames']};
+      const route = legacy[location.hash];
+      if (!route) return;
+      const target = new URL(route[0], location.href);
+      target.search = location.search;
+      target.hash = route[1];
+      location.replace(target.href);
+    })();
+  </script>
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const saved = localStorage.getItem('field-notes-theme');
+        if (['system', 'light', 'dark'].includes(saved)) preference = saved;
+      } catch { /* Theme preference is optional. */ }
+      const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themePreference = preference;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171e18' : '#f4ecde';
+    })();
+  </script>
+  <link rel="preload" href="assets/cormorant-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/gallery-scene.webp" as="image">
+  <link rel="stylesheet" href="field-notes.css?v=gallery-20261013">
+  <meta name="description" content="Jingshan (William) Shi: product thinking, business perspective, selected projects and photography.">
+  <link rel="canonical" href="https://jingshan-shi.com/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="William Shi">
+  <meta property="og:title" content="William Shi — A Personal Space"><meta property="og:description" content="Jingshan (William) Shi: product thinking, business perspective, selected projects and photography.">
+  <meta property="og:url" content="https://jingshan-shi.com/"><meta property="og:image" content="https://jingshan-shi.com/assets/gallery-scene.webp">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#work" data-en="Skip to selected work" data-zh="跳至精选作品">Skip to selected work</a>
+<header class="masthead">
+  <a class="identity" href="#top" aria-label="Jingshan William Shi home"><span class="mark">W<span>.</span></span><span class="edition" data-en="A personal space" data-zh="一个人的观察与实践">A personal space</span></a>
+  <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+    <a href="#work" data-en="Work" data-zh="作品">Work</a><a href="#about" data-en="About" data-zh="关于">About</a><a href="#notes" data-en="Perspective" data-zh="视角">Perspective</a><a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
+  </nav>
+  <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
+</header>
+<main id="top">
+  <section class="gallery-journey" aria-label="An introduction to William's world">
+    <div class="gallery-viewport">
+      <div class="gallery-camera" aria-hidden="true"><img class="gallery-background gallery-background-light" src="assets/gallery-scene.webp" alt="" width="1487" height="1058" fetchpriority="high"><img class="gallery-background gallery-background-dark" src="assets/gallery-scene-dark.webp" alt="" width="1487" height="1058" decoding="async"></div>
+      <img class="gallery-portrait" src="assets/portrait-cutout.webp" width="1024" height="1536" alt="Jingshan William Shi" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="eyebrow personal-name">JINGSHAN <span>·</span> 石京山</p>
+        <h1>William<br>Shi<span>.</span></h1>
+        <p class="hero-statement" data-en="Ideas, in perspective." data-zh="以自己的视角，探索世界。">Ideas, in perspective.</p>
+        <p class="hero-description" data-en="Product thinking. Business perspective. A curious eye." data-zh="产品思维，商业判断，以及始终好奇的目光。">Product thinking. Business perspective. A curious eye.</p>
+        <a class="button" href="#work" data-explore><span data-en="Explore my world" data-zh="走进我的世界">Explore my world</span><img src="assets/arrow-up-right.svg" alt="" width="22" height="22"></a>
       </div>
-      <div class="language-switch" role="group" aria-label="Language">
-        <button type="button" data-lang-toggle="en" aria-pressed="true">EN</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-lang-toggle="zh" aria-pressed="false">中文</button>
+      <button class="exhibit-hotspot" type="button" data-project="domie" aria-label="Explore Domie"><span data-en="Next" data-zh="下一站">Next</span><b>Domie</b><img src="assets/arrow-up-right.svg" alt="" width="18" height="18"></button>
+      <div class="journey-work" aria-hidden="true" inert>
+        <p class="eyebrow" data-en="The work / A closer look" data-zh="作品 / 走近一点">The work / A closer look</p>
+        <h2>Room for<br><em data-en="possibility." data-zh="更多可能。">possibility.</em></h2>
+        <p data-en="Domie explores a simple question: what else could a New York rooftop become?" data-zh="Domie 从一个问题出发：纽约的屋顶，还能成为怎样的空间？">Domie explores a simple question: what else could a New York rooftop become?</p>
+        <button class="button" type="button" data-project="domie"><span data-en="Discover Domie" data-zh="走近 Domie">Discover Domie</span><img src="assets/arrow-up-right.svg" alt="" width="22" height="22"></button>
+        <a class="understated-link" href="#work"><span data-en="Continue to selected work" data-zh="继续浏览精选作品">Continue to selected work</span><img src="assets/arrow-down.svg" alt="" width="17" height="17"></a>
       </div>
-    </header>
-
-    <p class="mobile-chapter" data-mobile-chapter aria-live="polite" aria-atomic="true">01 / Arrival</p>
-
-    <nav class="story-rail" data-story-rail aria-label="Portfolio story chapters">
-      <span class="story-rail-track" aria-hidden="true"><span data-story-progress></span></span>
-      <a data-story-link href="#introduction" data-story-target="observe" aria-current="true"><span>01</span><strong data-story-title-en="Observe" data-story-title-zh="观察">Observe</strong></a>
-      <a data-story-link href="#education" data-story-target="learn"><span>02</span><strong data-story-title-en="Learn" data-story-title-zh="求知">Learn</strong></a>
-      <a data-story-link href="#experience" data-story-target="operate"><span>03</span><strong data-story-title-en="Operate" data-story-title-zh="实践">Operate</strong></a>
-      <a data-story-link href="#projects" data-story-target="shape"><span>04</span><strong data-story-title-en="Shape" data-story-title-zh="塑造">Shape</strong></a>
-      <a data-story-link href="#ucl" data-story-target="communicate"><span>05</span><strong data-story-title-en="Communicate" data-story-title-zh="表达">Communicate</strong></a>
-      <a data-story-link href="#photography" data-story-target="frame"><span>06</span><strong data-story-title-en="Frame" data-story-title-zh="取景">Frame</strong></a>
-      <a data-story-link href="#contact" data-story-target="connect"><span>07</span><strong data-story-title-en="Connect" data-story-title-zh="连接">Connect</strong></a>
-    </nav>
-
-    <main id="top">
-      <div class="immersive-stage" data-immersive-stage>
-      <section class="hero cinematic-scene cinematic-scene--arrival" data-cinematic-scene data-cinematic-key="arrival" data-cinematic-label-en="Arrival" data-cinematic-label-zh="抵达" data-depth-stage aria-labelledby="hero-title">
-        <picture class="hero-backdrop" data-depth-layer data-cinematic-layer="media" aria-hidden="true">
-          <source media="(prefers-color-scheme: light)" srcset="assets/hero-immersive-light.webp">
-          <img src="assets/hero-immersive-dark.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">
-        </picture>
-        <div class="hero-copy reveal" data-cinematic-layer="foreground">
-          <p class="edition-label"><span class="edition-dot" aria-hidden="true"></span><span data-story-copy-en="A personal portfolio" data-story-copy-zh="个人作品与实践">A personal portfolio</span><span class="edition-index" aria-hidden="true">01 — 07</span></p>
-          <p class="eyebrow">Product Management / Operations / Brand Strategy</p>
-          <h1 id="hero-title">Jingshan<br><span>William Shi</span></h1>
-          <p class="hero-lede">
-            A Columbia MSc graduate and UCL alum building across telecom, product,
-            brand, operations, analytics, and international business.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#experience">View experience</a>
-            <a class="button ghost" data-link-key="cv" href="https://drive.google.com/file/d/1mGLtWM1eYTXxHXKDGP8l3LyrxBBRxj_r/view?usp=sharing" target="_blank" rel="noreferrer">Download CV</a>
-          </div>
-        </div>
-        <div class="portrait-caption" aria-hidden="true"><span>J. W. Shi</span><span data-story-copy-en="Product mind. Creative eye." data-story-copy-zh="产品思维，创作视角。">Product mind. Creative eye.</span></div>
-        <div class="hero-index" aria-label="Explore the portfolio" data-spatial-label-en="Explore the portfolio" data-spatial-label-zh="探索作品集">
-          <a class="hero-index-intro" href="#introduction"><span data-story-copy-en="A little curiosity goes a long way." data-story-copy-zh="让好奇心，走得更远。">A little curiosity goes a long way.</span><span class="index-arrow" aria-hidden="true">↓</span></a>
-          <a href="#projects"><span class="index-number">01</span><span><strong data-story-copy-en="Selected work" data-story-copy-zh="精选项目">Selected work</strong><small data-story-copy-en="Product, design & analytics" data-story-copy-zh="产品、设计与分析">Product, design & analytics</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
-          <a class="hero-index-photo" href="#photography"><img src="assets/photo-05.webp" width="2400" height="1600" alt="" decoding="async"><span><strong data-story-copy-en="Through my lens" data-story-copy-zh="我的镜头">Through my lens</strong><small data-story-copy-en="18 frames, a different perspective" data-story-copy-zh="18 个画面，另一种视角">18 frames, a different perspective</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
-        </div>
-        <p class="hero-note" data-cinematic-layer="handoff">Finding a product manager? Scroll for a focused portfolio.</p>
-      </section>
-
-      <section class="photo-prologue" aria-label="Photography prologue">
-        <figure class="photo-prologue-frame spatial-scene cinematic-scene cinematic-scene--observation" data-cinematic-scene data-cinematic-key="observation" data-cinematic-label-en="Observation" data-cinematic-label-zh="观察" data-prologue-stage data-spatial-scene="observation">
-          <figcaption>
-            <span>01 — Selected Photography</span>
-            <span>Oceanside · California</span>
-          </figcaption>
-          <div class="photo-prologue-plane" data-cinematic-layer="media">
-            <img
-              data-prologue-image
-              src="assets/photo-11.webp"
-              width="2400"
-              height="1351"
-              alt="Oceanside stage and illuminated pier after dark"
-              loading="lazy"
-              decoding="async"
-            >
-          </div>
-          <p class="photo-prologue-bridge" data-cinematic-layer="handoff">From observation to systems — one visual language across photographs, products, and operations.</p>
-          <span class="cinematic-seam cinematic-seam--observation-formation"
-                data-cinematic-seam="observation-formation"
-                aria-hidden="true"></span>
-        </figure>
-      </section>
-
-      <div class="cinematic-chapter cinematic-chapter--formation" data-cinematic-scene data-cinematic-key="formation" data-cinematic-label-en="Formation" data-cinematic-label-zh="求知">
-      <section class="intro section story-section" id="introduction" data-story-section="observe">
-        <div class="section-kicker">Introduction</div>
-        <p class="story-bridge" data-story-copy-en="Observation is where every system begins." data-story-copy-zh="每一个系统，都始于观察。">Observation is where every system begins.</p>
-        <div class="intro-grid" data-cinematic-layer="foreground">
-          <div>
-            <h2>Stay hungry, stay foolish.</h2>
-            <p class="quote-credit">Steve Jobs</p>
-          </div>
-          <div class="intro-copy reveal">
-            <p>
-              I'm Jingshan "William" Shi, a Columbia MSc graduate and UCL alum working
-              across product, operations, brand, analytics, and telecom business
-              development. My work sits between user needs, commercial execution,
-              and cross-border growth.
-            </p>
-            <p>
-              Since August 2025, I have been a Graduate Trainee at China Mobile
-              International, where I have been exposed to GSD data card products,
-              overseas MVNO business, and projects supporting Chinese enterprises
-              expanding globally. Earlier roles at Authentic Brands Group, Poppy, and
-              DiDi built my foundation in APAC brand management, product operations,
-              user experience, and data-informed decision making.
-            </p>
-          </div>
-        </div>
-        <div class="highlights" data-cinematic-layer="foreground" aria-label="Key highlights">
-          <article class="highlight reveal">
-            <span>01</span>
-            <h3>Versatility</h3>
-            <p>Drove a 20% increase in user engagement at Poppy and enhanced experiences for over 6 million DiDi users.</p>
-          </article>
-          <article class="highlight reveal">
-            <span>02</span>
-            <h3>Telecom and Global Business</h3>
-            <p>Developing exposure to GSD data cards, overseas MVNO operations, and Chinese enterprise globalization projects.</p>
-          </article>
-          <article class="highlight reveal">
-            <span>03</span>
-            <h3>Brand Management</h3>
-            <p>Developed brand protection strategies and optimized royalty reporting at Authentic Brands Group.</p>
-          </article>
-          <article class="highlight reveal">
-            <span>04</span>
-            <h3>Innovation and Leadership</h3>
-            <p>Led an AI-powered recommendation app in undergraduate study and co-founded Intellioice International Education.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section education-section story-section" id="education" data-story-section="learn">
-        <div class="section-heading">
-          <div class="section-kicker">Education</div>
-          <div class="story-heading-copy">
-            <h2>Academic training across London and New York.</h2>
-            <p class="story-bridge" data-story-copy-en="Two cities taught me to frame better questions." data-story-copy-zh="两座城市，让我学会提出更好的问题。">Two cities taught me to frame better questions.</p>
-          </div>
-        </div>
-        <div class="education-grid" data-cinematic-layer="foreground">
-          <article class="education-item reveal">
-            <time datetime="2023-08">2023<span>Aug 2023 - Feb 2025</span></time>
-            <div>
-              <p class="education-location">New York, United States</p>
-              <h3>Columbia University</h3>
-              <p>Master of Science in Management Science and Engineering</p>
-            </div>
-          </article>
-          <article class="education-item reveal">
-            <time datetime="2020-09">2020<span>Sep 2020 - Jun 2023</span></time>
-            <div>
-              <p class="education-location">London, United Kingdom</p>
-              <h3>University College London</h3>
-              <p>Bachelor of Science in Information Management for Business</p>
-            </div>
-          </article>
-        </div>
-      </section>
-      </div>
-      </div>
-
-      <section class="section experience-section story-section cinematic-scene cinematic-scene--practice" id="experience" data-story-section="operate" data-cinematic-scene data-cinematic-key="practice" data-cinematic-label-en="Practice" data-cinematic-label-zh="实践">
-        <div class="section-heading">
-          <div class="section-kicker">Professional Experiences</div>
-          <div class="story-heading-copy">
-            <h2>Product sense shaped through telecom, brand, marketplace, mobility, and early venture work.</h2>
-            <p class="story-bridge" data-story-copy-en="The questions became operating decisions." data-story-copy-zh="问题，逐渐变成真实的运营决策。">The questions became operating decisions.</p>
-          </div>
-        </div>
-        <div class="experience-lens reveal" aria-label="Experience composition">
-          <article>
-            <span>20%</span>
-            <strong>User engagement</strong>
-            <small>Poppy · product operations</small>
-          </article>
-          <article>
-            <span>6M+</span>
-            <strong>User experiences</strong>
-            <small>DiDi · mobility product</small>
-          </article>
-          <article>
-            <span>GSD · MVNO</span>
-            <strong>Telecom scope</strong>
-            <small>CMI · global business exposure</small>
-          </article>
-        </div>
-        <div class="timeline" data-cinematic-layer="foreground">
-          <article class="timeline-item reveal" data-cinematic-experience-item data-experience-index="0">
-            <time datetime="2025-08">2025<span>Aug - Present</span></time>
-            <div>
-              <h3>China Mobile International</h3>
-              <p>Graduate Trainee · Full-time job</p>
-              <a href="experience-cmi.html">View rotation details</a>
-            </div>
-          </article>
-          <article class="timeline-item reveal" data-cinematic-experience-item data-experience-index="1">
-            <time datetime="2024-06">2024<span>Jun - Aug</span></time>
-            <div>
-              <h3>Authentic Brands Group</h3>
-              <p>Brand Management Intern (APAC Team) · Internship</p>
-              <a href="https://corporate.authentic.com/" target="_blank" rel="noreferrer">Company profile</a>
-            </div>
-          </article>
-          <article class="timeline-item reveal" data-cinematic-experience-item data-experience-index="2">
-            <time datetime="2022-07">2022<span>Jul - Oct</span></time>
-            <div>
-              <h3>Poppy</h3>
-              <p>Product Management and Operation Intern · Internship</p>
-              <a href="https://www.linkedin.com/company/poppymobileshopping/people/" target="_blank" rel="noreferrer">Company profile</a>
-            </div>
-          </article>
-          <article class="timeline-item reveal" data-cinematic-experience-item data-experience-index="3">
-            <time datetime="2021-05">2021<span>May - Nov</span></time>
-            <div>
-              <h3>DiDi</h3>
-              <p>Product Manager Intern (Discount Express Team) · Internship</p>
-              <a href="https://www.didiglobal.com/" target="_blank" rel="noreferrer">Company profile</a>
-            </div>
-          </article>
-          <article class="timeline-item reveal" data-cinematic-experience-item data-experience-index="4">
-            <time class="range" datetime="2018-05">2018-2020<span>May 2018 - Dec 2020</span></time>
-            <div>
-              <h3>Intellioice International Education</h3>
-              <p>Co-Founder · High school entrepreneurship</p>
-              <a href="https://www.linkedin.com/in/jingshan-shi/details/experience/" target="_blank" rel="noreferrer">Company profile</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section projects-section story-section cinematic-scene cinematic-scene--making" id="projects" data-story-section="shape" data-cinematic-scene data-cinematic-key="making" data-cinematic-label-en="Making" data-cinematic-label-zh="塑造">
-        <div class="section-heading">
-          <div class="section-kicker">Projects</div>
-          <div class="story-heading-copy">
-            <h2>Selected work across product, design, and analytics.</h2>
-            <p class="story-bridge" data-story-copy-en="Decisions become products when structure meets imagination." data-story-copy-zh="当结构遇见想象，决策才真正成为产品。">Decisions become products when structure meets imagination.</p>
-          </div>
-        </div>
-        <div class="project-portal-stage" data-project-cinematic-stage>
-        <div class="project-portal spatial-scene" data-project-portal data-cinematic-layer="media" data-spatial-scene="projects" data-spatial-label-en="Project perspectives" data-spatial-label-zh="项目多视角" aria-label="Project perspectives">
-          <div class="project-portal-copy" data-spatial-layer="copy">
-            <span>04 — Three ways of shaping a decision</span>
-            <h3><span data-portal-term-en="Interface." data-portal-term-zh="界面。">Interface.</span><span data-portal-term-en="Space." data-portal-term-zh="空间。">Space.</span><span data-portal-term-en="Evidence." data-portal-term-zh="证据。">Evidence.</span></h3>
-            <p data-story-copy-en="Move across three planes before entering the case studies." data-story-copy-zh="穿过三个视角，再进入完整项目案例。">Move across three planes before entering the case studies.</p>
-          </div>
-          <div class="project-portal-stack" data-spatial-layer="stack">
-            <figure class="project-portal-frame project-portal-frame--interface" data-project-plane-index="0">
-              <img src="assets/lyft-ar.png" width="1522" height="1368" alt="Decision making app interface perspective" loading="lazy" decoding="async">
-              <figcaption data-portal-term-en="Interface" data-portal-term-zh="界面">Interface</figcaption>
-            </figure>
-            <figure class="project-portal-frame project-portal-frame--space" data-project-plane-index="1">
-              <img src="assets/domie-cad.webp" width="1448" height="1080" alt="Domie spatial CAD perspective" loading="lazy" decoding="async">
-              <figcaption data-portal-term-en="Space" data-portal-term-zh="空间">Space</figcaption>
-            </figure>
-            <figure class="project-portal-frame project-portal-frame--evidence" data-project-plane-index="2">
-              <img src="assets/analytics-map.png" width="1466" height="1090" alt="NYC data evidence perspective" loading="lazy" decoding="async">
-              <figcaption data-portal-term-en="Evidence" data-portal-term-zh="证据">Evidence</figcaption>
-            </figure>
-          </div>
-        </div>
-        </div>
-        <div class="project-curation">
-          <div class="group-title">Featured Cases</div>
-          <div class="project-list project-featured-list">
-            <article class="project project-featured reveal" data-project-key="decision-making">
-              <div class="project-media">
-                <img src="assets/lyft-ar.png" width="1522" height="1368" alt="Decision making app prototype preview" loading="lazy" decoding="async">
-              </div>
-              <div class="project-copy">
-                <p class="project-type">App Prototype</p>
-                <h3>Decision Making App Prototype</h3>
-                <p>Led an AI-powered recommendation app during undergraduate study to streamline dining and movie decisions through customized recommendations.</p>
-                <div class="project-links">
-                  <a data-link-key="decision-prototype" href="https://js.design/f/KM63Du?p=YE90lv-dKO" target="_blank" rel="noreferrer">View prototype</a>
-                  <a data-link-key="decision-report" href="https://drive.google.com/file/d/13JvHc2L1JbwjWKGa_m_7OHvv1nM-cMQg/view" target="_blank" rel="noreferrer">View report</a>
-                </div>
-              </div>
-            </article>
-            <article class="project project-featured project-featured--reverse reveal" data-project-key="domie">
-              <div class="project-media project-media-pair">
-                <img src="assets/domie.avif" width="400" height="400" alt="Domie repurposing NYC rooftops project preview" loading="lazy" decoding="async">
-                <img src="assets/domie-cad.webp" width="1448" height="1080" alt="Domie CAD prototype for extreme weather operation" loading="lazy" decoding="async">
-              </div>
-              <div class="project-copy">
-                <p class="project-type">Spatial Product + CAD</p>
-                <h3>Domie: Repurposing NYC Rooftops</h3>
-                <p>A foldable rooftop-igloo system that adapts to weather on demand, extends NYC rooftop use across all four seasons, and includes a CAD prototype for extreme-weather operation.</p>
-                <div class="project-links">
-                  <a data-link-key="domie-design-video" href="https://youtu.be/VNLKsv6CtYw" target="_blank" rel="noreferrer">View design video</a>
-                  <a data-link-key="domie-concept-file" href="https://drive.google.com/file/d/17MsGqdXW5mxqgbwuuo-goXDBD6uM9VZS/view?usp=sharing" target="_blank" rel="noreferrer">View concept file</a>
-                  <a data-link-key="domie-cad-video" href="https://youtu.be/rFOj1OjNtnU" target="_blank" rel="noreferrer">View CAD prototype</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-artifact" data-project-key="domie-cad" aria-label="Domie CAD artifact integrated into the featured Domie case"></article>
-            <article class="project project-featured analytics reveal" data-project-key="nyc-apartment">
-              <div class="analytics-media">
-                <div class="project-media">
-                  <img src="assets/analytics-map.png" width="1466" height="1090" alt="NYC apartment search map analysis" loading="lazy" decoding="async">
-                </div>
-                <div class="project-media">
-                  <img src="assets/analytics-timeseries.png" width="1850" height="1090" alt="NYC complaint time series analysis" loading="lazy" decoding="async">
-                </div>
-              </div>
-              <div class="project-copy">
-                <p class="project-type">Urban Data</p>
-                <h3>NYC Apartment Search</h3>
-                <p>Combined NYC apartment data, 311 complaints, and urban forestry data to support better rental decisions, with project code available on GitHub.</p>
-                <div class="project-links">
-                  <a data-link-key="nyc-github" href="https://github.com/Williamsjs0727/Group1-Final-Project" target="_blank" rel="noreferrer">View project code</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="project-archive">
-          <div class="group-title">Project Archive</div>
-          <div class="project-archive-list">
-            <article class="project-archive-item reveal" data-project-key="lyft-ar">
-              <img src="assets/domie-process.jpg" width="2247" height="1550" alt="Lyft AR pickup prototype preview" loading="lazy" decoding="async">
-              <div><p class="project-type">AR Product Concept</p><h3>Lyft AR Pickup Prototype</h3><p>AR visual cues help passengers and drivers accurately identify each other's location.</p></div>
-              <a data-link-key="lyft-ad-video" href="https://youtu.be/08Axhp8f7EI" target="_blank" rel="noreferrer">View advertising video</a>
-            </article>
-            <article class="project-archive-item reveal" data-project-key="lyft-journey">
-              <img src="assets/journey-map.png" width="6000" height="3375" alt="Lyft customer journey map" loading="lazy" decoding="async">
-              <div><p class="project-type">Journey Mapping</p><h3>Lyft Customer Journey Map</h3><p>A full user-experience map used to identify improvements across the Lyft journey.</p></div>
-              <a data-link-key="lyft-journey-map" href="https://www.canva.com/design/DAFvXjdhEIA/bAh9f8T-dHQv7OnIJyS4Yw/edit" target="_blank" rel="noreferrer">View journey map</a>
-            </article>
-            <article class="project-archive-item reveal" data-project-key="job-search">
-              <img src="assets/jop search.avif" width="200" height="400" alt="Job-search app prototype preview" loading="lazy" decoding="async">
-              <div><p class="project-type">Marketplace Prototype</p><h3>Job-Search App Prototype</h3><p>A job-search platform for UK students to find opportunities at tech and business startups.</p></div>
-              <a data-link-key="job-search-prototype" href="https://modao.cc/app/Hxh6IPpr7ycgmLNkCPrV5#screen=sl04y25ll64kaxm" target="_blank" rel="noreferrer">View prototype</a>
-            </article>
-            <article class="project-archive-item reveal" data-project-key="ideal-bag">
-              <img src="assets/bag-concept.png" width="2048" height="1891" alt="Bag concept design" loading="lazy" decoding="async">
-              <div><p class="project-type">Product Design</p><h3>An Ideal Bag</h3><p>Customer analysis translated into functional and emotional design requirements for an ideal bag.</p></div>
-              <div class="archive-links">
-                <a data-link-key="bag-design-slides" href="https://drive.google.com/file/d/1Saa_u7VQsaYw5zP0g3mKeni31NZ5G4_Z/view?usp=sharing" target="_blank" rel="noreferrer">View design slides</a>
-                <a data-link-key="bag-redesign-slides" href="https://drive.google.com/file/d/1LJMdZwtt1IKzxzYCn52uuAWbZQTI84Nr/view?usp=sharing" target="_blank" rel="noreferrer">View redesign</a>
-              </div>
-            </article>
-          </div>
-        </div>
-        <span class="cinematic-seam cinematic-seam--making-communication"
-              data-cinematic-seam="making-communication"
-              aria-hidden="true"></span>
-      </section>
-
-      <section class="section editorial-split spatial-scene reveal story-section cinematic-scene cinematic-scene--communication" id="ucl" data-ucl-chapter data-spatial-scene="ucl" data-story-section="communicate" data-cinematic-scene data-cinematic-key="communication" data-cinematic-label-en="Communication" data-cinematic-label-zh="表达">
-        <div class="split-media" data-spatial-layer="media" data-cinematic-layer="media">
-          <img src="assets/ucl-canary-wharf.webp" width="1800" height="1201" alt="One Canada Square at Canary Wharf, home of UCL School of Management" loading="lazy" decoding="async">
-          <a class="media-credit" href="https://commons.wikimedia.org/wiki/File:1_Canada_Square_From_Cabot_Square.jpg" target="_blank" rel="noreferrer">Photo: Mark Gilbert (Judas6000) / CC BY-SA 3.0</a>
-        </div>
-        <div class="split-copy" data-spatial-layer="copy" data-cinematic-layer="foreground">
-          <p class="ucl-chapter-mark">05 — UCL / London</p>
-          <div class="section-kicker">UCL SOM Official Social Media Project</div>
-          <h2>Content, community, and editorial judgment.</h2>
-          <p class="story-bridge" data-story-copy-en="A different medium, the same instinct for framing." data-story-copy-zh="媒介不同，取景与表达的判断相同。">A different medium, the same instinct for framing.</p>
-          <p class="ucl-description">
-            A separate creative thread in the portfolio, connected to audience-building,
-            content planning, and the discipline of making information feel considered.
-          </p>
-          <a class="button ghost dark" data-link-key="ucl-social" href="https://www.youtube.com/watch?v=1A1gI9liGfA" target="_blank" rel="noreferrer">YouTube</a>
-        </div>
-      </section>
-
-      <section class="section photography-section story-section cinematic-scene cinematic-scene--seeing" id="photography" data-story-section="frame" data-cinematic-scene data-cinematic-key="seeing" data-cinematic-label-en="Seeing" data-cinematic-label-zh="观看">
-        <div class="section-heading photo-heading" data-cinematic-layer="foreground">
-          <div>
-            <div class="section-kicker">Fujifilm Photographer</div>
-            <h2>Urban light and coastal silence.</h2>
-            <p class="photo-description">Fujifilm frames of city streets, coastlines, and quiet travel details.</p>
-            <p class="story-bridge" data-story-copy-en="Photography returns the story to where it began: attention." data-story-copy-zh="摄影让故事回到起点：专注地看。">Photography returns the story to where it began: attention.</p>
-            <div class="photo-meta" aria-label="Photography notes">
-              <span>18 selected frames</span>
-              <span>Fujifilm / Cities / Travel</span>
-            </div>
-            <div class="photo-filters" role="group" aria-label="Filter photographs">
-              <button type="button" data-photo-filter="all" aria-pressed="true">All</button>
-              <button type="button" data-photo-filter="city" aria-pressed="false">Cities</button>
-              <button type="button" data-photo-filter="coast" aria-pressed="false">Coast</button>
-              <button type="button" data-photo-filter="detail" aria-pressed="false">Details</button>
-            </div>
-            <p class="photo-status" data-photo-status aria-live="polite">Showing all 18 photographs</p>
-          </div>
-        </div>
-        <div class="story-ribbon" data-story-ribbon data-ribbon-cinematic-stage data-cinematic-layer="media">
-          <div class="story-ribbon-header">
-            <div>
-              <span data-ribbon-label-en="A moving contact sheet" data-ribbon-label-zh="流动的摄影选片">A moving contact sheet</span>
-              <p data-story-copy-en="Drag the frames horizontally. Open any image to see its full composition." data-story-copy-zh="横向拖动胶片；点击任一照片即可查看完整构图。">Drag the frames horizontally. Open any image to see its full composition.</p>
-            </div>
-            <span class="story-ribbon-drag" data-ribbon-drag-en="Drag ↔" data-ribbon-drag-zh="拖动 ↔" aria-hidden="true">Drag ↔</span>
-          </div>
-          <div class="story-ribbon-track" tabindex="0" aria-label="Selected photography contact sheet">
-            <button class="story-ribbon-item" type="button" data-ribbon-photo-index="0"><img src="assets/photo-05.webp" width="2400" height="1600" alt="Santa Monica shoreline in soft afternoon light" loading="lazy" decoding="async"><span data-ribbon-caption-en="01 / Coast" data-ribbon-caption-zh="01 / 海岸">01 / Coast</span></button>
-            <button class="story-ribbon-item" type="button" data-ribbon-photo-index="1"><img src="assets/photo-01.webp" width="1800" height="1351" alt="Quiet storefront and hanging clothes in warm light" loading="lazy" decoding="async"><span data-ribbon-caption-en="02 / Street" data-ribbon-caption-zh="02 / 街巷">02 / Street</span></button>
-            <button class="story-ribbon-item" type="button" data-ribbon-photo-index="3"><img src="assets/photo-07.webp" width="1351" height="2400" alt="The Vessel at Hudson Yards with a pedestrian in front" loading="lazy" decoding="async"><span data-ribbon-caption-en="03 / Form" data-ribbon-caption-zh="03 / 形态">03 / Form</span></button>
-            <button class="story-ribbon-item" type="button" data-ribbon-photo-index="7"><img src="assets/photo-11.webp" width="2400" height="1351" alt="Oceanside stage and pier lights after dark" loading="lazy" decoding="async"><span data-ribbon-caption-en="04 / Night" data-ribbon-caption-zh="04 / 夜色">04 / Night</span></button>
-            <button class="story-ribbon-item" type="button" data-ribbon-photo-index="11"><img src="assets/photo-14.webp" width="2400" height="1351" alt="London Eye and Westminster skyline across the river" loading="lazy" decoding="async"><span data-ribbon-caption-en="05 / London" data-ribbon-caption-zh="05 / 伦敦">05 / London</span></button>
-            <button class="story-ribbon-item" type="button" data-ribbon-photo-index="17"><img src="assets/photo-03.webp" width="1800" height="1200" alt="Night street photograph near public transit" loading="lazy" decoding="async"><span data-ribbon-caption-en="06 / Transit" data-ribbon-caption-zh="06 / 行旅">06 / Transit</span></button>
-          </div>
-        </div>
-        <div class="photo-gallery" aria-label="Photography gallery">
-          <figure class="photo-item photo-panorama reveal" data-photo-category="coast">
-            <button class="photo-open" type="button" aria-label="Open photograph: Santa Monica shoreline in soft afternoon light"><img src="assets/photo-05.webp" width="2400" height="1600" alt="Santa Monica shoreline in soft afternoon light" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-landscape reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Quiet storefront and hanging clothes in warm light"><img src="assets/photo-01.webp" width="1800" height="1351" alt="Quiet storefront and hanging clothes in warm light" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-landscape reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Street photograph near Tower Bridge in London"><img src="assets/photo-02.webp" width="1800" height="954" alt="Street photograph near Tower Bridge in London" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: The Vessel at Hudson Yards with a pedestrian in front"><img src="assets/photo-07.webp" width="1351" height="2400" alt="The Vessel at Hudson Yards with a pedestrian in front" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="detail">
-            <button class="photo-open" type="button" aria-label="Open photograph: Warm fountain detail with water droplets"><img src="assets/photo-08.webp" width="1351" height="2400" alt="Warm fountain detail with water droplets" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-wide reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Skyline across still water"><img src="assets/photo-04.webp" width="1800" height="1008" alt="Skyline across still water" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Sunlit downtown street framed by tall buildings"><img src="assets/photo-06.webp" width="1600" height="2400" alt="Sunlit downtown street framed by tall buildings" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-wide reveal" data-photo-category="coast">
-            <button class="photo-open" type="button" aria-label="Open photograph: Oceanside stage and pier lights after dark"><img src="assets/photo-11.webp" width="2400" height="1351" alt="Oceanside stage and pier lights after dark" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-wide reveal" data-photo-category="coast">
-            <button class="photo-open" type="button" aria-label="Open photograph: Foggy pier view with a bench and ocean telescope"><img src="assets/photo-12.webp" width="2400" height="1351" alt="Foggy pier view with a bench and ocean telescope" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Westminster clock tower silhouette at dusk"><img src="assets/photo-13.webp" width="1351" height="2400" alt="Westminster clock tower silhouette at dusk" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Midtown Manhattan street canyon with pedestrians"><img src="assets/photo-15.webp" width="1350" height="2400" alt="Midtown Manhattan street canyon with pedestrians" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-wide reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: London Eye and Westminster skyline across the river"><img src="assets/photo-14.webp" width="2400" height="1351" alt="London Eye and Westminster skyline across the river" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="detail">
-            <button class="photo-open" type="button" aria-label="Open photograph: Holiday parade float at night"><img src="assets/photo-09.webp" width="1351" height="2400" alt="Holiday parade float at night" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="coast">
-            <button class="photo-open" type="button" aria-label="Open photograph: Coastal pool and palm trees at dusk"><img src="assets/photo-10.webp" width="1351" height="2400" alt="Coastal pool and palm trees at dusk" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: New York brick building in filtered daylight"><img src="assets/photo-16.webp" width="1350" height="2400" alt="New York brick building in filtered daylight" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-landscape reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Green city park edge beside a road"><img src="assets/photo-17.webp" width="2400" height="1600" alt="Green city park edge beside a road" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-tall reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Palace of Westminster and Union Jack in London"><img src="assets/photo-18.jpeg" width="2632" height="4676" alt="Fujifilm photograph of the Palace of Westminster and Union Jack in London" loading="lazy" decoding="async"></button>
-          </figure>
-          <figure class="photo-item photo-landscape reveal" data-photo-category="city">
-            <button class="photo-open" type="button" aria-label="Open photograph: Night street photograph near public transit"><img src="assets/photo-03.webp" width="1800" height="1200" alt="Night street photograph near public transit" loading="lazy" decoding="async"></button>
-          </figure>
-        </div>
-      </section>
-
-      <section class="contact section story-section cinematic-scene cinematic-scene--ending" id="contact" data-story-section="connect" data-cinematic-scene data-cinematic-key="ending" data-cinematic-label-en="Ending" data-cinematic-label-zh="片尾">
-        <div class="contact-inner reveal" data-cinematic-layer="foreground">
-          <div>
-            <div class="section-kicker">Get in touch</div>
-            <h2>Open to product, brand, and operations conversations.</h2>
-            <p class="story-bridge" data-story-copy-en="The next chapter starts with a conversation." data-story-copy-zh="下一章，从一次对话开始。">The next chapter starts with a conversation.</p>
-          </div>
-          <div class="contact-links">
-            <div class="contact-primary">
-              <a href="mailto:js6363@columbia.edu"><span>Email</span><strong>js6363@columbia.edu</strong></a>
-              <a href="https://www.linkedin.com/in/jingshan-shi/" target="_blank" rel="noreferrer"><span data-contact-key="linkedin">LinkedIn</span><strong>Professional profile</strong></a>
-              <button data-wechat-open type="button"><span data-contact-key="wechat">WeChat</span><strong>Scan to connect</strong></button>
-            </div>
-            <details class="contact-secondary">
-              <summary data-contact-secondary-label>More contact details</summary>
-              <div>
-                <a href="tel:+85293539872"><span data-phone-label="hong-kong">Hong Kong</span><strong>+852 93539872</strong></a>
-                <a href="tel:+8615919953827"><span data-phone-label="mainland">Mainland China</span><strong>+86 15919953827</strong></a>
-                <a data-link-key="instagram" href="https://www.instagram.com/s_jingshan/" target="_blank" rel="noreferrer"><span data-contact-key="instagram">Instagram</span><strong>@s_jingshan</strong></a>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <dialog class="photo-lightbox" data-photo-lightbox aria-labelledby="photo-lightbox-caption">
-      <button class="photo-lightbox-close" data-lightbox-close type="button" aria-label="Close photograph">Close</button>
-      <div class="photo-lightbox-stage">
-        <button class="photo-lightbox-nav photo-lightbox-previous" data-lightbox-previous type="button" aria-label="Previous photograph">Previous</button>
-        <figure>
-          <img data-lightbox-image src="assets/photo-05.webp" width="2400" height="1600" loading="lazy" decoding="async" alt="">
-          <figcaption id="photo-lightbox-caption"><span data-lightbox-caption></span><span data-lightbox-counter></span></figcaption>
-        </figure>
-        <button class="photo-lightbox-nav photo-lightbox-next" data-lightbox-next type="button" aria-label="Next photograph">Next</button>
-      </div>
-    </dialog>
-
-    <div class="wechat-modal" data-wechat-modal hidden>
-      <div class="wechat-backdrop" data-wechat-close></div>
-      <div class="wechat-panel" role="dialog" aria-modal="true" aria-labelledby="wechat-title" tabindex="-1">
-        <button class="wechat-close" data-wechat-close type="button" aria-label="Close WeChat QR code">Close</button>
-        <img data-wechat-image src="assets/wechat_en.jpg" width="1224" height="1605" alt="WeChat QR code" loading="lazy" decoding="async">
-        <div>
-          <h2 id="wechat-title">WeChat</h2>
-          <p data-wechat-copy>Scan the QR code to add me on WeChat.</p>
-        </div>
+      <div class="gallery-footer"><p class="education">Columbia MSc <span>·</span> UCL BSc</p><nav class="chapter-nav" aria-label="Explore the chapters"><a href="#top" aria-current="location" data-en="The person" data-zh="其人">The person</a><span aria-hidden="true"></span><a href="#work" data-en="The work" data-zh="其作">The work</a><span aria-hidden="true"></span><a href="#notes" data-en="The perspective" data-zh="其见">The perspective</a></nav><p class="scene-credit" data-en="Oceanside · Through my lens" data-zh="Oceanside · 我的镜头">Oceanside · Through my lens</p></div>
+      <span class="scroll-cue" aria-hidden="true"><img src="assets/arrow-down.svg" alt="" width="18" height="18"></span>
+    </div>
+  </section>
+  <section class="work section" id="work" aria-labelledby="work-title">
+    <div class="section-label"><span data-en="01 / The work" data-zh="01 / 我的作品">01 / The work</span><span data-en="From curiosity to something tangible" data-zh="让好奇，成为具体的作品">From curiosity to something tangible</span></div>
+    <div class="section-intro reveal"><h2 id="work-title" data-en="Ideas worth<br><em>stepping into.</em>" data-zh="值得走进去的<br><em>想法。</em>">Ideas worth<br><em>stepping into.</em></h2><p data-en="A space to rethink. A decision to simplify. A city to understand. Three projects, three ways of looking a little closer." data-zh="重新想象一个空间，简化一次选择，读懂一座城市。三个项目，三种观察与实践的方式。">A space to rethink. A decision to simplify. A city to understand. Three projects, three ways of looking a little closer.</p></div>
+    <div class="project-list">
+      <button class="project project-featured reveal" type="button" data-project="domie"><span class="project-media"><img src="assets/domie-cad.webp" width="1448" height="1080" alt="Domie — rooftop structure CAD model" loading="lazy"><span class="project-index">01 / SPATIAL PRODUCT</span></span><span class="project-info"><span><span class="eyebrow" data-en="New York / Spatial product · CAD" data-zh="纽约 / 空间产品 · CAD">New York / Spatial product · CAD</span><strong>Domie</strong><span class="project-description" data-en="A new season for the city's rooftops." data-zh="让城市的屋顶，多一种可能。">A new season for the city's rooftops.</span></span><img src="assets/arrow-up-right.svg" width="30" height="30" alt=""></span></button>
+      <div class="project-pair">
+        <button class="project reveal" type="button" data-project="enno"><span class="project-media project-media-app"><img src="assets/enino.png" width="1200" height="630" alt="ENNO decision-making app interface" loading="lazy"><span class="project-index">02 / PRODUCT EXPERIENCE</span></span><span class="project-info"><span><span class="eyebrow" data-en="Product / Experience" data-zh="产品 / 体验">Product / Experience</span><strong data-en="A little less indecision." data-zh="让选择，简单一点。">A little less indecision.</strong></span><img src="assets/arrow-up-right.svg" width="28" height="28" alt=""></span></button>
+        <button class="project reveal" type="button" data-project="nyc"><span class="project-media project-media-data"><img src="assets/analytics-map.png" width="1466" height="1090" alt="New York apartment analysis map" loading="lazy"><span class="project-index">03 / DATA & CITY LIFE</span></span><span class="project-info"><span><span class="eyebrow" data-en="Data / City life" data-zh="数据 / 城市生活">Data / City life</span><strong data-en="Finding a place in NYC." data-zh="在纽约，找到理想住处。">Finding a place in NYC.</strong></span><img src="assets/arrow-up-right.svg" width="28" height="28" alt=""></span></button>
       </div>
     </div>
-
-    <footer class="site-footer">
-      <p>© 2026 Jingshan "William" Shi</p>
-      <a href="#top">Back to top</a>
-    </footer>
-
-    <script src="script.js?v=20261003-editorial"></script>
-    <script src="immersive.js?v=20261003-editorial"></script>
-  </body>
+  </section>
+  <section class="about section" id="about" aria-labelledby="about-title">
+    <div class="section-label"><span data-en="02 / The person" data-zh="02 / 关于我">02 / The person</span><span>JINGSHAN “WILLIAM” SHI</span></div>
+    <div class="about-layout"><div class="about-copy reveal"><h2 id="about-title" data-en="A curious mind.<br><em>An open world.</em>" data-zh="保持好奇，<br><em>也把握方向。</em>">A curious mind.<br><em>An open world.</em></h2><p data-en="I'm Jingshan “William” Shi, a Columbia MSc graduate and University College London alum. My work connects user needs with commercial execution across product, brand, operations and international business." data-zh="我是石京山（William），毕业于哥伦比亚大学与伦敦大学学院（UCL）。我的工作围绕产品、品牌、运营和国际业务展开，把用户需求与商业执行连接起来。">I'm Jingshan “William” Shi, a Columbia MSc graduate and University College London alum. My work connects user needs with commercial execution across product, brand, operations and international business.</p><a class="understated-link" href="experience.html" data-local-link="experience.html"><span data-en="Read my full experience" data-zh="了解完整经历">Read my full experience</span><img src="assets/arrow-up-right.svg" alt="" width="20" height="20"></a></div><div class="experience-list reveal"><a href="experience.html#cmi" data-local-link="experience.html#cmi" class="experience-current"><span class="eyebrow" data-en="Now / 2025 — present" data-zh="现在 / 2025 — 至今">Now / 2025 — present</span><h3>China Mobile<br>International</h3><p data-en="Graduate Trainee · Telecom & global business" data-zh="Graduate Trainee · 电信与国际业务">Graduate Trainee · Telecom & global business</p><img src="assets/arrow-up-right.svg" alt="" width="23" height="23"></a><p class="past-role">Authentic Brands Group<span data-en="Brand management" data-zh="品牌管理">Brand management</span></p><p class="past-role">Poppy<span data-en="Product operations" data-zh="产品运营">Product operations</span></p><p class="past-role">DiDi<span data-en="Product management" data-zh="产品管理">Product management</span></p><div class="education-records"><p class="eyebrow education-label" data-en="Education" data-zh="学习经历">Education</p><ul class="education-schools"><li class="education-school"><span class="education-mark education-mark-columbia"><img class="school-mark-light" src="assets/columbia-wordmark-light.svg" alt="Columbia University" width="156" height="23" loading="lazy"><img class="school-mark-dark" src="assets/columbia-wordmark-dark.svg" alt="" aria-hidden="true" width="156" height="23" loading="lazy"></span><p class="education-detail"><span data-en="MSc" data-zh="MSc · 硕士">MSc</span><span class="education-year">2023–25</span></p></li><li class="education-school"><span class="education-mark education-mark-ucl"><img class="school-mark-light" src="assets/ucl-wordmark-light.svg" alt="University College London" width="88" height="25" loading="lazy"><img class="school-mark-dark" src="assets/ucl-wordmark-dark.svg" alt="" aria-hidden="true" width="88" height="25" loading="lazy"></span><p class="education-detail"><span data-en="BSc" data-zh="BSc · 学士">BSc</span><span class="education-year">2020–23</span></p></li></ul></div></div></div>
+  </section>
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    <div class="notes-intro section"><div class="section-label"><span data-en="03 / The perspective" data-zh="03 / 我的视角">03 / The perspective</span><span>FUJIFILM / FIELD NOTES</span></div><div class="section-intro reveal"><h2 id="notes-title" data-en="The world,<br><em>a little closer.</em>" data-zh="把世界，<br><em>看近一点。</em>">The world,<br><em>a little closer.</em></h2><p data-en="Away from work, I follow city light, quiet coastlines and moments that ask you to slow down." data-zh="工作之外，用镜头记录城市光线、安静的海岸，以及那些值得慢下来看的瞬间。">Away from work, I follow city light, quiet coastlines and moments that ask you to slow down.</p></div></div>
+    <div class="photo-stage"><img data-main-photo src="assets/photo-11.webp" alt="Oceanside stage and illuminated pier after dark" width="2400" height="1351" loading="lazy"><div class="photo-caption"><div><span class="eyebrow" data-en="Through my lens" data-zh="我的镜头">Through my lens</span><h3 data-photo-title>Oceanside</h3><span data-photo-place>California</span></div><button class="photo-expand icon-button" type="button" data-aria-en="View photograph full screen" data-aria-zh="全屏查看照片" aria-label="View photograph full screen"><img src="assets/arrow-up-right.svg" alt="" width="25" height="25"></button></div></div>
+    <div class="photo-bottom"><div class="photo-picker" role="group" aria-label="Choose a photograph"><button type="button" data-photo="11" aria-pressed="true">01 <span>Oceanside</span></button><button type="button" data-photo="05" aria-pressed="false">02 <span>Santa Monica</span></button><button type="button" data-photo="14" aria-pressed="false">03 <span>London</span></button></div><a class="understated-link" href="photography.html" data-local-link="photography.html"><span data-en="All photographs" data-zh="全部摄影作品">All photographs</span><img src="assets/arrow-up-right.svg" alt="" width="18" height="18"></a></div>
+  </section>
+  <footer class="contact section" id="contact"><p class="eyebrow" data-en="The next conversation" data-zh="下一次对话">The next conversation</p><div class="contact-main"><h2 data-en="What could<br><em>we make next?</em>" data-zh="下一件事，<br><em>一起让它发生。</em>">What could<br><em>we make next?</em></h2><a class="contact-link" href="mailto:js6363@columbia.edu"><span data-en="Say hello" data-zh="聊一聊">Say hello</span><img src="assets/arrow-up-right.svg" alt="" width="44" height="44"></a></div><div class="contact-links"><a href="mailto:js6363@columbia.edu">js6363@columbia.edu</a><a href="https://www.linkedin.com/in/jingshan-shi/" target="_blank" rel="noreferrer">LinkedIn<img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></a><button type="button" data-wechat-open><span data-en="WeChat" data-zh="微信">WeChat</span><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></button></div><div class="colophon"><span>© 2026 Jingshan “William” Shi</span><span data-en="A personal space. Always in progress." data-zh="一个人的空间，持续生长。">A personal space. Always in progress.</span><a href="#top"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><img src="assets/arrow-up-right.svg" alt="" width="17" height="17"></a></div></footer>
+</main>
+<dialog class="wechat-dialog" aria-labelledby="wechat-title"><button class="dialog-close icon-button" type="button" data-wechat-close data-aria-en="Close WeChat QR code" data-aria-zh="关闭微信二维码" aria-label="Close WeChat QR code"><img src="assets/close.svg" alt="" width="24" height="24"></button><div class="wechat-layout"><div class="wechat-copy"><p class="eyebrow" data-en="A conversation, continued." data-zh="让对话，继续。">A conversation, continued.</p><h2 data-en="Let&#x27;s stay&lt;br&gt;&lt;em&gt;in touch.&lt;/em&gt;" data-zh="微信联系，&lt;br&gt;&lt;em&gt;从这里开始。&lt;/em&gt;" id="wechat-title">Let's stay<br><em>in touch.</em></h2><p data-en="Scan with WeChat to add me. On your phone, save this image and open it in WeChat." data-zh="用微信扫一扫添加我。在手机上，也可以保存二维码后在微信中识别。">Scan with WeChat to add me. On your phone, save this image and open it in WeChat.</p><a class="understated-link" data-wechat-download href="assets/wechat_en.jpg" download><span data-en="Save QR code" data-zh="保存二维码">Save QR code</span><img src="assets/arrow-down.svg" alt="" width="18" height="18"></a></div><div class="wechat-code"><img data-wechat-image src="assets/wechat_en.jpg" alt="William's WeChat QR code" width="1224" height="1605" loading="lazy"></div></div></dialog>
+<dialog class="project-dialog" aria-labelledby="project-dialog-title"><button class="dialog-close icon-button" type="button" data-close-dialog data-aria-en="Close project" data-aria-zh="关闭项目" aria-label="Close project"><img src="assets/close.svg" alt="" width="24" height="24"></button><div class="dialog-layout"><div class="dialog-image"><img data-dialog-image src="assets/domie-cad.webp" alt=""></div><div class="dialog-copy"><p class="eyebrow" data-dialog-category></p><h2 id="project-dialog-title"></h2><p data-dialog-description></p><p class="dialog-detail" data-dialog-detail></p><a class="button" data-dialog-link target="_blank" rel="noreferrer"><span data-dialog-link-label></span><img src="assets/arrow-up-right.svg" alt="" width="22" height="22"></a></div></div></dialog>
+<dialog class="photo-dialog" aria-label="Full-screen photograph"><button class="dialog-close icon-button" type="button" data-close-photo data-aria-en="Close photograph" data-aria-zh="关闭照片" aria-label="Close photograph"><img src="assets/close.svg" alt="" width="24" height="24"></button><img data-full-photo src="assets/photo-11.webp" alt="Oceanside stage and illuminated pier after dark"><p data-full-caption>Oceanside · California</p></dialog>
+<noscript><p class="no-script">Project sources: <a href="https://youtu.be/VNLKsv6CtYw">Domie</a> · <a href="https://js.design/f/KM63Du?p=YE90lv-dKO">ENNO</a> · <a href="https://github.com/Williamsjs0727/Group1-Final-Project">NYC apartment analysis</a></p></noscript>
+<script src="site-shell.js?v=gallery-20261013"></script>
+<script src="field-notes.js?v=gallery-20261013"></script>
+</body>
 </html>
