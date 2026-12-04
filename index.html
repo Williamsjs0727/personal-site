@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f8f9fd">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f4ed">
   <title>William Shi — A Personal Space</title><link rel="icon" href="data:,">
   <script>
     (() => {
@@ -25,13 +25,13 @@
       const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.themePreference = preference;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141721' : '#f8f9fd';
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1b1b18' : '#f7f4ed';
     })();
   </script>
   <link rel="preload" href="assets/cormorant-400.ttf" as="font" type="font/ttf" crossorigin>
 
-  <link rel="stylesheet" href="field-notes.css?v=scenes-20261204">
-  <link rel="stylesheet" href="studio.css?v=scenes-20261204">
+  <link rel="stylesheet" href="field-notes.css?v=gallery-20261204b">
+  <link rel="stylesheet" href="studio.css?v=gallery-20261204b">
   <meta name="description" content="Jingshan (William) Shi: product thinking, business perspective, selected projects and photography.">
   <link rel="canonical" href="https://jingshan-shi.com/">
   <meta property="og:type" content="website"><meta property="og:site_name" content="William Shi">
@@ -41,7 +41,7 @@
 </head>
 <body class="studio-home" data-title-en="William Shi — A Personal Space" data-title-zh="石京山 William Shi · 个人网站">
 <a class="skip" href="#work" data-en="Skip to selected work" data-zh="跳至精选作品">Skip to selected work</a>
-<header class="masthead" data-over-cover>
+<header class="masthead">
   <a class="identity" href="#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
   <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
     <a href="#work" data-en="Work" data-zh="作品">Work</a><a href="#about" data-en="About" data-zh="关于">About</a><a href="#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
@@ -49,80 +49,83 @@
   <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
 </header>
 <main id="top">
-  <section class="studio-cover" aria-labelledby="cover-name">
-    <div class="cover-heading">
-      <a class="cover-sample sample-interface" href="enno.html" data-local-link="enno.html" aria-label="Explore the ENNO prototype" data-aria-en="Explore the ENNO prototype" data-aria-zh="查看 ENNO 交互原型">
-        <span class="sample-print"><img src="assets/enno-01.webp" alt="" width="428" height="926"><img src="assets/enno-02.webp" alt="" width="428" height="926"></span>
-        <span class="sample-label">ENNO <span aria-hidden="true">↗</span></span>
-      </a>
-      <div class="cover-title">
-        <p class="cover-byline"><span lang="zh">石京山</span><span aria-hidden="true"></span><span lang="en">Jingshan Shi</span></p>
-        <h1 id="cover-name" lang="en">William <em>Shi</em><span>.</span></h1>
-        <p class="cover-intro" data-en="I work on products and operations in international telecom, and photograph the cities I pass through." data-zh="我在国际电信做产品与运营，也用镜头记录途经的城市。">I work on products and operations in international telecom, and photograph the cities I pass through.</p>
-        <a class="studio-action" href="#work"><span data-en="View selected work" data-zh="看精选作品">View selected work</span><img src="assets/arrow-down.svg" width="17" height="17" alt=""></a>
-      </div>
-      <a class="cover-sample sample-city" href="nyc.html" data-local-link="nyc.html" aria-label="Explore the New York apartment study" data-aria-en="Explore the New York apartment study" data-aria-zh="查看纽约选址分析">
-        <span class="sample-print"><img src="assets/analytics-map.png" alt="" width="1466" height="1090"></span>
-        <span class="sample-label"><span data-en="New York" data-zh="纽约">New York</span> <span aria-hidden="true">↗</span></span>
-      </a>
-    </div>
-
-    <fieldset class="cover-reel" data-walkthrough>
-      <legend class="visually-hidden" data-en="Choose a scene" data-zh="选择一个场景">Choose a scene</legend>
-      <input class="reel-radio visually-hidden" type="radio" id="reel-person" name="cover-scene" checked>
-      <input class="reel-radio visually-hidden" type="radio" id="reel-dome" name="cover-scene">
-      <input class="reel-radio visually-hidden" type="radio" id="reel-enno" name="cover-scene">
-      <input class="reel-radio visually-hidden" type="radio" id="reel-coast" name="cover-scene">
-      <div class="scene-picker">
-        <label for="reel-person"><span data-en="Portrait" data-zh="人物">Portrait</span></label>
-        <label for="reel-dome">Domie</label>
-        <label for="reel-enno">ENNO</label>
-        <label for="reel-coast">Oceanside</label>
-      </div>
-      <div class="scene-display">
-        <div class="scene-stories">
-          <div class="scene-story story-person">
-            <p class="scene-kind" data-en="Product &amp; operations" data-zh="产品与运营">Product &amp; operations</p>
-            <h2 data-en="Behind the work." data-zh="作品背后的我。">Behind the work.</h2>
-            <p class="scene-note" data-en="At China Mobile International, I worked on updates to a mobile plan for the Malaysian market." data-zh="在中国移动国际轮岗期间，我参与了马来西亚电话卡的产品迭代。">At China Mobile International, I worked on updates to a mobile plan for the Malaysian market.</p>
-            <a href="experience.html" data-local-link="experience.html"><span data-en="My experience" data-zh="个人经历">My experience</span><span aria-hidden="true">↗</span></a>
+  <section class="studio-cover" aria-labelledby="portfolio-owner">
+    <h1 class="visually-hidden" id="portfolio-owner" lang="en">William Shi</h1>
+    <fieldset class="cover-reel">
+      <legend class="visually-hidden" data-en="Choose a cover scene" data-zh="选择封面画面">Choose a cover scene</legend>
+      <input class="reel-radio visually-hidden" type="radio" id="reel-person" name="cover-scene" aria-controls="plate-person" aria-label="Portrait" data-aria-en="Portrait" data-aria-zh="人物" checked>
+      <input class="reel-radio visually-hidden" type="radio" id="reel-dome" name="cover-scene" aria-controls="plate-dome" aria-label="Domie">
+      <input class="reel-radio visually-hidden" type="radio" id="reel-enno" name="cover-scene" aria-controls="plate-enno" aria-label="ENNO">
+      <input class="reel-radio visually-hidden" type="radio" id="reel-coast" name="cover-scene" aria-controls="plate-coast" aria-label="Oceanside">
+      <div class="cover-stage">
+        <div class="cover-plate plate-person" id="plate-person">
+          <div class="room-wall" aria-hidden="true"></div>
+          <img class="room-portrait" src="assets/portrait-cutout.webp" alt="" width="1024" height="1536" fetchpriority="high">
+          <div class="room-copy">
+            <p class="cover-byline"><span lang="en">Jingshan Shi</span><span class="byline-rule" aria-hidden="true"></span><span lang="zh">石京山</span></p>
+            <p class="room-name" lang="en" aria-hidden="true">William <em>Shi<span>.</span></em></p>
+            <p class="room-statement" data-en="Ideas, in perspective." data-zh="以自己的视角，&lt;wbr&gt;&lt;span class=&quot;keep-phrase&quot;&gt;探索世界。&lt;/span&gt;">Ideas, in perspective.</p>
+            <p class="room-bio" data-en="I work on products and operations in international telecom, and photograph the cities I pass through." data-zh="我在国际电信做产品与运营，也用镜头记录途经的城市。">I work on products and operations in international telecom, and photograph the cities I pass through.</p>
+            <a class="room-action" href="#work"><span data-en="View selected work" data-zh="看精选作品">View selected work</span><img src="assets/arrow-down.svg" width="18" height="18" alt=""></a>
           </div>
-          <div class="scene-story story-dome">
-            <p class="scene-kind" data-en="Domie · New York" data-zh="Domie · 纽约">Domie · New York</p>
-            <h2 data-en="A rooftop that opens." data-zh="一座会开合的屋顶。">A rooftop that opens.</h2>
-            <p class="scene-note" data-en="Explore the CAD model for a folding dome that gives a New York rooftop another use as the weather changes." data-zh="看这座可折叠圆顶的 CAD 模型，了解纽约的屋顶如何随天气改变用途。">Explore the CAD model for a folding dome that gives a New York rooftop another use as the weather changes.</p>
-            <a href="domie.html" data-local-link="domie.html"><span data-en="Explore Domie" data-zh="走进 Domie">Explore Domie</span><span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="scene-story story-enno">
-            <p class="scene-kind" data-en="ENNO · Interaction design" data-zh="ENNO · 交互设计">ENNO · Interaction design</p>
-            <h2 data-en="Where shall we eat?" data-zh="今晚去哪儿吃？">Where shall we eat?</h2>
-            <p class="scene-note" data-en="Explore the three screens of my dining prototype, from choosing how many options to seeing a restaurant." data-zh="用三个原型画面，走一遍从选择推荐数量到看到餐厅的过程。">Explore the three screens of my dining prototype, from choosing how many options to seeing a restaurant.</p>
-            <a href="enno.html" data-local-link="enno.html"><span data-en="Explore ENNO" data-zh="走进 ENNO">Explore ENNO</span><span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="scene-story story-coast">
-            <p class="scene-kind" data-en="Oceanside · California" data-zh="欧申赛德 · 加利福尼亚州">Oceanside · California</p>
-            <h2 data-en="When the pier lights up." data-zh="栈桥亮起以后。">When the pier lights up.</h2>
-            <p class="scene-note" data-en="Two people sit in the glow of a beach stage. Behind them, the lights trace the pier out to sea." data-zh="两个人坐在海边舞台的灯光里，身后的栈桥把一串灯火带向海面。">Two people sit in the glow of a beach stage. Behind them, the lights trace the pier out to sea.</p>
-            <a href="photography.html?filter=coast#frame-oceanside" data-local-link="photography.html?filter=coast#frame-oceanside"><span data-en="View photograph" data-zh="查看这张照片">View photograph</span><span aria-hidden="true">↗</span></a>
-          </div>
+          <label class="room-plaque" for="reel-dome"><span>Domie</span><i aria-hidden="true">+</i></label>
         </div>
-        <div class="scene-media">
-          <div class="scene-frame frame-person"><img src="assets/portrait-cutout.webp" alt="" width="1024" height="1536" fetchpriority="high"></div>
-          <div class="scene-frame frame-dome"><img src="assets/domie-cad.webp" alt="" width="1448" height="1080" decoding="async"></div>
-          <div class="scene-frame frame-coast"><img src="assets/photo-11.webp" alt="" width="2400" height="1351" decoding="async"></div>
-          <div class="scene-frame frame-enno">
-            <div class="demo-panels" aria-live="polite">
-              <figure class="demo-panel" id="demo-options"><span class="demo-crop"><img src="assets/enno-01.webp" alt="" width="428" height="926"></span><figcaption data-en="One suggestion or three?" data-zh="想看一家，还是三家？">One suggestion or three?</figcaption></figure>
-              <figure class="demo-panel" id="demo-cuisine" hidden><span class="demo-crop"><img src="assets/enno-02.webp" alt="" width="428" height="926"></span><figcaption data-en="Pick up to three cuisines." data-zh="选出最多三种想吃的菜系。">Pick up to three cuisines.</figcaption></figure>
-              <figure class="demo-panel" id="demo-result" hidden><span class="demo-crop"><img src="assets/enno-03.webp" alt="" width="428" height="926"></span><figcaption data-en="Tonight’s suggestion is Nobo." data-zh="今晚的推荐是 Nobo。">Tonight’s suggestion is Nobo.</figcaption></figure>
+
+        <div class="cover-plate plate-study plate-dome" id="plate-dome">
+          <div class="plate-caption">
+            <p class="cover-byline" data-en="Spatial design · New York" data-zh="空间设计 · 纽约">Spatial design · New York</p>
+            <h2 lang="en">Domie<span>.</span></h2>
+            <p class="plate-note" data-en="A folding dome for a New York rooftop. Look closer at the ribs that give the shelter its shape." data-zh="给纽约屋顶设计的一座可折叠圆顶。拉近看，可以看清撑起穹顶的肋架。">A folding dome for a New York rooftop. Look closer at the ribs that give the shelter its shape.</p>
+            <a class="plate-link" href="domie.html" data-local-link="domie.html"><span data-en="Explore the project" data-zh="查看 Domie 项目">Explore the project</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <fieldset class="model-study">
+            <legend class="visually-hidden" data-en="Choose the model view" data-zh="选择模型视图">Choose the model view</legend>
+            <input class="visually-hidden" type="radio" name="model-view" id="model-whole" aria-controls="model-print" checked>
+            <input class="visually-hidden" type="radio" name="model-view" id="model-detail" aria-controls="model-print">
+            <div class="model-print" id="model-print">
+              <img class="model-overview" src="assets/domie-cad.webp" width="1448" height="1080" alt="CAD model of folding domes on a brick rooftop" data-alt-en="CAD model of folding domes on a brick rooftop" data-alt-zh="砖楼屋顶上的可折叠圆顶 CAD 模型">
+              <img class="model-closeup" src="assets/domie-cad.webp" width="1448" height="1080" alt="" aria-hidden="true">
             </div>
-            <div class="flow-controls demo-controls" role="group" aria-label="Dining prototype steps" data-aria-en="Dining prototype steps" data-aria-zh="餐厅原型步骤" hidden>
+            <div class="print-caption"><span lang="en">Domie · CAD</span><div class="model-options"><label for="model-whole" data-en="Full model" data-zh="整体">Full model</label><label for="model-detail" data-en="Roof detail" data-zh="屋顶细部">Roof detail</label></div></div>
+          </fieldset>
+        </div>
+
+        <div class="cover-plate plate-study plate-enno" id="plate-enno">
+          <div class="plate-caption">
+            <p class="cover-byline" data-en="Interaction design · Dining" data-zh="交互设计 · 餐厅推荐">Interaction design · Dining</p>
+            <h2 lang="en">ENNO<span>.</span></h2>
+            <p class="plate-note" data-en="What sounds good tonight? Three screens follow a diner from a craving to a restaurant recommendation." data-zh="今晚想吃什么？这是我做的餐厅推荐原型，从选择数量、挑菜系，一路走到今晚的餐厅。">What sounds good tonight? Three screens follow a diner from a craving to a restaurant recommendation.</p>
+            <a class="plate-link" href="enno.html" data-local-link="enno.html"><span data-en="Explore the prototype" data-zh="查看 ENNO 项目">Explore the prototype</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="prototype-study" data-walkthrough>
+            <div class="prototype-prints" aria-live="polite">
+              <figure class="prototype-frame" id="demo-options"><img src="assets/enno-01.webp" width="428" height="926" alt="Dining prototype showing one or three suggestions" data-alt-en="Dining prototype showing one or three suggestions" data-alt-zh="原型界面中一项和三项餐厅推荐的选项"><figcaption data-en="One suggestion or three?" data-zh="想看一家，还是三家？">One suggestion or three?</figcaption></figure>
+              <figure class="prototype-frame" id="demo-cuisine" hidden><img src="assets/enno-02.webp" width="428" height="926" alt="Cuisine preferences with three choices highlighted" data-alt-en="Cuisine preferences with three choices highlighted" data-alt-zh="三种菜系偏好同时高亮的原型界面"><figcaption data-en="Pick up to three cuisines." data-zh="选出最多三种想吃的菜系。">Pick up to three cuisines.</figcaption></figure>
+              <figure class="prototype-frame" id="demo-result" hidden><img src="assets/enno-03.webp" width="428" height="926" alt="The original Nobo recommendation card" data-alt-en="The original Nobo recommendation card" data-alt-zh="原型中 Nobo 餐厅的推荐卡"><figcaption data-en="Tonight’s suggestion is Nobo." data-zh="今晚推荐的是 Nobo。">Tonight’s suggestion is Nobo.</figcaption></figure>
+            </div>
+            <div class="print-caption"><span lang="en">ENNO · UI</span><div class="flow-controls prototype-options" role="group" aria-label="Dining prototype steps" data-aria-en="Dining prototype steps" data-aria-zh="餐厅原型步骤" hidden>
               <button type="button" aria-controls="demo-options" aria-pressed="true" data-en="Options" data-zh="数量">Options</button>
               <button type="button" aria-controls="demo-cuisine" aria-pressed="false" data-en="Cuisine" data-zh="菜系">Cuisine</button>
               <button type="button" aria-controls="demo-result" aria-pressed="false" data-en="Result" data-zh="结果">Result</button>
-            </div>
+            </div></div>
           </div>
         </div>
+
+        <div class="cover-plate plate-coast" id="plate-coast">
+          <img class="shore-photo" src="assets/photo-11.webp" alt="Oceanside beach stage and the illuminated pier at dusk" data-alt-en="Oceanside beach stage and the illuminated pier at dusk" data-alt-zh="日暮时的欧申赛德海边舞台与栈桥灯火" width="2400" height="1351" decoding="async">
+          <div class="shore-caption">
+            <p class="cover-byline" data-en="California · Photography" data-zh="加利福尼亚州 · 摄影">California · Photography</p>
+            <h2 lang="en">Oceanside<span>.</span></h2>
+            <p class="plate-note" data-en="Two figures sit in the light of the beach stage. Beyond them, the pier lights trace a line into the sea." data-zh="两个人坐在海边舞台的灯光里，身后的栈桥把一串灯火带向海面。">Two figures sit in the light of the beach stage. Beyond them, the pier lights trace a line into the sea.</p>
+            <a class="plate-link" href="photography.html?filter=coast#frame-oceanside" data-local-link="photography.html?filter=coast#frame-oceanside"><span data-en="View photograph" data-zh="查看这张照片">View photograph</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="scene-picker">
+        <label for="reel-person"><span class="picker-print picker-portrait" aria-hidden="true"><img src="assets/portrait-cutout.webp" width="1024" height="1536" alt=""></span><span data-en="Portrait" data-zh="人物">Portrait</span></label>
+        <label for="reel-dome"><span class="picker-print" aria-hidden="true"><img src="assets/domie-cad.webp" width="1448" height="1080" alt=""></span><span>Domie</span></label>
+        <label for="reel-enno"><span class="picker-print picker-interface" aria-hidden="true"><img src="assets/enno-02.webp" width="428" height="926" alt=""></span><span>ENNO</span></label>
+        <label for="reel-coast"><span class="picker-print" aria-hidden="true"><img src="assets/studio-thumb-11.webp" width="192" height="108" alt=""></span><span>Oceanside</span></label>
       </div>
     </fieldset>
   </section>
@@ -186,8 +189,8 @@
 <dialog class="wechat-dialog" aria-labelledby="wechat-title"><button class="dialog-close icon-button" type="button" data-wechat-close data-aria-en="Close WeChat QR code" data-aria-zh="关闭微信二维码" aria-label="Close WeChat QR code"><img src="assets/close.svg" alt="" width="24" height="24"></button><div class="wechat-layout"><div class="wechat-copy"><p class="eyebrow" data-en="A conversation, continued." data-zh="让对话，继续。">A conversation, continued.</p><h2 data-en="Let&#x27;s stay&lt;br&gt;&lt;em&gt;in touch.&lt;/em&gt;" data-zh="微信联系，&lt;br&gt;&lt;em&gt;从这里开始。&lt;/em&gt;" id="wechat-title">Let's stay<br><em>in touch.</em></h2><p data-en="Scan with WeChat to add me. On your phone, save this image and open it in WeChat." data-zh="用微信扫一扫添加我。在手机上，也可以保存二维码后在微信中识别。">Scan with WeChat to add me. On your phone, save this image and open it in WeChat.</p><a class="understated-link" data-wechat-download href="assets/wechat_en.jpg" download><span data-en="Save QR code" data-zh="保存二维码">Save QR code</span><img src="assets/arrow-down.svg" alt="" width="18" height="18"></a></div><div class="wechat-code"><img data-wechat-image src="assets/wechat_en.jpg" alt="William's WeChat QR code" width="1224" height="1605" loading="lazy"></div></div></dialog>
 <dialog class="photo-dialog" aria-label="Full-screen photograph" data-aria-en="Full-screen photograph" data-aria-zh="全屏照片"><button class="dialog-close icon-button" type="button" data-close-photo data-aria-en="Close photograph" data-aria-zh="关闭照片" aria-label="Close photograph"><img src="assets/close.svg" alt="" width="24" height="24"></button><img data-full-photo src="assets/photo-11.webp" alt="Oceanside stage and illuminated pier after dark"><p data-full-caption>Oceanside · California</p></dialog>
 <noscript><p class="no-script">Project sources: <a href="https://youtu.be/VNLKsv6CtYw">Domie</a> · <a href="https://js.design/f/KM63Du?p=YE90lv-dKO">ENNO</a> · <a href="https://github.com/Williamsjs0727/Group1-Final-Project">NYC apartment analysis</a></p></noscript>
-<script src="site-shell.js?v=scenes-20261204"></script>
-<script src="case-studies.js?v=scenes-20261204"></script>
-<script src="field-notes.js?v=scenes-20261204"></script>
+<script src="site-shell.js?v=gallery-20261204b"></script>
+<script src="case-studies.js?v=gallery-20261204b"></script>
+<script src="field-notes.js?v=gallery-20261204b"></script>
 </body>
 </html>

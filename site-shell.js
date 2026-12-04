@@ -30,8 +30,7 @@
     root.classList.add('theme-changing');
     root.dataset.theme = actual;
     root.dataset.themePreference = themePreference;
-    $('meta[name="theme-color"]').content = header.hasAttribute('data-over-cover')
-      ? '#090c15' : (actual === 'dark' ? '#141721' : '#f8f9fd');
+    $('meta[name="theme-color"]').content = actual === 'dark' ? '#1b1b18' : '#f7f4ed';
     updateThemeControls();
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-changing')));
     if (persist) {

@@ -96,17 +96,42 @@
     expand.focus({preventScroll: true});
   });
 
+  const stage = select('.cover-stage');
+  const scenes = Array.from(document.querySelectorAll('input[name="cover-scene"]'));
+  const plates = scenes.map(input => document.getElementById(input.getAttribute('aria-controls')));
+  function syncScene() {
+    scenes.forEach((input, index) => { plates[index].inert = !input.checked; });
+  }
+  scenes.forEach(input => input.addEventListener('change', syncScene));
+  addEventListener('pageshow', syncScene);
+  syncScene();
+
+  let touchStart = null;
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch') return;
+    if (!event.isPrimary || event.target.closest('a, button, label, input')) {
+      touchStart = null;
+      return;
+    }
+    touchStart = {id: event.pointerId, x: event.clientX, y: event.clientY};
+  });
+  stage.addEventListener('pointercancel', () => { touchStart = null; });
+  stage.addEventListener('pointerup', event => {
+    const start = touchStart;
+    touchStart = null;
+    if (!start || event.pointerId !== start.id) return;
+    const dx = event.clientX - start.x;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(event.clientY - start.y) * 1.4) return;
+    const activeIndex = scenes.findIndex(input => input.checked);
+    const next = scenes[activeIndex + (dx < 0 ? 1 : -1)];
+    next?.click();
+  });
+
   const nav = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
   const sections = nav.map(link => select(link.getAttribute('href')));
-  const header = select('.masthead');
-  const cover = select('.studio-cover');
-  const themeColor = select('meta[name="theme-color"]');
   let framePending = false;
   function highlightSection() {
     framePending = false;
-    const overCover = cover.getBoundingClientRect().bottom > header.offsetHeight;
-    header.toggleAttribute('data-over-cover', overCover);
-    themeColor.content = overCover ? '#090c15' : (root.dataset.theme === 'dark' ? '#141721' : '#f8f9fd');
     let current = -1;
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= innerHeight * .42) current = index;
