@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4ecde">
+  <meta name="theme-color" content="#f8f9fd">
   <title>ENNO · Where should we eat? — William Shi</title><link rel="icon" href="data:,">
   <script>
     (() => {
@@ -16,13 +16,14 @@
       const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.themePreference = preference;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171e18' : '#f4ecde';
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141721' : '#f8f9fd';
     })();
   </script>
   <link rel="preload" href="assets/cormorant-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="field-notes.css?v=portfolio-20261204">
-  <link rel="stylesheet" href="interior.css?v=portfolio-20261204">
-  <link rel="stylesheet" href="case-studies.css?v=portfolio-20261204">
+  <link rel="stylesheet" href="field-notes.css?v=scenes-20261204">
+  <link rel="stylesheet" href="interior.css?v=scenes-20261204">
+  <link rel="stylesheet" href="case-studies.css?v=scenes-20261204">
+  <link rel="stylesheet" href="studio.css?v=scenes-20261204">
   <link rel="canonical" href="https://jingshan-shi.com/enno.html">
   <meta name="description" content="Three original screens from a dining recommendation prototype led by William Shi.">
   <meta property="og:type" content="article"><meta property="og:site_name" content="William Shi">
@@ -32,10 +33,10 @@
   <meta property="og:image" content="https://jingshan-shi.com/assets/enno-03.webp">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="interior-page case-page" data-title-en="ENNO · Where should we eat? — William Shi" data-title-zh="ENNO · 今晚去哪儿吃？ — 石京山">
+<body class="interior-page case-page" data-case="enno" data-title-en="ENNO · Where should we eat? — William Shi" data-title-zh="ENNO · 今晚去哪儿吃？ — 石京山">
 <a class="skip" href="#content" data-en="Skip to case study" data-zh="跳至案例正文">Skip to case study</a>
 <header class="masthead">
-  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="A personal space" data-zh="一个人的观察与实践">A personal space</span></a>
+  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
   <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
     <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
   </nav>
@@ -49,13 +50,15 @@
       <h1 data-en="Where should&lt;br&gt;&lt;em&gt;we eat?&lt;/em&gt;" data-zh="今晚&lt;br&gt;&lt;em&gt;去哪儿吃？&lt;/em&gt;">Where should<br><em>we eat?</em></h1>
       <p class="case-intro" data-en="At university I led a recommendation prototype to help people decide where to eat and what to watch. The dining flow starts by asking how many choices you want to see." data-zh="本科期间，我主导了这款餐厅与电影推荐原型。选餐厅的第一步，是问你今天想看几个选项。">At university I led a recommendation prototype to help people decide where to eat and what to watch. The dining flow starts by asking how many choices you want to see.</p>
       <a class="button case-action" href="https://js.design/v?i=KM63Du&amp;p=YE90lv-dKO&amp;f=A46O4SmwNv2GeJqSVPlU7" target="_blank" rel="noreferrer"><span data-en="Play the dining prototype" data-zh="从第一步打开原型">Play the dining prototype</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a>
+
+    </div>
+    <div class="flow-frames">
       <div class="flow-controls" role="group" aria-label="Restaurant flow" data-aria-en="Restaurant flow" data-aria-zh="切换餐厅流程画面" hidden>
           <button type="button" aria-controls="flow-quantity" aria-pressed="false" data-en="Options" data-zh="推荐数量">Options</button>
           <button type="button" aria-controls="flow-cuisine" aria-pressed="false" data-en="Cuisine" data-zh="菜系偏好">Cuisine</button>
           <button type="button" aria-controls="flow-recommendation" aria-pressed="false" data-en="Result" data-zh="餐厅推荐">Result</button>
       </div>
-    </div>
-    <div class="flow-frames" aria-live="polite">
+      <div class="flow-panels" aria-live="polite">
         <figure class="flow-frame" id="flow-quantity">
           <div class="flow-stage"><img src="assets/enno-01.webp" width="428" height="926" alt="One or three recommendations" data-alt-en="One or three recommendations" data-alt-zh="选择推荐一家或三家餐厅"></div>
           <figcaption class="case-caption"><strong data-en="Decide how many." data-zh="先决定要几个答案。">Decide how many.</strong> <span data-en="The first screen offers one recommendation or three, depending on how much comparing feels right today." data-zh="第一个界面就能选只看一家，或保留三家来比较。">The first screen offers one recommendation or three, depending on how much comparing feels right today.</span></figcaption>
@@ -68,6 +71,7 @@
           <div class="flow-stage"><img src="assets/enno-03.webp" width="428" height="926" alt="Nobo recommendation card in the original prototype" data-alt-en="Nobo recommendation card in the original prototype" data-alt-zh="原型中的 Nobo 餐厅推荐卡片"></div>
           <figcaption class="case-caption"><strong data-en="Read one restaurant card." data-zh="用一张卡片看推荐。">Read one restaurant card.</strong> <span data-en="The Nobo example puts the restaurant, location, cuisine tags and save control in one place." data-zh="以 Nobo 为例，店名、地点、菜系标签和收藏入口都放在一张卡片上。">The Nobo example puts the restaurant, location, cuisine tags and save control in one place.</span></figcaption>
         </figure>
+      </div>
     </div>
   </section>
   <section class="case-reading">
@@ -76,7 +80,7 @@
   </section>
 </main>
 <footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="nyc.html" data-local-link="nyc.html"><span data-en="Next project · Finding a home in New York" data-zh="下一件作品 · 纽约选址">Next project · Finding a home in New York</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
-<script src="site-shell.js?v=portfolio-20261204"></script>
-<script src="case-studies.js?v=portfolio-20261204"></script>
+<script src="site-shell.js?v=scenes-20261204"></script>
+<script src="case-studies.js?v=scenes-20261204"></script>
 </body>
 </html>

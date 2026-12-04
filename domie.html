@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4ecde">
+  <meta name="theme-color" content="#f8f9fd">
   <title>Domie · Room on the roof — William Shi</title><link rel="icon" href="data:,">
   <script>
     (() => {
@@ -16,13 +16,14 @@
       const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.themePreference = preference;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171e18' : '#f4ecde';
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141721' : '#f8f9fd';
     })();
   </script>
   <link rel="preload" href="assets/cormorant-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="field-notes.css?v=portfolio-20261204">
-  <link rel="stylesheet" href="interior.css?v=portfolio-20261204">
-  <link rel="stylesheet" href="case-studies.css?v=portfolio-20261204">
+  <link rel="stylesheet" href="field-notes.css?v=scenes-20261204">
+  <link rel="stylesheet" href="interior.css?v=scenes-20261204">
+  <link rel="stylesheet" href="case-studies.css?v=scenes-20261204">
+  <link rel="stylesheet" href="studio.css?v=scenes-20261204">
   <link rel="canonical" href="https://jingshan-shi.com/domie.html">
   <meta name="description" content="A folding canopy concept for a New York rooftop, shown through its original CAD model and design film.">
   <meta property="og:type" content="article"><meta property="og:site_name" content="William Shi">
@@ -32,10 +33,10 @@
   <meta property="og:image" content="https://jingshan-shi.com/assets/domie-cad.webp">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="interior-page case-page" data-title-en="Domie · Room on the roof — William Shi" data-title-zh="Domie · 屋顶空间 — 石京山">
+<body class="interior-page case-page" data-case="domie" data-title-en="Domie · Room on the roof — William Shi" data-title-zh="Domie · 屋顶空间 — 石京山">
 <a class="skip" href="#content" data-en="Skip to case study" data-zh="跳至案例正文">Skip to case study</a>
 <header class="masthead">
-  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="A personal space" data-zh="一个人的观察与实践">A personal space</span></a>
+  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
   <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
     <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
   </nav>
@@ -61,6 +62,6 @@
   </section>
 </main>
 <footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="enno.html" data-local-link="enno.html"><span data-en="Next project · ENNO" data-zh="下一件作品 · ENNO">Next project · ENNO</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
-<script src="site-shell.js?v=portfolio-20261204"></script>
+<script src="site-shell.js?v=scenes-20261204"></script>
 </body>
 </html>

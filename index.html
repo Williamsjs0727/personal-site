@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f4ecde">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f8f9fd">
   <title>William Shi — A Personal Space</title><link rel="icon" href="data:,">
   <script>
     (() => {
@@ -25,12 +25,13 @@
       const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.themePreference = preference;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171e18' : '#f4ecde';
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141721' : '#f8f9fd';
     })();
   </script>
   <link rel="preload" href="assets/cormorant-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/gallery-scene.webp" as="image">
-  <link rel="stylesheet" href="field-notes.css?v=portfolio-20261204">
+
+  <link rel="stylesheet" href="field-notes.css?v=scenes-20261204">
+  <link rel="stylesheet" href="studio.css?v=scenes-20261204">
   <meta name="description" content="Jingshan (William) Shi: product thinking, business perspective, selected projects and photography.">
   <link rel="canonical" href="https://jingshan-shi.com/">
   <meta property="og:type" content="website"><meta property="og:site_name" content="William Shi">
@@ -38,78 +39,155 @@
   <meta property="og:url" content="https://jingshan-shi.com/"><meta property="og:image" content="https://jingshan-shi.com/assets/gallery-scene.webp">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body data-title-en="William Shi — A Personal Space" data-title-zh="石京山 William Shi · 个人网站">
+<body class="studio-home" data-title-en="William Shi — A Personal Space" data-title-zh="石京山 William Shi · 个人网站">
 <a class="skip" href="#work" data-en="Skip to selected work" data-zh="跳至精选作品">Skip to selected work</a>
-<header class="masthead">
-  <a class="identity" href="#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="A personal space" data-zh="一个人的观察与实践">A personal space</span></a>
+<header class="masthead" data-over-cover>
+  <a class="identity" href="#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
   <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
     <a href="#work" data-en="Work" data-zh="作品">Work</a><a href="#about" data-en="About" data-zh="关于">About</a><a href="#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
   </nav>
   <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
 </header>
 <main id="top">
-  <section class="gallery-journey" aria-label="An introduction to William's world" data-aria-en="An introduction to William's world" data-aria-zh="认识石京山">
-    <div class="gallery-viewport">
-      <div class="gallery-camera" aria-hidden="true"><img class="gallery-background gallery-background-light" src="assets/gallery-scene.webp" alt="" width="1487" height="1058" fetchpriority="high"><img class="gallery-background gallery-background-dark" src="assets/gallery-scene-dark.webp" alt="" width="1487" height="1058" decoding="async"></div>
-      <img class="gallery-portrait" src="assets/portrait-cutout.webp" width="1024" height="1536" alt="Jingshan William Shi" fetchpriority="high">
-      <div class="hero-copy">
-        <p class="eyebrow personal-name">JINGSHAN <span>·</span> 石京山</p>
-        <h1>William<br>Shi<span>.</span></h1>
-        <p class="hero-statement" data-en="Ideas, in perspective." data-zh="以自己的视角，&lt;wbr&gt;&lt;span class=&quot;keep-phrase&quot;&gt;探索世界。&lt;/span&gt;">Ideas, in perspective.</p>
-        <p class="hero-description" data-en="I work on telecom products and operations, and photograph cities along the way." data-zh="在国际电信做产品与运营，用镜头记录城市。">I work on telecom products and operations, and photograph cities along the way.</p>
-        <a class="button" href="#work"><span data-en="View selected work" data-zh="看精选作品">View selected work</span><img src="assets/arrow-down.svg" alt="" width="22" height="22"></a>
-      </div>
-      <a class="exhibit-hotspot" href="domie.html" data-local-link="domie.html" data-aria-en="Explore the Domie case study" data-aria-zh="查看 Domie 案例" aria-label="Explore the Domie case study"><span data-en="Next" data-zh="下一站">Next</span><b>Domie</b><img src="assets/arrow-up-right.svg" alt="" width="18" height="18"></a>
-      <div class="journey-work" aria-hidden="true" inert>
-        <p class="eyebrow" data-en="The work / A closer look" data-zh="作品 / 走近一点">The work / A closer look</p>
-        <h2 data-en="Room for&lt;br&gt;&lt;em&gt;possibility.&lt;/em&gt;" data-zh="让屋顶，&lt;br&gt;&lt;em&gt;多一种可能。&lt;/em&gt;">Room for<br><em>possibility.</em></h2>
-        <p data-en="Domie explores a simple question: what else could a New York rooftop become?" data-zh="Domie 从一个问题出发：纽约的屋顶，还能成为怎样的空间？">Domie explores a simple question: what else could a New York rooftop become?</p>
-        <a class="button" href="domie.html" data-local-link="domie.html"><span data-en="Discover Domie" data-zh="走近 Domie">Discover Domie</span><img src="assets/arrow-up-right.svg" alt="" width="22" height="22"></a>
-        <a class="understated-link" href="#work"><span data-en="Continue to selected work" data-zh="继续浏览精选作品">Continue to selected work</span><img src="assets/arrow-down.svg" alt="" width="17" height="17"></a>
-      </div>
-      <div class="gallery-footer"><p class="education">Columbia MSc <span>·</span> UCL BSc</p><nav class="chapter-nav" data-aria-en="Explore the chapters" data-aria-zh="浏览网站章节" aria-label="Explore the chapters"><a href="#top" aria-current="location" data-en="Profile" data-zh="人物">Profile</a><span aria-hidden="true"></span><a href="#work" data-en="Work" data-zh="作品">Work</a><span aria-hidden="true"></span><a href="#notes" data-en="Photography" data-zh="摄影">Photography</a></nav><p class="scene-credit" data-en="Oceanside · Through my lens" data-zh="Oceanside · 我的镜头">Oceanside · Through my lens</p></div>
-      <span class="scroll-cue" aria-hidden="true"><img src="assets/arrow-down.svg" alt="" width="18" height="18"></span>
-    </div>
-  </section>
-  <section class="work section" id="work" aria-labelledby="work-title">
-    <div class="section-label"><span data-en="01 / The work" data-zh="01 / 我的作品">01 / The work</span><span data-en="From curiosity to something tangible" data-zh="让好奇，成为具体的作品">From curiosity to something tangible</span></div>
-    <div class="section-intro reveal"><h2 id="work-title" data-en="Ideas worth<br><em>stepping into.</em>" data-zh="值得走进去的<br><em>想法。</em>">Ideas worth<br><em>stepping into.</em></h2><p data-en="A space to rethink. A decision to simplify. A city to understand. Three projects, three ways of looking a little closer." data-zh="重新想象一个空间，简化一次选择，读懂一座城市。三个项目，三种观察与实践的方式。">A space to rethink. A decision to simplify. A city to understand. Three projects, three ways of looking a little closer.</p></div>
-    <div class="project-list">
-      <a class="project project-featured reveal" href="domie.html" data-local-link="domie.html">
-        <span class="project-media"><img src="assets/domie-cad.webp" width="1448" height="1080" alt="" loading="lazy"><span class="project-index">01 / SPATIAL PRODUCT</span></span>
-        <span class="project-info"><span><span class="eyebrow" data-en="New York / Spatial product · CAD" data-zh="纽约 / 空间产品 · CAD">New York / Spatial product · CAD</span><strong>Domie</strong><span class="project-description" data-en="A folding shelter for a city rooftop." data-zh="一座能随天气开合的纽约屋顶。">A folding shelter for a city rooftop.</span></span><img src="assets/arrow-up-right.svg" width="30" height="30" alt=""></span>
+  <section class="studio-cover" aria-labelledby="cover-name">
+    <div class="cover-heading">
+      <a class="cover-sample sample-interface" href="enno.html" data-local-link="enno.html" aria-label="Explore the ENNO prototype" data-aria-en="Explore the ENNO prototype" data-aria-zh="查看 ENNO 交互原型">
+        <span class="sample-print"><img src="assets/enno-01.webp" alt="" width="428" height="926"><img src="assets/enno-02.webp" alt="" width="428" height="926"></span>
+        <span class="sample-label">ENNO <span aria-hidden="true">↗</span></span>
       </a>
-      <div class="project-pair">
-        <a class="project reveal" href="enno.html" data-local-link="enno.html">
-          <span class="project-media enno-contact-sheet"><span class="project-index">02 / PRODUCT EXPERIENCE</span>
-            <img src="assets/enno-01.webp" width="428" height="926" alt="" loading="lazy">
-            <img src="assets/enno-02.webp" width="428" height="926" alt="" loading="lazy">
-            <img src="assets/enno-03.webp" width="428" height="926" alt="" loading="lazy">
-          </span>
-          <span class="project-info"><span><span class="eyebrow" data-en="ENNO / Interaction design" data-zh="ENNO / 交互设计">ENNO / Interaction design</span><strong data-en="Where should we eat?" data-zh="今晚去哪儿吃？">Where should we eat?</strong></span><img src="assets/arrow-up-right.svg" width="28" height="28" alt=""></span>
-        </a>
-        <a class="project reveal" href="nyc.html" data-local-link="nyc.html">
-          <span class="project-media project-media-data"><img src="assets/analytics-map.png" width="1466" height="1090" alt="" loading="lazy"><span class="project-index">03 / DATA &amp; CITY LIFE</span></span>
-          <span class="project-info"><span><span class="eyebrow" data-en="New York / Data analysis" data-zh="纽约 / 数据分析">New York / Data analysis</span><strong data-en="A quieter, greener place within reach." data-zh="在预算内，找个安静又有绿意的街区。">A quieter, greener place within reach.</strong><span class="project-description" data-en="Rent, street trees and 311 complaints by ZIP code." data-zh="按邮区比较租金、街道树木和 311 投诉。">Rent, street trees and 311 complaints by ZIP code.</span></span><img src="assets/arrow-up-right.svg" width="28" height="28" alt=""></span>
-        </a>
+      <div class="cover-title">
+        <p class="cover-byline"><span lang="zh">石京山</span><span aria-hidden="true"></span><span lang="en">Jingshan Shi</span></p>
+        <h1 id="cover-name" lang="en">William <em>Shi</em><span>.</span></h1>
+        <p class="cover-intro" data-en="I work on products and operations in international telecom, and photograph the cities I pass through." data-zh="我在国际电信做产品与运营，也用镜头记录途经的城市。">I work on products and operations in international telecom, and photograph the cities I pass through.</p>
+        <a class="studio-action" href="#work"><span data-en="View selected work" data-zh="看精选作品">View selected work</span><img src="assets/arrow-down.svg" width="17" height="17" alt=""></a>
+      </div>
+      <a class="cover-sample sample-city" href="nyc.html" data-local-link="nyc.html" aria-label="Explore the New York apartment study" data-aria-en="Explore the New York apartment study" data-aria-zh="查看纽约选址分析">
+        <span class="sample-print"><img src="assets/analytics-map.png" alt="" width="1466" height="1090"></span>
+        <span class="sample-label"><span data-en="New York" data-zh="纽约">New York</span> <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+
+    <fieldset class="cover-reel" data-walkthrough>
+      <legend class="visually-hidden" data-en="Choose a scene" data-zh="选择一个场景">Choose a scene</legend>
+      <input class="reel-radio visually-hidden" type="radio" id="reel-person" name="cover-scene" checked>
+      <input class="reel-radio visually-hidden" type="radio" id="reel-dome" name="cover-scene">
+      <input class="reel-radio visually-hidden" type="radio" id="reel-enno" name="cover-scene">
+      <input class="reel-radio visually-hidden" type="radio" id="reel-coast" name="cover-scene">
+      <div class="scene-picker">
+        <label for="reel-person"><span data-en="Portrait" data-zh="人物">Portrait</span></label>
+        <label for="reel-dome">Domie</label>
+        <label for="reel-enno">ENNO</label>
+        <label for="reel-coast">Oceanside</label>
+      </div>
+      <div class="scene-display">
+        <div class="scene-stories">
+          <div class="scene-story story-person">
+            <p class="scene-kind" data-en="Product &amp; operations" data-zh="产品与运营">Product &amp; operations</p>
+            <h2 data-en="Behind the work." data-zh="作品背后的我。">Behind the work.</h2>
+            <p class="scene-note" data-en="At China Mobile International, I worked on updates to a mobile plan for the Malaysian market." data-zh="在中国移动国际轮岗期间，我参与了马来西亚电话卡的产品迭代。">At China Mobile International, I worked on updates to a mobile plan for the Malaysian market.</p>
+            <a href="experience.html" data-local-link="experience.html"><span data-en="My experience" data-zh="个人经历">My experience</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="scene-story story-dome">
+            <p class="scene-kind" data-en="Domie · New York" data-zh="Domie · 纽约">Domie · New York</p>
+            <h2 data-en="A rooftop that opens." data-zh="一座会开合的屋顶。">A rooftop that opens.</h2>
+            <p class="scene-note" data-en="Explore the CAD model for a folding dome that gives a New York rooftop another use as the weather changes." data-zh="看这座可折叠圆顶的 CAD 模型，了解纽约的屋顶如何随天气改变用途。">Explore the CAD model for a folding dome that gives a New York rooftop another use as the weather changes.</p>
+            <a href="domie.html" data-local-link="domie.html"><span data-en="Explore Domie" data-zh="走进 Domie">Explore Domie</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="scene-story story-enno">
+            <p class="scene-kind" data-en="ENNO · Interaction design" data-zh="ENNO · 交互设计">ENNO · Interaction design</p>
+            <h2 data-en="Where shall we eat?" data-zh="今晚去哪儿吃？">Where shall we eat?</h2>
+            <p class="scene-note" data-en="Explore the three screens of my dining prototype, from choosing how many options to seeing a restaurant." data-zh="用三个原型画面，走一遍从选择推荐数量到看到餐厅的过程。">Explore the three screens of my dining prototype, from choosing how many options to seeing a restaurant.</p>
+            <a href="enno.html" data-local-link="enno.html"><span data-en="Explore ENNO" data-zh="走进 ENNO">Explore ENNO</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="scene-story story-coast">
+            <p class="scene-kind" data-en="Oceanside · California" data-zh="欧申赛德 · 加利福尼亚州">Oceanside · California</p>
+            <h2 data-en="When the pier lights up." data-zh="栈桥亮起以后。">When the pier lights up.</h2>
+            <p class="scene-note" data-en="Two people sit in the glow of a beach stage. Behind them, the lights trace the pier out to sea." data-zh="两个人坐在海边舞台的灯光里，身后的栈桥把一串灯火带向海面。">Two people sit in the glow of a beach stage. Behind them, the lights trace the pier out to sea.</p>
+            <a href="photography.html?filter=coast#frame-oceanside" data-local-link="photography.html?filter=coast#frame-oceanside"><span data-en="View photograph" data-zh="查看这张照片">View photograph</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="scene-media">
+          <div class="scene-frame frame-person"><img src="assets/portrait-cutout.webp" alt="" width="1024" height="1536" fetchpriority="high"></div>
+          <div class="scene-frame frame-dome"><img src="assets/domie-cad.webp" alt="" width="1448" height="1080" decoding="async"></div>
+          <div class="scene-frame frame-coast"><img src="assets/photo-11.webp" alt="" width="2400" height="1351" decoding="async"></div>
+          <div class="scene-frame frame-enno">
+            <div class="demo-panels" aria-live="polite">
+              <figure class="demo-panel" id="demo-options"><span class="demo-crop"><img src="assets/enno-01.webp" alt="" width="428" height="926"></span><figcaption data-en="One suggestion or three?" data-zh="想看一家，还是三家？">One suggestion or three?</figcaption></figure>
+              <figure class="demo-panel" id="demo-cuisine" hidden><span class="demo-crop"><img src="assets/enno-02.webp" alt="" width="428" height="926"></span><figcaption data-en="Pick up to three cuisines." data-zh="选出最多三种想吃的菜系。">Pick up to three cuisines.</figcaption></figure>
+              <figure class="demo-panel" id="demo-result" hidden><span class="demo-crop"><img src="assets/enno-03.webp" alt="" width="428" height="926"></span><figcaption data-en="Tonight’s suggestion is Nobo." data-zh="今晚的推荐是 Nobo。">Tonight’s suggestion is Nobo.</figcaption></figure>
+            </div>
+            <div class="flow-controls demo-controls" role="group" aria-label="Dining prototype steps" data-aria-en="Dining prototype steps" data-aria-zh="餐厅原型步骤" hidden>
+              <button type="button" aria-controls="demo-options" aria-pressed="true" data-en="Options" data-zh="数量">Options</button>
+              <button type="button" aria-controls="demo-cuisine" aria-pressed="false" data-en="Cuisine" data-zh="菜系">Cuisine</button>
+              <button type="button" aria-controls="demo-result" aria-pressed="false" data-en="Result" data-zh="结果">Result</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="studio-work studio-wrap" id="work" aria-labelledby="work-title">
+    <div class="spread-heading"><h2 id="work-title" data-en="Selected &lt;em&gt;work.&lt;/em&gt;" data-zh="精选作品">Selected <em>work.</em></h2><p data-en="Space, interaction and city data." data-zh="空间设计、产品交互与城市数据。">Space, interaction and city data.</p></div>
+    <div class="work-index">
+      <a class="work-entry entry-dome" href="domie.html" data-local-link="domie.html">
+        <span class="work-proof"><img src="assets/domie-cad.webp" width="1448" height="1080" alt="" loading="lazy"></span>
+        <span class="work-text"><span class="work-kind" data-en="Spatial design · CAD" data-zh="空间设计 · CAD">Spatial design · CAD</span><strong>Domie</strong><span class="work-blurb" data-en="A folding shelter for a New York rooftop." data-zh="给纽约屋顶设计一座可随天气开合的圆顶。">A folding shelter for a New York rooftop.</span></span>
+        <span class="work-open" aria-hidden="true"><img src="assets/arrow-up-right.svg" width="24" height="24" alt=""></span>
+      </a>
+      <a class="work-entry entry-enno" href="enno.html" data-local-link="enno.html">
+        <span class="work-proof work-phones"><img src="assets/enno-01.webp" width="428" height="926" alt="" loading="lazy"><img src="assets/enno-02.webp" width="428" height="926" alt="" loading="lazy"><img src="assets/enno-03.webp" width="428" height="926" alt="" loading="lazy"></span>
+        <span class="work-text"><span class="work-kind" data-en="Product design · Prototype" data-zh="产品交互 · 可点击原型">Product design · Prototype</span><strong>ENNO</strong><span class="work-blurb" data-en="Choose a cuisine. Find somewhere to eat." data-zh="从今天想吃的菜系，找到今晚的餐厅。">Choose a cuisine. Find somewhere to eat.</span></span>
+        <span class="work-open" aria-hidden="true"><img src="assets/arrow-up-right.svg" width="24" height="24" alt=""></span>
+      </a>
+      <a class="work-entry entry-nyc" href="nyc.html" data-local-link="nyc.html">
+        <span class="work-proof"><img src="assets/analytics-map.png" width="1466" height="1090" alt="" loading="lazy"></span>
+        <span class="work-text"><span class="work-kind" data-en="City data · SQL" data-zh="城市数据 · SQL">City data · SQL</span><strong data-en="Where to live in NYC" data-zh="在纽约，住哪里？">Where to live in NYC</strong><span class="work-blurb" data-en="Rent, street trees and 311 complaints, by ZIP code." data-zh="按邮区比较租金、街道树木和 311 投诉。">Rent, street trees and 311 complaints, by ZIP code.</span></span>
+        <span class="work-open" aria-hidden="true"><img src="assets/arrow-up-right.svg" width="24" height="24" alt=""></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="about section" id="about" aria-labelledby="about-title">
+    <div class="about-layout"><div class="about-copy reveal"><h2 id="about-title" data-en="About &lt;em&gt;me.&lt;/em&gt;" data-zh="关于我">About <em>me.</em></h2><p data-en="I’m Jingshan “William” Shi, a Columbia and UCL graduate. During my rotations at China Mobile International, I worked on feature updates for a Malaysian mobile service." data-zh="我是石京山（William），毕业于哥伦比亚大学和伦敦大学学院。在中国移动国际轮岗期间，我参与了马来西亚电话卡的产品迭代，梳理需要更新的功能。">I’m Jingshan “William” Shi, a Columbia and UCL graduate. During my rotations at China Mobile International, I worked on feature updates for a Malaysian mobile service.</p><a class="understated-link" href="experience.html" data-local-link="experience.html"><span data-en="Read my full experience" data-zh="了解完整经历">Read my full experience</span><img src="assets/arrow-up-right.svg" alt="" width="20" height="20"></a></div><div class="experience-list reveal"><a href="experience.html#cmi" data-local-link="experience.html#cmi" class="experience-current"><span class="eyebrow" data-en="Now / 2025 — present" data-zh="现在 / 2025 — 至今">Now / 2025 — present</span><h3>China Mobile<br>International</h3><p data-en="Graduate Trainee · Telecom & global business" data-zh="Graduate Trainee · 电信与国际业务">Graduate Trainee · Telecom & global business</p><img src="assets/arrow-up-right.svg" alt="" width="23" height="23"></a><p class="past-role">Authentic Brands Group<span data-en="Brand management" data-zh="品牌管理">Brand management</span></p><p class="past-role">Poppy<span data-en="Product operations" data-zh="产品运营">Product operations</span></p><p class="past-role">DiDi<span data-en="Product management" data-zh="产品管理">Product management</span></p><div class="education-records"><p class="eyebrow education-label" data-en="Education" data-zh="学习经历">Education</p><ul class="education-schools"><li class="education-school"><span class="education-mark education-mark-columbia"><img class="school-mark-light" src="assets/columbia-wordmark-light.svg" alt="Columbia University" width="156" height="23" loading="lazy"><img class="school-mark-dark" src="assets/columbia-wordmark-dark.svg" alt="" aria-hidden="true" width="156" height="23" loading="lazy"></span><p class="education-detail"><span data-en="MSc" data-zh="MSc · 硕士">MSc</span><span class="education-year">2023–25</span></p></li><li class="education-school"><span class="education-mark education-mark-ucl"><img class="school-mark-light" src="assets/ucl-wordmark-light.svg" alt="University College London" width="88" height="25" loading="lazy"><img class="school-mark-dark" src="assets/ucl-wordmark-dark.svg" alt="" aria-hidden="true" width="88" height="25" loading="lazy"></span><p class="education-detail"><span data-en="BSc" data-zh="BSc · 学士">BSc</span><span class="education-year">2020–23</span></p></li></ul></div></div></div>
+  </section>
+  <section class="studio-photos" id="notes" aria-labelledby="notes-title">
+    <div class="studio-wrap">
+      <div class="spread-heading">
+        <h2 id="notes-title" data-en="Field &lt;em&gt;notes.&lt;/em&gt;" data-zh="镜头手记">Field <em>notes.</em></h2>
+        <a class="section-link" href="photography.html" data-local-link="photography.html"><span data-en="All 18 photographs" data-zh="浏览全部 18 张摄影作品">All 18 photographs</span><img src="assets/arrow-up-right.svg" width="18" height="18" alt=""></a>
+      </div>
+      <div class="photo-bench">
+        <div class="photo-window" id="photo-window">
+          <img data-main-photo src="assets/photo-11.webp" alt="Oceanside stage and illuminated pier after dark" width="2400" height="1351" loading="lazy">
+          <button class="photo-expand" type="button" data-aria-en="View photograph full screen" data-aria-zh="全屏查看照片" aria-label="View photograph full screen" hidden><img src="assets/arrow-up-right.svg" alt="" width="20" height="20"></button>
+        </div>
+        <div class="photo-desk">
+          <div class="photo-description" aria-live="polite" aria-atomic="true">
+            <p data-photo-place>California</p><h3 data-photo-title>Oceanside</h3>
+            <p data-photo-note>Two figures sit in the light of the beach stage. Behind them, the pier lights trace a line into the water.</p>
+          </div>
+          <div class="photo-zoom" role="group" aria-label="Photograph magnification" data-aria-en="Photograph magnification" data-aria-zh="照片观看倍率" hidden>
+            <button type="button" data-zoom="1" aria-controls="photo-window" aria-pressed="true"><span>1×</span> <span data-en="Full frame" data-zh="全景">Full frame</span></button>
+            <button type="button" data-zoom="2" aria-controls="photo-window" aria-pressed="false"><span>2×</span> <span data-en="Detail" data-zh="细看">Detail</span></button>
+          </div>
+          <div class="photo-choices" role="group" aria-label="Choose a photograph" data-aria-en="Choose a photograph" data-aria-zh="选择照片" hidden>
+            <button type="button" data-photo="11" data-place-en="California" data-place-zh="加利福尼亚州" data-description-en="Oceanside stage and illuminated pier after dark" data-description-zh="欧申赛德海滩入夜后亮起灯光的舞台和栈桥" data-note-en="Two figures sit in the light of the beach stage. Behind them, the pier lights trace a line into the water." data-note-zh="海边舞台的灯光里坐着两个人，身后的栈桥把一串灯火带向海面。" data-detail-en="Look at the two figures on the lit stage, just below the pier lights." data-detail-zh="看灯火下的舞台，两个人影就在栈桥前。" data-point="50% 72%" aria-pressed="true"><img src="assets/studio-thumb-11.webp" width="192" height="109" loading="lazy" alt=""><span data-en="Oceanside" data-zh="海滨余光">Oceanside</span></button>
+            <button type="button" data-photo="05" data-place-en="California" data-place-zh="加利福尼亚州" data-description-en="Santa Monica shoreline in soft afternoon light" data-description-zh="午后柔和光线下的圣莫尼卡海岸" data-note-en="A line of white surf separates the crowded sand from the open water." data-note-zh="一道白浪划过沙滩，把岸上的人群与开阔的海面分开。" data-detail-en="Follow the white seam where the waves meet the beach." data-detail-zh="沿着浪尖的白线，可以看清海水与沙滩的交界。" data-point="50% 64%" aria-pressed="false"><img src="assets/studio-thumb-05.webp" width="192" height="128" loading="lazy" alt=""><span data-en="Santa Monica" data-zh="圣莫尼卡">Santa Monica</span></button>
+            <button type="button" data-photo="14" data-place-en="England" data-place-zh="英格兰" data-description-en="London Eye and Westminster skyline across the river" data-description-zh="隔河望向伦敦眼和威斯敏斯特的天际线" data-note-en="Across the Thames, the London Eye rises above the low line of the riverbank." data-note-zh="隔着泰晤士河，伦敦眼高出低平的河岸线。" data-detail-en="The rim and spokes of the London Eye stand out against the pale sky." data-detail-zh="靠近看，轮圈和辐条在浅色天空前勾出了伦敦眼的轮廓。" data-point="20% 42%" aria-pressed="false"><img src="assets/studio-thumb-14.webp" width="192" height="109" loading="lazy" alt=""><span data-en="London" data-zh="伦敦">London</span></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <section class="about section" id="about" aria-labelledby="about-title">
-    <div class="section-label"><span data-en="02 / The person" data-zh="02 / 关于我">02 / The person</span><span>JINGSHAN “WILLIAM” SHI</span></div>
-    <div class="about-layout"><div class="about-copy reveal"><h2 id="about-title" data-en="A curious mind.<br><em>An open world.</em>" data-zh="保持好奇，<br><em>也把握方向。</em>">A curious mind.<br><em>An open world.</em></h2><p data-en="I’m Jingshan “William” Shi, a Columbia and UCL graduate. During my rotations at China Mobile International, I worked on feature updates for a Malaysian mobile service." data-zh="我是石京山（William），毕业于哥伦比亚大学和伦敦大学学院。在中国移动国际轮岗期间，我参与了马来西亚电话卡的产品迭代，梳理需要更新的功能。">I’m Jingshan “William” Shi, a Columbia and UCL graduate. During my rotations at China Mobile International, I worked on feature updates for a Malaysian mobile service.</p><a class="understated-link" href="experience.html" data-local-link="experience.html"><span data-en="Read my full experience" data-zh="了解完整经历">Read my full experience</span><img src="assets/arrow-up-right.svg" alt="" width="20" height="20"></a></div><div class="experience-list reveal"><a href="experience.html#cmi" data-local-link="experience.html#cmi" class="experience-current"><span class="eyebrow" data-en="Now / 2025 — present" data-zh="现在 / 2025 — 至今">Now / 2025 — present</span><h3>China Mobile<br>International</h3><p data-en="Graduate Trainee · Telecom & global business" data-zh="Graduate Trainee · 电信与国际业务">Graduate Trainee · Telecom & global business</p><img src="assets/arrow-up-right.svg" alt="" width="23" height="23"></a><p class="past-role">Authentic Brands Group<span data-en="Brand management" data-zh="品牌管理">Brand management</span></p><p class="past-role">Poppy<span data-en="Product operations" data-zh="产品运营">Product operations</span></p><p class="past-role">DiDi<span data-en="Product management" data-zh="产品管理">Product management</span></p><div class="education-records"><p class="eyebrow education-label" data-en="Education" data-zh="学习经历">Education</p><ul class="education-schools"><li class="education-school"><span class="education-mark education-mark-columbia"><img class="school-mark-light" src="assets/columbia-wordmark-light.svg" alt="Columbia University" width="156" height="23" loading="lazy"><img class="school-mark-dark" src="assets/columbia-wordmark-dark.svg" alt="" aria-hidden="true" width="156" height="23" loading="lazy"></span><p class="education-detail"><span data-en="MSc" data-zh="MSc · 硕士">MSc</span><span class="education-year">2023–25</span></p></li><li class="education-school"><span class="education-mark education-mark-ucl"><img class="school-mark-light" src="assets/ucl-wordmark-light.svg" alt="University College London" width="88" height="25" loading="lazy"><img class="school-mark-dark" src="assets/ucl-wordmark-dark.svg" alt="" aria-hidden="true" width="88" height="25" loading="lazy"></span><p class="education-detail"><span data-en="BSc" data-zh="BSc · 学士">BSc</span><span class="education-year">2020–23</span></p></li></ul></div></div></div>
-  </section>
-  <section class="notes" id="notes" aria-labelledby="notes-title">
-    <div class="notes-intro section"><div class="section-label"><span data-en="03 / The perspective" data-zh="03 / 我的视角">03 / The perspective</span><span>FUJIFILM / FIELD NOTES</span></div><div class="section-intro reveal"><h2 id="notes-title" data-en="The world,<br><em>a little closer.</em>" data-zh="把世界，<br><em>看近一点。</em>">The world,<br><em>a little closer.</em></h2><p data-en="Away from work, I follow city light, quiet coastlines and moments that ask you to slow down." data-zh="工作之外，用镜头记录城市光线、安静的海岸，以及那些值得慢下来看的瞬间。">Away from work, I follow city light, quiet coastlines and moments that ask you to slow down.</p></div></div>
-    <div class="photo-stage"><img data-main-photo src="assets/photo-11.webp" alt="Oceanside stage and illuminated pier after dark" width="2400" height="1351" loading="lazy"><div class="photo-caption"><div><span class="eyebrow" data-en="Through my lens" data-zh="我的镜头">Through my lens</span><h3 data-photo-title>Oceanside</h3><span data-photo-place>California</span></div><button class="photo-expand icon-button" type="button" data-aria-en="View photograph full screen" data-aria-zh="全屏查看照片" aria-label="View photograph full screen"><img src="assets/arrow-up-right.svg" alt="" width="25" height="25"></button></div></div>
-    <div class="photo-bottom"><div class="photo-picker" role="group" aria-label="Choose a photograph" data-aria-en="Choose a photograph" data-aria-zh="选择照片"><button type="button" data-photo="11" data-place-en="California" data-place-zh="加利福尼亚州" data-description-en="Oceanside stage and illuminated pier after dark" data-description-zh="欧申赛德海滩入夜后亮起灯光的舞台和栈桥" aria-pressed="true">01 <span data-en="Oceanside" data-zh="海滨余光">Oceanside</span></button><button type="button" data-photo="05" data-place-en="California" data-place-zh="加利福尼亚州" data-description-en="Santa Monica shoreline in soft afternoon light" data-description-zh="午后柔和光线下的圣莫尼卡海岸" aria-pressed="false">02 <span data-en="Santa Monica" data-zh="圣莫尼卡">Santa Monica</span></button><button type="button" data-photo="14" data-place-en="England" data-place-zh="英格兰" data-description-en="London Eye and Westminster skyline across the river" data-description-zh="隔河望向伦敦眼和威斯敏斯特的天际线" aria-pressed="false">03 <span data-en="London" data-zh="伦敦">London</span></button></div><a class="understated-link" href="photography.html" data-local-link="photography.html"><span data-en="All photographs" data-zh="全部摄影作品">All photographs</span><img src="assets/arrow-up-right.svg" alt="" width="18" height="18"></a></div>
-  </section>
-  <footer class="contact section" id="contact"><p class="eyebrow" data-en="The next conversation" data-zh="下一次对话">The next conversation</p><div class="contact-main"><h2 data-en="What could<br><em>we make next?</em>" data-zh="下一件事，<br><em>一起让它发生。</em>">What could<br><em>we make next?</em></h2><a class="contact-link" href="mailto:js6363@columbia.edu"><span data-en="Say hello" data-zh="聊一聊">Say hello</span><img src="assets/arrow-up-right.svg" alt="" width="44" height="44"></a></div><div class="contact-links"><a href="mailto:js6363@columbia.edu">js6363@columbia.edu</a><a href="https://www.linkedin.com/in/jingshan-shi/" target="_blank" rel="noreferrer">LinkedIn<img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></a><button type="button" data-wechat-open><span data-en="WeChat" data-zh="微信">WeChat</span><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></button></div><div class="colophon"><span>© 2026 Jingshan “William” Shi</span><span data-en="A personal space. Always in progress." data-zh="一个人的空间，持续生长。">A personal space. Always in progress.</span><a href="#top"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><img src="assets/arrow-up-right.svg" alt="" width="17" height="17"></a></div></footer>
+
+  <footer class="contact section" id="contact"><div class="contact-main"><h2 data-en="Get in &lt;em&gt;touch.&lt;/em&gt;" data-zh="保持联系">Get in <em>touch.</em></h2><a class="contact-link" href="mailto:js6363@columbia.edu"><span data-en="Say hello" data-zh="聊一聊">Say hello</span><img src="assets/arrow-up-right.svg" alt="" width="44" height="44"></a></div><div class="contact-links"><a href="mailto:js6363@columbia.edu">js6363@columbia.edu</a><a href="https://www.linkedin.com/in/jingshan-shi/" target="_blank" rel="noreferrer">LinkedIn<img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></a><button type="button" data-wechat-open><span data-en="WeChat" data-zh="微信">WeChat</span><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></button></div><div class="colophon"><span>© 2026 Jingshan “William” Shi</span><a href="#top"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><img src="assets/arrow-up-right.svg" alt="" width="17" height="17"></a></div></footer>
 </main>
 <dialog class="wechat-dialog" aria-labelledby="wechat-title"><button class="dialog-close icon-button" type="button" data-wechat-close data-aria-en="Close WeChat QR code" data-aria-zh="关闭微信二维码" aria-label="Close WeChat QR code"><img src="assets/close.svg" alt="" width="24" height="24"></button><div class="wechat-layout"><div class="wechat-copy"><p class="eyebrow" data-en="A conversation, continued." data-zh="让对话，继续。">A conversation, continued.</p><h2 data-en="Let&#x27;s stay&lt;br&gt;&lt;em&gt;in touch.&lt;/em&gt;" data-zh="微信联系，&lt;br&gt;&lt;em&gt;从这里开始。&lt;/em&gt;" id="wechat-title">Let's stay<br><em>in touch.</em></h2><p data-en="Scan with WeChat to add me. On your phone, save this image and open it in WeChat." data-zh="用微信扫一扫添加我。在手机上，也可以保存二维码后在微信中识别。">Scan with WeChat to add me. On your phone, save this image and open it in WeChat.</p><a class="understated-link" data-wechat-download href="assets/wechat_en.jpg" download><span data-en="Save QR code" data-zh="保存二维码">Save QR code</span><img src="assets/arrow-down.svg" alt="" width="18" height="18"></a></div><div class="wechat-code"><img data-wechat-image src="assets/wechat_en.jpg" alt="William's WeChat QR code" width="1224" height="1605" loading="lazy"></div></div></dialog>
 <dialog class="photo-dialog" aria-label="Full-screen photograph" data-aria-en="Full-screen photograph" data-aria-zh="全屏照片"><button class="dialog-close icon-button" type="button" data-close-photo data-aria-en="Close photograph" data-aria-zh="关闭照片" aria-label="Close photograph"><img src="assets/close.svg" alt="" width="24" height="24"></button><img data-full-photo src="assets/photo-11.webp" alt="Oceanside stage and illuminated pier after dark"><p data-full-caption>Oceanside · California</p></dialog>
 <noscript><p class="no-script">Project sources: <a href="https://youtu.be/VNLKsv6CtYw">Domie</a> · <a href="https://js.design/f/KM63Du?p=YE90lv-dKO">ENNO</a> · <a href="https://github.com/Williamsjs0727/Group1-Final-Project">NYC apartment analysis</a></p></noscript>
-<script src="site-shell.js?v=portfolio-20261204"></script>
-<script src="field-notes.js?v=portfolio-20261204"></script>
+<script src="site-shell.js?v=scenes-20261204"></script>
+<script src="case-studies.js?v=scenes-20261204"></script>
+<script src="field-notes.js?v=scenes-20261204"></script>
 </body>
 </html>

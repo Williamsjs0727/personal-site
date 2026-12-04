@@ -30,7 +30,8 @@
     root.classList.add('theme-changing');
     root.dataset.theme = actual;
     root.dataset.themePreference = themePreference;
-    $('meta[name="theme-color"]').content = actual === 'dark' ? '#171e18' : '#f4ecde';
+    $('meta[name="theme-color"]').content = header.hasAttribute('data-over-cover')
+      ? '#090c15' : (actual === 'dark' ? '#141721' : '#f8f9fd');
     updateThemeControls();
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-changing')));
     if (persist) {
@@ -152,8 +153,8 @@
         entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
       }, {threshold:.06});
       $$('.reveal').forEach(element => observer.observe(element));
+      root.classList.add('motion-ready');
     }
-    root.classList.add('motion-ready');
   }
   let language;
   try { language = localStorage.getItem('field-notes-language'); } catch { /* Optional preference. */ }
