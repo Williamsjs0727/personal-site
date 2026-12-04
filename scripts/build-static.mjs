@@ -19,6 +19,8 @@ const runtimeFiles = [
   "field-notes.js",
   "site-shell.js",
   "gallery.js",
+  "gallery-track.js",
+  "roof-study.js",
   "experience-cmi.html"
 ];
 const runtimeAssets = [
@@ -31,6 +33,10 @@ const runtimeAssets = [
   "assets/cormorant-400.ttf",
   "assets/cormorant-500.ttf",
   "assets/domie-cad.webp",
+  "assets/domie-roof-folded.webp",
+  "assets/domie-roof-extended.webp",
+  "assets/domie-roof-frames.webp",
+  "assets/domie-roof-thumb.webp",
   "assets/enino.png",
   "assets/enno-01.webp",
   "assets/enno-02.webp",

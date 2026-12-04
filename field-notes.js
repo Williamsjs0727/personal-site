@@ -99,33 +99,49 @@
   const stage = select('.cover-stage');
   const scenes = Array.from(document.querySelectorAll('input[name="cover-scene"]'));
   const plates = scenes.map(input => document.getElementById(input.getAttribute('aria-controls')));
-  function syncScene() {
-    scenes.forEach((input, index) => { plates[index].inert = !input.checked; });
-  }
-  scenes.forEach(input => input.addEventListener('change', syncScene));
-  addEventListener('pageshow', syncScene);
-  syncScene();
+  const reel = stage.closest('.cover-reel');
+  const hotspot = select('.room-object');
+  reel.classList.add('track-ready');
 
-  let touchStart = null;
-  stage.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'touch') return;
-    if (!event.isPrimary || event.target.closest('a, button, label, input')) {
-      touchStart = null;
-      return;
+  function markScene(index) {
+    scenes[index].checked = true;
+    plates.forEach((plate, i) => { plate.inert = i !== index; });
+  }
+  const track = createGalleryTrack(stage, markScene);
+  function selectedIndex() {
+    return Math.max(0, scenes.findIndex(input => input.checked));
+  }
+  function selectScene(index, objectBounds) {
+    const previous = track.index;
+    track.show(index);
+    if (previous === index || motion.matches) return;
+    if (objectBounds && objectBounds.width) {
+      const print = plates[index].querySelector('.model-print');
+      const target = print.getBoundingClientRect();
+      const x = objectBounds.left + objectBounds.width / 2 - target.left - target.width / 2;
+      const y = objectBounds.top + objectBounds.height / 2 - target.top - target.height / 2;
+      const scale = Math.min(1, Math.max(.24, objectBounds.width / target.width));
+      print.animate([
+        {transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')', opacity: .5},
+        {transform: 'none', opacity: 1}
+      ], {duration: 280, easing: 'cubic-bezier(.22,.72,.24,1)'});
+    } else {
+      plates[index].animate([{opacity: .74}, {opacity: 1}], {duration: 200});
     }
-    touchStart = {id: event.pointerId, x: event.clientX, y: event.clientY};
+  }
+  scenes.forEach((input, i) => input.addEventListener('change', () => {
+    if (input.checked) selectScene(i);
+  }));
+  hotspot.addEventListener('click', event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const bounds = hotspot.getBoundingClientRect();
+    select('#model-motion').checked = true;
+    selectScene(scenes.indexOf(select('#reel-dome')), bounds);
+    if (event.detail === 0) select('#reel-dome').focus({preventScroll: true});
   });
-  stage.addEventListener('pointercancel', () => { touchStart = null; });
-  stage.addEventListener('pointerup', event => {
-    const start = touchStart;
-    touchStart = null;
-    if (!start || event.pointerId !== start.id) return;
-    const dx = event.clientX - start.x;
-    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(event.clientY - start.y) * 1.4) return;
-    const activeIndex = scenes.findIndex(input => input.checked);
-    const next = scenes[activeIndex + (dx < 0 ? 1 : -1)];
-    next?.click();
-  });
+  addEventListener('pageshow', () => track.show(selectedIndex()));
+  track.show(selectedIndex());
 
   const nav = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
   const sections = nav.map(link => select(link.getAttribute('href')));
