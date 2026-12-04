@@ -36,10 +36,9 @@
 }
 .case-text h1 em { color: var(--headline-accent); }
 :lang(zh) .case-text h1 {
-  font-family: 'Songti SC', var(--serif);
   font-size: clamp(46px, 5.4vw, 82px);
   line-height: 1.12;
-  letter-spacing: -.06em;
+  letter-spacing: -.01em;
 }
 .case-intro { color: var(--muted); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.83; max-width: 45ch; }
 .case-action { margin-top: 25px; }

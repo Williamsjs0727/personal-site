@@ -85,7 +85,7 @@ const copy = {
         },
         {
           title: "Innovation and Leadership",
-          body: "Led an AI-powered recommendation app in undergraduate study and co-founded Intellioice International Education.",
+          body: "Led Answer, a restaurant and film recommendation prototype, during undergraduate study.",
         },
       ],
     },
@@ -167,7 +167,7 @@ const copy = {
     experience: {
       kicker: "Professional Experiences",
       heading:
-        "Product sense shaped through telecom, brand, marketplace, mobility, and early venture work.",
+        "Product sense shaped through telecom, brand management, retail and mobility.",
       lensLabel: "Experience composition",
       lens: [
         { value: "20%", title: "Engagement lift", body: "Poppy · product operations" },
@@ -179,7 +179,6 @@ const copy = {
         { year: "2024", date: "Jun - Aug", company: "Authentic Brands Group", role: "Brand Management Intern (APAC Team) · Internship", link: "Company profile" },
         { year: "2022", date: "Jul - Oct", company: "Poppy", role: "Product Management and Operation Intern · Internship", link: "Company profile" },
         { year: "2021", date: "May - Nov", company: "DiDi", role: "Product Manager Intern (Discount Express Team) · Internship", link: "Company profile" },
-        { year: "2018 - 2020", date: "May - Dec", company: "Intellioice International Education", role: "Co-Founder · High school entrepreneurship", link: "Company profile" },
       ],
     },
     ucl: {
@@ -268,7 +267,7 @@ const copy = {
         },
         {
           title: "创新与领导力",
-          body: "本科期间主导 AI 推荐应用项目，并联合创办 Intellioice International Education。",
+          body: "本科期间主导了餐厅与电影推荐原型 Answer。",
         },
       ],
     },
@@ -349,7 +348,7 @@ const copy = {
     },
     experience: {
       kicker: "工作经历",
-      heading: "产品判断力在电信、品牌、平台、出行与早期创业中持续形成。",
+      heading: "产品判断力在电信、品牌、电商与出行中持续形成。",
       lensLabel: "经历构成",
       lens: [
         { value: "20%", title: "参与度提升", body: "Poppy · 产品运营" },
@@ -361,7 +360,6 @@ const copy = {
         { year: "2024", date: "6月 - 8月", company: "Authentic Brands Group", role: "品牌管理实习生（亚太团队）· 实习", link: "公司简介" },
         { year: "2022", date: "7月 - 10月", company: "Poppy", role: "产品管理及运营实习生 · 实习", link: "公司简介" },
         { year: "2021", date: "5月 - 11月", company: "滴滴", role: "产品经理实习生（特惠快车团队）· 实习", link: "公司简介" },
-        { year: "2018 - 2020", date: "5月 - 12月", company: "Intellioice International Education", role: "联合创始人 · 高中创业", link: "公司简介" },
       ],
     },
     ucl: {

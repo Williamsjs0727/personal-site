@@ -117,7 +117,7 @@
   .experience-cover{padding-top:20px;padding-bottom:58px}
   .page-path{font-size:8px;gap:15px;letter-spacing:.055em}
   .experience-cover-layout{display:block;margin-top:32px}
-  .experience-cover h1{font-size:69px}
+  .experience-cover h1{font-size:clamp(53px,16.4vw,69px)}
   :lang(zh) .experience-cover h1{font-size:42px;line-height:1.2}
   .experience-cover p.cover-copy{font-size:13px;margin-top:22px}
   .cover-actions{gap:21px;margin-top:25px}
