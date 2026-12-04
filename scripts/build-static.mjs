@@ -6,6 +6,11 @@ const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = resolve(siteRoot, 'dist');
 const runtimeFiles = [
   "index.html",
+  "domie.html",
+  "enno.html",
+  "nyc.html",
+  "case-studies.css",
+  "case-studies.js",
   "experience.html",
   "photography.html",
   "field-notes.css",
@@ -26,6 +31,9 @@ const runtimeAssets = [
   "assets/cormorant-500.ttf",
   "assets/domie-cad.webp",
   "assets/enino.png",
+  "assets/enno-01.webp",
+  "assets/enno-02.webp",
+  "assets/enno-03.webp",
   "assets/gallery-scene-dark.webp",
   "assets/gallery-scene.webp",
   "assets/manrope-400.ttf",

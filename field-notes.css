@@ -150,3 +150,33 @@ h2 em{color:var(--headline-accent)}
 .wechat-code img{width:100%;height:auto;display:block;filter:none}
 :lang(zh) .wechat-copy h2{font-size:39px;line-height:1.25}
 @media(max-width:600px){.contact-links button{width:max-content;font-size:12px}.wechat-dialog{width:calc(100% - 28px);max-height:calc(100svh - 28px);padding:42px 25px 28px}.wechat-layout{display:flex;flex-direction:column;gap:24px;align-items:stretch}.wechat-copy h2{font-size:43px;margin-top:12px}:lang(zh) .wechat-copy h2{font-size:32px}.wechat-copy>p:not(.eyebrow){margin-top:15px}.wechat-copy .understated-link{margin-top:15px}.wechat-code{width:min(230px,100%);margin-inline:auto}}
+.keep-phrase {
+  white-space: nowrap;
+}
+
+.project-media.enno-contact-sheet {
+  display: grid;
+  grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: clamp(7px, 1vw, 16px);
+  padding: 38px 9% 19px;
+  background: #e9cfb2;
+}
+.project-media.enno-contact-sheet > img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  filter: drop-shadow(0 4px 5px #45281d22);
+}
+.project-media.enno-contact-sheet .project-index { z-index: 1; }
+:root[data-theme="dark"] .project-media.enno-contact-sheet { background: #362d26; }
+
+@media (max-width: 767px) {
+  .gallery-footer .chapter-nav a {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}

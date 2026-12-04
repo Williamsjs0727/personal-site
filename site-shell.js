@@ -69,6 +69,9 @@
     root.lang = language === 'zh' ? 'zh' : 'en';
     $$('[data-en][data-zh]').forEach(node => { node.innerHTML = node.dataset[root.lang]; });
     $$('[data-aria-en][data-aria-zh]').forEach(node => node.setAttribute('aria-label', node.dataset[root.lang === 'zh' ? 'ariaZh' : 'ariaEn']));
+    $$('[data-alt-en][data-alt-zh]').forEach(image => {
+      image.alt = image.dataset[root.lang === 'zh' ? 'altZh' : 'altEn'];
+    });
     languageButton.setAttribute('aria-label', root.lang === 'en' ? 'Switch to Chinese' : 'Switch to English');
     menuButton.setAttribute('aria-label', header.classList.contains('menu-open') ? (root.lang === 'zh' ? '关闭菜单' : 'Close menu') : (root.lang === 'zh' ? '打开菜单' : 'Open menu'));
     if (document.body.dataset.titleEn) document.title = document.body.dataset[root.lang === 'zh' ? 'titleZh' : 'titleEn'];

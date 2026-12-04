@@ -37,6 +37,9 @@
     image.src = source.src;
     image.alt = source.alt;
     $('[data-gallery-caption]').textContent = `${titleOf(activeFrame)} · © Jingshan Shi`;
+    const note = $('[data-gallery-note]');
+    note.textContent = activeFrame.querySelector('.frame-note')?.textContent || '';
+    note.hidden = !note.textContent;
     const available = visibleFrames();
     $('[data-gallery-position]').textContent = `${String(available.indexOf(activeFrame)+1).padStart(2,'0')} / ${String(available.length).padStart(2,'0')}`;
   }

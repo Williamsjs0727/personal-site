@@ -14,96 +14,49 @@
   const heroCopy = $('.hero-copy');
   const workCopy = $('.journey-work');
   const hotspot = $('.exhibit-hotspot');
-  const projectDialog = $('.project-dialog');
   const photoDialog = $('.photo-dialog');
   const navLinks = $$('.main-nav a');
   const navSections = navLinks.map(link => $(link.getAttribute('href')));
-  let activeProject = null;
-  let activePhoto = '11';
   let dialogTrigger = null;
-
-  const projects = {
-    domie: {
-      title: ['Domie', 'Domie'], category: ['Spatial product / CAD', '空间产品 / CAD'],
-      description: ['What else could a New York rooftop become? Domie explores a sheltered space above the city, using a three-dimensional model to make the idea tangible.', '纽约的屋顶，还能成为怎样的空间？Domie 探索城市上方的遮蔽空间，通过三维建模，让一个想法变得可见。'],
-      detail: ['Explore the original project presentation for the concept and model in context.', '查看原始项目展示，了解设计概念与模型。'],
-      image: 'assets/domie-cad.webp', alt: 'Domie rooftop structure CAD model',
-      url: 'https://youtu.be/VNLKsv6CtYw', action: ['Watch the project', '观看项目展示']
-    },
-    enno: {
-      title: ['A little less indecision.', '让选择，简单一点。'], category: ['Product / Experience', '产品 / 体验'],
-      description: ['A decision-making app prototype: an exploration of how an interface can help people move from alternatives to a choice.', '一个辅助决策的应用原型：探索界面如何帮助人们梳理选项，迈向选择。'],
-      detail: ['Open the original interactive prototype to explore the screens and flow.', '打开原始交互原型，浏览页面与操作流程。'],
-      image: 'assets/enino.png', alt: 'ENNO decision-making app prototype',
-      url: 'https://js.design/f/KM63Du?p=YE90lv-dKO', action: ['Open the prototype', '打开交互原型']
-    },
-    nyc: {
-      title: ['Finding a place in NYC.', '在纽约，找到理想住处。'], category: ['Data / City life', '数据 / 城市生活'],
-      description: ['An apartment-search analysis that brings a data perspective to finding a place in New York City.', '用数据分析的视角，探索在纽约寻找住处这件事。'],
-      detail: ['See the original project repository for the analysis, methods and supporting work.', '在原始项目仓库中查看分析方法与相关内容。'],
-      image: 'assets/analytics-map.png', alt: 'New York apartment-search data analysis map',
-      url: 'https://github.com/Williamsjs0727/Group1-Final-Project', action: ['Explore the analysis', '查看分析项目']
-    }
-  };
-  const photos = {
-    '11': {title:'Oceanside', place:'California', alt:'Oceanside stage and illuminated pier after dark'},
-    '05': {title:'Santa Monica', place:'California', alt:'Santa Monica shoreline in soft afternoon light'},
-    '14': {title:'London', place:'England', alt:'London Eye and Westminster skyline across the river'}
-  };
-  const langIndex = () => root.lang === 'zh' ? 1 : 0;
-  function renderProject() {
-    if (!activeProject) return;
-    const project = projects[activeProject];
-    const language = langIndex();
-    $('#project-dialog-title').textContent = project.title[language];
-    $('[data-dialog-category]').textContent = project.category[language];
-    $('[data-dialog-description]').textContent = project.description[language];
-    $('[data-dialog-detail]').textContent = project.detail[language];
-    $('[data-dialog-image]').src = project.image;
-    $('[data-dialog-image]').alt = project.alt;
-    $('[data-dialog-link]').href = project.url;
-    $('[data-dialog-link-label]').textContent = project.action[language];
-  }
-  document.addEventListener('field-notes:language', () => { renderProject(); scheduleFrame(); });
-
-  $$('[data-project]').forEach(button => button.addEventListener('click', () => {
-    activeProject = button.dataset.project;
-    dialogTrigger = button;
-    renderProject();
-    projectDialog.showModal();
-    document.body.classList.add('modal-open');
-    $('[data-close-dialog]').focus();
-  }));
-  $('[data-close-dialog]').addEventListener('click', () => projectDialog.close());
-  function onDialogClose() {
-    document.body.classList.remove('modal-open');
+  document.addEventListener('field-notes:language', scheduleFrame);
+  photoDialog.addEventListener('close', () => {
+    if (!$('dialog[open]')) document.body.classList.remove('modal-open');
     dialogTrigger?.focus({preventScroll:true});
-  }
-  projectDialog.addEventListener('close', onDialogClose);
-  photoDialog.addEventListener('close', onDialogClose);
-  [projectDialog, photoDialog].forEach(dialog => dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  }));
+  });
+  photoDialog.addEventListener('click', event => {
+    if (event.target !== photoDialog) return;
+    const rect = photoDialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) photoDialog.close();
+  });
   const mainPhoto = $('[data-main-photo]');
   const photoChoices = $$('[data-photo]');
+  let activeChoice = photoChoices.find(choice => choice.getAttribute('aria-pressed') === 'true');
   let photoRequest = 0;
   let photoAnimation;
+  function updatePhotoText() {
+    const zh = root.lang === 'zh';
+    const title = activeChoice.querySelector('span').textContent;
+    const place = activeChoice.dataset[zh ? 'placeZh' : 'placeEn'];
+    const description = activeChoice.dataset[zh ? 'descriptionZh' : 'descriptionEn'];
+    mainPhoto.alt = description;
+    $('[data-full-photo]').alt = description;
+    $('[data-photo-title]').textContent = title;
+    $('[data-photo-place]').textContent = place;
+    $('[data-full-caption]').textContent = `${title} · ${place} — © Jingshan Shi`;
+  }
+  document.addEventListener('field-notes:language', updatePhotoText);
+  updatePhotoText();
   photoChoices.forEach(button => button.addEventListener('click', async () => {
-    const id = button.dataset.photo;
-    if (id === activePhoto) return;
     const request = ++photoRequest;
-    const source = `assets/photo-${id}.webp`;
+    if (button === activeChoice) return;
+    const source = `assets/photo-${button.dataset.photo}.webp`;
     const loaded = new Image();
     loaded.src = source;
     try { await loaded.decode(); } catch { return; }
     if (request !== photoRequest) return;
-    activePhoto = id;
+    activeChoice = button;
     mainPhoto.src = source;
-    mainPhoto.alt = photos[id].alt;
-    $('[data-photo-title]').textContent = photos[id].title;
-    $('[data-photo-place]').textContent = photos[id].place;
+    updatePhotoText();
     photoChoices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
     photoAnimation?.cancel();
     if (!reduceMotion.matches) photoAnimation = mainPhoto.animate([{opacity:.4, transform:'scale(1.018)'},{opacity:1, transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)'});
@@ -111,8 +64,6 @@
   $('.photo-expand').addEventListener('click', event => {
     dialogTrigger = event.currentTarget;
     $('[data-full-photo]').src = mainPhoto.src;
-    $('[data-full-photo]').alt = mainPhoto.alt;
-    $('[data-full-caption]').textContent = `${photos[activePhoto].title} · ${photos[activePhoto].place} — © Jingshan Shi`;
     photoDialog.showModal();
     document.body.classList.add('modal-open');
   });
@@ -193,16 +144,6 @@
     scheduleFrame();
   },{passive:true});
   viewport.addEventListener('pointerleave', () => { mouseX = mouseY = 0; scheduleFrame(); });
-  $('[data-explore]').addEventListener('click', event => {
-    if (reduceMotion.matches || narrowScreen.matches) return;
-    event.preventDefault();
-    const top = journey.getBoundingClientRect().top + scrollY;
-    const travel = journey.offsetHeight - viewport.offsetHeight;
-    window.addEventListener('scrollend', () => {
-      if (workIsVisible) $('button', workCopy).focus({preventScroll:true});
-    }, {once:true});
-    window.scrollTo({top:top + travel * .86,behavior:'smooth'});
-  });
   addEventListener('scroll',scheduleFrame,{passive:true});
   addEventListener('resize',scheduleFrame,{passive:true});
   addEventListener('load',scheduleFrame);
