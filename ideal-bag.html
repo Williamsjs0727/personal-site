@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>An ideal bag — William Shi</title><link rel="icon" href="data:,">
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const saved = localStorage.getItem('field-notes-theme');
+        if (['system', 'light', 'dark'].includes(saved)) preference = saved;
+      } catch { /* Theme preference is optional. */ }
+      const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themePreference = preference;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1b1b18' : '#f7f4ed';
+    })();
+  </script>
+  <link rel="preload" href="assets/cormorant-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="field-notes.css?v=gallery-20261204b">
+  <link rel="stylesheet" href="interior.css?v=gallery-20261204b">
+  <link rel="stylesheet" href="case-studies.css?v=gallery-20261204b">
+  <link rel="stylesheet" href="studio.css?v=portfolio-index-20261204">
+  <link rel="canonical" href="https://jingshan-shi.com/ideal-bag.html">
+  <meta name="description" content="I started with the things my interview partner actually carries. A laptop needs its own opening, a wet umbrella needs to stay away from the rest, and a bottle should be easy to reach.">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="William Shi">
+  <meta property="og:title" content="An ideal bag — William Shi">
+  <meta property="og:description" content="I started with the things my interview partner actually carries. A laptop needs its own opening, a wet umbrella needs to stay away from the rest, and a bottle should be easy to reach.">
+  <meta property="og:url" content="https://jingshan-shi.com/ideal-bag.html">
+  <meta property="og:image" content="https://jingshan-shi.com/assets/bag-original.webp">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="interior-page case-page" data-case="ideal-bag" data-title-en="An ideal bag — William Shi" data-title-zh="理想的包 — 石京山">
+<a class="skip" href="#content" data-en="Skip to case study" data-zh="跳至案例正文">Skip to case study</a>
+<header class="masthead">
+  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
+  <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
+    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
+  </nav>
+  <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
+</header>
+<main id="content" class="case-main">
+  <a class="case-back" href="./#work" data-local-link="./#work"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
+  <section class="case-spread archive-spread">
+    <div class="case-text">
+      <p class="eyebrow" data-en="Human-centred design / Columbia course project" data-zh="以人为本的设计 / 哥伦比亚大学课程项目">Human-centred design / Columbia course project</p>
+      <h1 data-en="An &lt;em&gt;ideal bag.&lt;/em&gt;" data-zh="理想的&lt;em&gt;包。&lt;/em&gt;">An <em>ideal bag.</em></h1>
+      <p class="case-intro" data-en="I started with the things my interview partner actually carries. A laptop needs its own opening, a wet umbrella needs to stay away from the rest, and a bottle should be easy to reach." data-zh="我从受访者平时带出门的东西画起。电脑最好能从侧面单独取出，湿伞要和其他物品分开，水瓶则要放在伸手就能拿到的位置。">I started with the things my interview partner actually carries. A laptop needs its own opening, a wet umbrella needs to stay away from the rest, and a bottle should be easy to reach.</p>
+      <a class="button case-action" href="https://drive.google.com/file/d/1Saa_u7VQsaYw5zP0g3mKeni31NZ5G4_Z/view" target="_blank" rel="noreferrer"><span data-en="Open the initial design slides" data-zh="打开初版设计稿">Open the initial design slides</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a>
+    </div>
+    <figure class="study-figure"><div class="archive-plate bag-plate"><img src="assets/bag-original.webp" width="1180" height="664" alt="Pencil and digital front and side drawings of the initial backpack" data-alt-en="Pencil and digital front and side drawings of the initial backpack" data-alt-zh="第一版背包的正面、侧面手绘稿与数字图"></div><figcaption class="case-caption" data-en="First design · The front and side sketches translated into a bag layout." data-zh="初版设计 · 正面和侧面草图，以及对应的分区设计。">First design · The front and side sketches translated into a bag layout.</figcaption></figure>
+  </section>
+  <section class="case-reading archive-reading" id="redesign">
+    <div><p class="eyebrow" data-en="Second iteration" data-zh="第二次迭代">Second iteration</p><h2 data-en="The bag, &lt;em&gt;revised.&lt;/em&gt;" data-zh="理想的包 · &lt;em&gt;再设计。&lt;/em&gt;">The bag, <em>revised.</em></h2></div>
+    <div><p data-en="I compared an AI-generated proposal with my partner’s feedback. One detail made the trade-off clear. The proposed bottle pocket sat so low that the bottle could fall out. The revision brings stability and ease of access back into the same decision." data-zh="我把 AI 生成的方案和受访者的反馈逐项对照。其中一个细节是水瓶袋的位置太低，走动时瓶子容易掉出来。再设计时，我把能否稳稳固定与是否方便拿取放在一起考虑。">I compared an AI-generated proposal with my partner’s feedback. One detail made the trade-off clear. The proposed bottle pocket sat so low that the bottle could fall out. The revision brings stability and ease of access back into the same decision.</p><a class="archive-study-image" href="assets/bag-redesign.webp"><img src="assets/bag-redesign.webp" width="1600" height="900" alt="Annotated redesign with details of the pockets, bottle and charging cable" data-alt-en="Annotated redesign with details of the pockets, bottle and charging cable" data-alt-zh="再设计原稿，逐处标出隔层、水瓶位置与充电线的改进" loading="lazy"></a><div class="archive-sources"><a class="understated-link" href="https://drive.google.com/file/d/1LJMdZwtt1IKzxzYCn52uuAWbZQTI84Nr/view" target="_blank" rel="noreferrer"><span data-en="Open the redesign slides" data-zh="打开再设计原稿">Open the redesign slides</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div></div>
+  </section>
+</main>
+<footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="domie.html" data-local-link="domie.html"><span data-en="Next project · Domie" data-zh="下一件作品 · Domie">Next project · Domie</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
+<script src="site-shell.js?v=gallery-20261204b"></script>
+</body>
+</html>

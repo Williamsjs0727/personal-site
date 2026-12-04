@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>Lyft AR pickup — William Shi</title><link rel="icon" href="data:,">
+  <script>
+    (() => {
+      let preference = 'system';
+      try {
+        const saved = localStorage.getItem('field-notes-theme');
+        if (['system', 'light', 'dark'].includes(saved)) preference = saved;
+      } catch { /* Theme preference is optional. */ }
+      const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themePreference = preference;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1b1b18' : '#f7f4ed';
+    })();
+  </script>
+  <link rel="preload" href="assets/cormorant-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="field-notes.css?v=gallery-20261204b">
+  <link rel="stylesheet" href="interior.css?v=gallery-20261204b">
+  <link rel="stylesheet" href="case-studies.css?v=gallery-20261204b">
+  <link rel="stylesheet" href="studio.css?v=portfolio-index-20261204">
+  <link rel="canonical" href="https://jingshan-shi.com/lyft-ar.html">
+  <meta name="description" content="In a busy pickup area, a pin can tell you the address and still leave you looking for the car. Our team designed a camera view with a marker placed over the street, alongside a conventional map.">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="William Shi">
+  <meta property="og:title" content="Lyft AR pickup — William Shi">
+  <meta property="og:description" content="In a busy pickup area, a pin can tell you the address and still leave you looking for the car. Our team designed a camera view with a marker placed over the street, alongside a conventional map.">
+  <meta property="og:url" content="https://jingshan-shi.com/lyft-ar.html">
+  <meta property="og:image" content="https://jingshan-shi.com/assets/lyft-pickup.webp">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="interior-page case-page" data-case="lyft-ar" data-title-en="Lyft AR pickup — William Shi" data-title-zh="Lyft AR 接驾原型 — 石京山">
+<a class="skip" href="#content" data-en="Skip to case study" data-zh="跳至案例正文">Skip to case study</a>
+<header class="masthead">
+  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
+  <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
+    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
+  </nav>
+  <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
+</header>
+<main id="content" class="case-main">
+  <a class="case-back" href="./#work" data-local-link="./#work"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
+  <section class="case-spread archive-spread">
+    <div class="case-text">
+      <p class="eyebrow" data-en="Lyft AR / Columbia course project" data-zh="Lyft AR / 哥伦比亚大学课程项目">Lyft AR / Columbia course project</p>
+      <h1 data-en="Finding &lt;em&gt;the driver.&lt;/em&gt;" data-zh="来接我的车，&lt;em&gt;在哪儿？&lt;/em&gt;">Finding <em>the driver.</em></h1>
+      <p class="case-intro" data-en="In a busy pickup area, a pin can tell you the address and still leave you looking for the car. Our team designed a camera view with a marker placed over the street, alongside a conventional map." data-zh="在人多的接客区，知道地址，仍可能找不到来接你的车。我们在普通地图旁设计了一个相机视图，把碰面地点直接标在眼前的街景里。">In a busy pickup area, a pin can tell you the address and still leave you looking for the car. Our team designed a camera view with a marker placed over the street, alongside a conventional map.</p>
+      <a class="button case-action" href="https://youtu.be/08Axhp8f7EI" target="_blank" rel="noreferrer"><span data-en="Watch the concept film · 1:14" data-zh="看概念短片 · 1 分 14 秒">Watch the concept film · 1:14</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a>
+    </div>
+    <figure class="study-figure"><div class="archive-plate pickup-plate"><img src="assets/lyft-pickup.webp" width="1000" height="980" alt="Map pickup and AR street-view pickup shown side by side" data-alt-en="Map pickup and AR street-view pickup shown side by side" data-alt-zh="地图接驾与相机街景接驾两张原型并排展示"></div><figcaption class="case-caption" data-en="Pickup location · Map and AR views from our original storyboard." data-zh="确认接驾点 · 原始流程图中的地图视图与 AR 街景。">Pickup location · Map and AR views from our original storyboard.</figcaption></figure>
+  </section>
+  <section class="case-reading archive-reading">
+    <div><p class="eyebrow" data-en="Prototype sequence" data-zh="原型流程">Prototype sequence</p><h2 data-en="Before the car arrives." data-zh="车到之前，还要确认什么？">Before the car arrives.</h2></div>
+    <div><p data-en="The storyboard follows the rider from entering a destination to setting a meeting point and sharing a live position. Open the full board to follow both routes across the screens." data-zh="完整流程从输入目的地开始，接着确认碰面地点、共享实时位置。打开大图，可以沿着地图和 AR 两条路线对照查看。">The storyboard follows the rider from entering a destination to setting a meeting point and sharing a live position. Open the full board to follow both routes across the screens.</p><a class="archive-study-image" href="assets/lyft-navigation.webp"><img src="assets/lyft-navigation.webp" width="2400" height="1604" alt="Original sequence of mobile pickup screens" data-alt-en="Original sequence of mobile pickup screens" data-alt-zh="原始手机接驾流程的多张画板" loading="lazy"></a><div class="archive-sources"><a class="understated-link" href="assets/lyft-navigation.webp"><span data-en="Open the full storyboard" data-zh="打开完整原型图">Open the full storyboard</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a><a class="understated-link" href="lyft-journey.html" data-local-link="lyft-journey.html"><span data-en="Read the rider journey" data-zh="查看乘客旅程图">Read the rider journey</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div></div>
+  </section>
+</main>
+<footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="lyft-journey.html" data-local-link="lyft-journey.html"><span data-en="Next project · The Lyft rider journey" data-zh="下一件作品 · Lyft 乘客旅程图">Next project · The Lyft rider journey</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
+<script src="site-shell.js?v=gallery-20261204b"></script>
+</body>
+</html>
