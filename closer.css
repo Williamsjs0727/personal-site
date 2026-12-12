@@ -227,7 +227,6 @@ body .masthead .theme-toggle img { width:20px; }
 .read-on:hover { border-color:currentColor; }
 .read-on>span:last-child { font-size:18px; transition:translate .2s var(--flow); }
 .read-on:hover>span:last-child { translate:2px -2px; }
-.after-link { color:var(--muted); border:0; }
 .more-picks { display:grid; grid-template-columns:minmax(0,1fr); gap:4vw; margin-block:clamp(35px,5vw,80px); }
 .print-link { display:block; }
 .print-link h3 { display:flex; align-items:center; justify-content:space-between; margin:10px 0; }
@@ -265,8 +264,6 @@ body .masthead .theme-toggle img { width:20px; }
 @media(max-width:760px) {
   .more-picks .bag-study { grid-template-columns:minmax(0,1fr); }
 }
-.after-hours blockquote { margin:1.3em 0 .6em; color:var(--headline-accent); font:400 clamp(25px,2.6vw,40px)/1.4 var(--serif); }
-.after-hours .eyeline { margin:0 0 20px; }
 
 /* Put the lens controls within thumb reach on phones. */
 @media (max-width:940px) {
@@ -318,7 +315,6 @@ body .masthead .theme-toggle img { width:20px; }
   .plate-study { padding-block:calc(var(--header-height) + 15px) max(98px,calc(env(safe-area-inset-bottom) + 79px)); gap:12px; }
   .plate-study .plate-caption h2,.shore-caption h2 { font-size:clamp(47px,min(13vw,7.8svh),76px); }
   .plate-study .plate-note,.shore-caption .plate-note { font-size:14px; max-width:43ch; line-height:1.6; min-height:0; }
-  .plate-study .after-link { margin:0; min-height:40px; padding:0; font-size:13px; }
   .plate-study .plate-link { margin:0; }
   .plate-study .plate-actions { gap:17px; }
   .plate-caption .cover-byline { letter-spacing:.075em; }
@@ -476,7 +472,7 @@ body .masthead .theme-toggle img { width:20px; }
   .plate-study { padding-bottom:84px; padding-top:72px; gap:4px; }
   .plate-study .plate-caption h2 { font-size:40px; margin-block:3px; }
   .plate-study .plate-note { font-size:12px; line-height:1.42; }
-  .plate-study .plate-link,.plate-study .after-link { min-height:35px; }
+  .plate-study .plate-link { min-height:35px; }
   .room-action { min-height:38px; }
   .cover-foot { bottom:9px; }
   .room-copy { top:77px; }

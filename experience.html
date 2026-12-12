@@ -7,13 +7,13 @@
   <script src="appearance.js?v=closer2"></script>
   <link rel="preload" href="assets/baskervville-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="field-notes.css?v=type-20261204">
-  <link rel="stylesheet" href="interior.css?v=eb-20261206">
+  <link rel="stylesheet" href="interior.css?v=eb-20261212">
   <link rel="stylesheet" href="studio.css?v=type-20261204">
   <link rel="stylesheet" href="closer.css?v=closer2">
-  <meta name="description" content="Explore William Shi’s experience in product, brand and operations, CMI rotations, and education at Columbia and UCL.">
+  <meta name="description" content="Explore William Shi’s experience in product, brand and operations, ICT projects, AI infrastructure and education at Columbia and UCL.">
   <link rel="canonical" href="https://jingshan-shi.com/experience.html">
   <meta property="og:type" content="website"><meta property="og:site_name" content="William Shi">
-  <meta property="og:title" content="Experience — William Shi"><meta property="og:description" content="Explore William Shi’s experience in product, brand and operations, CMI rotations, and education at Columbia and UCL.">
+  <meta property="og:title" content="Experience — William Shi"><meta property="og:description" content="Explore William Shi’s experience in product, brand and operations, ICT projects, AI infrastructure and education at Columbia and UCL.">
   <meta property="og:url" content="https://jingshan-shi.com/experience.html"><meta property="og:image" content="https://jingshan-shi.com/assets/photo-15.webp">
   <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -48,7 +48,7 @@
 <article class="rotation-record rotation-record--detailed reveal" id="rotation-5">
   <span class="rotation-number">01</span>
   <div class="rotation-context">
-    <time data-en="Current rotation" data-zh="目前轮岗">Current rotation</time>
+    <time data-en="Current rotation" data-zh="当前轮岗">Current rotation</time>
     <h3 data-en="DICT and IDC teams" data-zh="DICT 和 IDC 团队">DICT and IDC teams</h3>
   </div>
   <div class="rotation-copy">
@@ -59,26 +59,153 @@
     <section class="rotation-topic" aria-labelledby="eb-idc-title">
       <h4 id="eb-idc-title" data-en="IDC · From data centers to AI applications" data-zh="IDC · 从数据中心到 AI 应用">IDC · From data centers to AI applications</h4>
       <p data-en="I traced the infrastructure behind a model request, from the power and cooling a GPU cluster needs to the API an application calls for inference." data-zh="我从一次模型推理请求出发，梳理应用如何通过 API 调用模型服务、GPU 集群如何提供算力，以及机房的供电、散热与网络如何支撑集群运行。">I traced the infrastructure behind a model request, from the power and cooling a GPU cluster needs to the API an application calls for inference.</p>
-      <ol class="ai-layers">
-        <li>
-          <strong data-en="Data center" data-zh="数据中心">Data center</strong>
-          <span data-en="Provides rack space, power, cooling and network connectivity for servers." data-zh="提供机柜空间、电力、冷却和网络连接，支撑服务器运行。">Provides rack space, power, cooling and network connectivity for servers.</span>
-        </li>
-        <li>
-          <strong data-en="GPU compute" data-zh="GPU 算力">GPU compute</strong>
-          <span data-en="GPU servers and clusters provide computing resources for model training and inference." data-zh="GPU 服务器和集群为模型训练与推理提供算力。">GPU servers and clusters provide computing resources for model training and inference.</span>
-        </li>
-        <li>
-          <strong data-en="Model services" data-zh="模型服务">Model services</strong>
-          <span data-en="Make models available to applications through APIs." data-zh="通过 API 向上层应用提供模型调用能力。">Make models available to applications through APIs.</span>
-        </li>
-        <li>
-          <strong data-en="AI application" data-zh="AI 应用">AI application</strong>
-          <span data-en="Combines model outputs with business data and workflows to deliver features people use." data-zh="把模型输出与业务数据、工作流程结合，提供面向用户的功能。">Combines model outputs with business data and workflows to deliver features people use.</span>
-        </li>
-      </ol>
     </section>
   </div>
+  <figure class="ai-stack" id="ai-stack" aria-labelledby="inference-title">
+    <div class="stack-scene" role="group" aria-label="Explore the four layers" data-aria-en="Explore the four layers" data-aria-zh="点选四层架构">
+      <svg viewBox="0 0 600 512" fill="none" aria-hidden="true" focusable="false" class="stack-drawing">
+        <defs>
+          <linearGradient id="glass-edge">
+            <stop stop-color="#ecfcff"/><stop offset=".04" stop-color="#87aabd"/><stop offset=".43" stop-color="#a2c6d4"/>
+            <stop offset=".5" stop-color="#f8ffff"/><stop offset=".54" stop-color="#7ea2b7"/><stop offset=".94" stop-color="#51778f"/><stop offset="1" stop-color="#e5fcff"/>
+          </linearGradient>
+          <linearGradient id="glass-face" x2=".9" y2="1">
+            <stop stop-color="#c1deed"/><stop offset=".38" stop-color="#fbffff"/><stop offset=".72" stop-color="#b5d7df"/><stop offset="1" stop-color="#8fbecb"/>
+          </linearGradient>
+          <linearGradient id="copper" x2=".7" y2="1">
+            <stop stop-color="#ffe2ac"/><stop offset=".55" stop-color="#e49655"/><stop offset="1" stop-color="#a44c29"/>
+          </linearGradient>
+          <linearGradient id="graphite" x2=".75" y2="1">
+            <stop stop-color="#547384"/><stop offset=".42" stop-color="#253e50"/><stop offset="1" stop-color="#101f2d"/>
+          </linearGradient>
+          <radialGradient id="pearl" cx=".32" cy=".22" r=".8">
+            <stop stop-color="#fff"/><stop offset=".35" stop-color="#accfd3"/><stop offset="1" stop-color="#2d606e"/>
+          </radialGradient>
+          <radialGradient id="point-light" cx=".34" cy=".18" r=".85">
+            <stop stop-color="#ffe8c6"/><stop offset=".45" stop-color="#f2a45c"/><stop offset="1" stop-color="#a04922"/>
+          </radialGradient>
+          <filter id="soft-floor" x="-40%" y="-100%" width="180%" height="320%">
+            <feGaussianBlur stdDeviation="10"/>
+          </filter>
+          <path id="pane" d="M40-5 180-61Q192-66 204-61L344-5Q356 0 344 5L204 61Q192 66 180 61L40 5Q28 0 40-5Z"/>
+          <g id="deck" stroke-linejoin="round">
+            <use href="#pane" y="19" fill="#0b3442" fill-opacity=".19" filter="url(#soft-floor)"/>
+            <path d="M34 0V13Q34 16 40 18L180 74Q192 79 204 74L344 18Q350 16 350 13V0" fill="url(#glass-edge)" stroke="#ebfbff" stroke-width="1.1"/>
+            <path d="m35 10 145 58q12 5 24 0l145-58" stroke="white" stroke-opacity=".57"/>
+            <use href="#pane" fill="url(#glass-face)" fill-opacity=".9" stroke="#f7ffff" stroke-width="2"/>
+            <use href="#pane" transform="translate(13.44 0) scale(.93)" stroke="#729aae" stroke-opacity=".48"/>
+            <path d="m46 6 134 53q12 5 24 0l135-53" stroke="white" stroke-width="2"/>
+            <path class="lit-edge" d="m37 12 143 57q12 5 24 0l143-57" stroke="#ffb467" stroke-width="3"/>
+          </g>
+          <g id="rack">
+            <path d="M0-31 28-42 56-31 28-20Z" fill="#547584" stroke="#b5d6e3"/>
+            <path d="m0-31 28 11V19L0 8Z" fill="url(#graphite)" stroke="#122a3a"/>
+            <path d="M28-20 56-31V8L28 19Z" fill="#162e3d" stroke="#0d2431"/>
+            <g transform="matrix(1 .393 0 1 3 -26)">
+              <path d="M0 0H22M0 6H22M0 12H22M0 18H22M0 24H22M0 30H22" stroke="#7a9aa8" stroke-width="2.8"/>
+              <path d="M3 0H18M3 6H18M3 12H18M3 18H18M3 24H18M3 30H18" stroke="#1b3546" stroke-width="2"/>
+              <path d="M1 0V1M1 6V7M1 12V13M1 18V19M1 24V25M1 30V31" stroke="#ffc880" stroke-width="2.1"/>
+            </g>
+            <path d="m33-16 18-7m-18 14 18-7M33-2l18-7M33 5l18-7M33 12l18-7" stroke="#426172" stroke-width="1.4"/>
+          </g>
+          <g id="wires" stroke="#508797" stroke-width="1.6" stroke-linecap="round">
+            <path d="M-66-24H-109M-66-12H-100L-114-17H-123M-67 0H-133M-66 12H-100L-114 17H-123M-66 24H-109"/>
+            <path d="M-114-23H-121M-140 0H-137M-114 23H-121" stroke="#b06b40" stroke-width="4"/>
+          </g>
+          <g id="nodes">
+            <path d="M100 0 192-38 285 0 192 38ZM100 0H285M192-38V38M139-21 241 19M139 21 241-19M139-21 139 21 241-19V19Z" stroke="#2f687b" stroke-width="1.8"/>
+            <g fill="url(#pearl)" stroke="#def5f8">
+              <circle cx="100" r="8"/><circle cx="285" r="8"/><circle cx="192" cy="-38" r="7"/><circle cx="192" cy="38" r="7"/>
+              <circle cx="139" cy="-21" r="7"/><circle cx="139" cy="21" r="7"/><circle cx="241" cy="-19" r="7"/><circle cx="241" cy="19" r="7"/>
+            </g>
+            <circle cx="192" r="16" fill="url(#point-light)" stroke="#fff" stroke-width="1.6"/>
+          </g>
+          <g id="leader">
+            <path d="M354 4H401" stroke="currentColor" stroke-opacity=".55"/>
+            <circle cx="353" cy="4" r="4.5" fill="currentColor" stroke="#fff"/>
+          </g>
+        </defs>
+        <ellipse cx="192" cy="442" rx="136" ry="36" fill="#092d43" opacity=".18" filter="url(#soft-floor)"/>
+        <path d="M57 103V404M327 103V404" stroke="currentColor" opacity=".32" stroke-dasharray="3 5"/>
+        <g transform="translate(0 406)">
+          <g class="stack-plane" data-plane="1">
+            <use href="#deck"/>
+            <g stroke="#5b8797" stroke-width="1.3">
+              <path d="m65 0 127 51 128-51M75-4 192 43 309-4"/>
+            </g>
+            <use href="#rack" x="98" y="-6"/><use href="#rack" x="164" y="-18"/><use href="#rack" x="230" y="-6"/>
+            <use href="#rack" x="131" y="11"/><use href="#rack" x="197" y="11"/>
+            <use href="#leader"/>
+          </g>
+        </g>
+        <g transform="translate(0 302)">
+          <g class="stack-plane" data-plane="2">
+            <use href="#deck"/>
+            <g transform="translate(192 -1)">
+              <use href="#wires" transform="rotate(22) scale(.92 .7)"/><use href="#wires" transform="rotate(-22) scale(.92 .7)"/>
+              <use href="#wires" transform="rotate(158) scale(.92 .7)"/><use href="#wires" transform="rotate(202) scale(.92 .7)"/>
+              <path d="M-79-8 0-40 79-8V6L0 38-79 6Z" fill="#194e50" stroke="#91d5be" stroke-width="2"/>
+              <path d="M-79-8 0-40 79-8 0 24Z" fill="#42817d" stroke="#daeddf" stroke-width="1.5"/>
+              <path d="M-61-12 0-36 61-12V-5L0 19-61-5Z" fill="url(#copper)"/>
+              <path d="M-61-12 0-36 61-12 0 12Z" fill="url(#graphite)" stroke="#f5d5a4"/>
+              <path d="m-38-12 38-15 38 15L0 3Z" stroke="#9ebec3"/>
+              <path d="m-26-12 26-10 26 10L0-2Z" fill="url(#copper)"/>
+              <path d="m-71 0 65 26M71 0 6 26" stroke="#fbe3a7" stroke-width="6" stroke-dasharray="2.3 4.2"/>
+            </g>
+            <use href="#leader"/>
+          </g>
+        </g>
+        <g transform="translate(0 198)">
+          <g class="stack-plane" data-plane="3">
+            <use href="#deck"/>
+            <use href="#nodes" y="-5"/>
+            <use href="#leader"/>
+          </g>
+        </g>
+        <g transform="translate(0 94)">
+          <g class="stack-plane" data-plane="4">
+            <use href="#deck"/>
+            <g transform="matrix(.96 .38 0 .98 116 -77)" stroke-linejoin="round">
+              <path d="M9 0H144Q152 0 152 9V69Q152 77 144 77H9Q0 77 0 69V9Q0 0 9 0Z" fill="url(#graphite)" stroke="#effdff" stroke-width="2"/>
+              <path d="M0 19H152" stroke="#97bfc6" opacity=".65"/>
+              <circle cx="12" cy="10" r="2.4" fill="#ffb976"/><circle cx="21" cy="10" r="2.4" fill="#d2ebeb"/>
+              <path d="M15 32H82M15 44H117M15 56H57" stroke="#ecf7f9" stroke-width="5" stroke-linecap="round"/>
+              <path d="M86 55H134V65H86Z" fill="#ffba79"/>
+            </g>
+            <g transform="matrix(.96 -.38 0 1 222 -13)">
+              <path d="M0 0Q0-6 6-6H66Q72-6 72 0V34Q72 40 66 40H22L10 51V40H6Q0 40 0 34Z" fill="url(#copper)" stroke="#fff" stroke-width="1.8"/>
+              <path d="M14 9H56M14 21H40" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+            <use href="#leader"/>
+          </g>
+        </g>
+        <g class="stack-pulse" opacity="0"><circle r="10" fill="#ffab58" opacity=".28"/><circle r="5" fill="#ef9851" stroke="#fff" stroke-width="2"/></g>
+      </svg>
+      <button class="plane-label" type="button" data-layer="4" aria-controls="stack-explanation" aria-pressed="true"><span><small>04</small><strong data-en="AI application" data-zh="AI 应用">AI application</strong></span></button>
+      <button class="plane-label" type="button" data-layer="3" aria-controls="stack-explanation" aria-pressed="false"><span><small>03</small><strong data-en="Model service" data-zh="模型服务">Model service</strong></span></button>
+      <button class="plane-label" type="button" data-layer="2" aria-controls="stack-explanation" aria-pressed="false"><span><small>02</small><strong data-en="GPU compute" data-zh="GPU 算力">GPU compute</strong></span></button>
+      <button class="plane-label" type="button" data-layer="1" aria-controls="stack-explanation" aria-pressed="false"><span><small>01</small><strong data-en="Data center" data-zh="数据中心">Data center</strong></span></button>
+    </div>
+    <figcaption class="stack-notes">
+      <div class="stack-kicker"><span data-en="Inference example" data-zh="推理示例">Inference example</span><span class="stack-position" aria-hidden="true"></span></div>
+      <h5 id="inference-title" data-en="How does AI turn a transcript into minutes?" data-zh="一段会议记录，如何变成一份摘要？">How does AI turn a transcript into minutes?</h5>
+      <div id="stack-explanation" aria-live="polite" aria-atomic="true">
+        <p data-frame="4" data-en="In the meeting app, you select a transcript and ask for the decisions and next steps. The app sends the text and your instructions to a model service." data-zh="在会议应用里选中记录，点「生成摘要」。应用把原文和「提取决定与待办事项」的指令一起发给模型服务。">In the meeting app, you select a transcript and ask for the decisions and next steps. The app sends the text and your instructions to a model service.</p>
+        <p data-frame="3" data-en="The model service receives the request through an API, breaks the text into tokens and schedules the inference work on available GPUs." data-zh="模型服务通过 API 接收请求，把文本拆成模型能处理的词元，再把推理任务分配给可用的 GPU。">The model service receives the request through an API, breaks the text into tokens and schedules the inference work on available GPUs.</p>
+        <p data-frame="2" data-en="GPUs run the model’s matrix operations in parallel. At each step, the model estimates which token should come next." data-zh="GPU 并行执行模型中的矩阵运算。每一步，模型都会计算下一个词元出现的概率，逐步生成摘要。">GPUs run the model’s matrix operations in parallel. At each step, the model estimates which token should come next.</p>
+        <p data-frame="1" data-en="Before you make a request, the data center is already at work. Power and cooling keep GPU servers running, and the network connects them to the application." data-zh="你还没有点下按钮，数据中心就已经在工作了。供电和散热让 GPU 服务器持续运行，网络把服务器与应用连接起来。">Before you make a request, the data center is already at work. Power and cooling keep GPU servers running, and the network connects them to the application.</p>
+        <p data-frame="3" hidden data-en="The model service converts the generated tokens back to text. It can stream the summary to the application as it is written." data-zh="模型服务把生成的词元还原成文字。通过流式接口，摘要可以边生成边返回应用。">The model service converts the generated tokens back to text. It can stream the summary to the application as it is written.</p>
+        <p data-frame="4" hidden data-en="The app lays out the decisions and action items alongside the original transcript. You can check names, deadlines and wording before sharing." data-zh="应用将摘要分成「会议决定」和「待办事项」。你可以对照原文核对负责人和截止日期，再决定是否分享。">The app lays out the decisions and action items alongside the original transcript. You can check names, deadlines and wording before sharing.</p>
+      </div>
+      <div class="stack-actions" hidden>
+        <button type="button" class="stack-play">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14l11-7Z"/></svg><span></span>
+        </button>
+        <span data-en="Or select any layer" data-zh="也可以直接点选各层">Or select any layer</span>
+      </div>
+      <div class="stack-progress" aria-hidden="true"></div>
+    </figcaption>
+  </figure>
 </article>
 <article class="rotation-record reveal" id="rotation-4"><span class="rotation-number">02</span><div class="rotation-context"><time data-en="2026 Feb - May" data-zh="2026 年 2 月 - 5 月">2026 Feb - May</time><h3 data-en="Enterprise Business Development Operations Center" data-zh="企业部业务发展运营中心">Enterprise Business Development Operations Center</h3></div><div class="rotation-copy"><strong data-en="Enterprise operations and cross-team coordination" data-zh="企业业务运营与跨团队协同">Enterprise operations and cross-team coordination</strong><p data-en="I studied how provincial and specialized teams coordinate on enterprise accounts and supported a conference for Chinese companies expanding overseas." data-zh="梳理省公司与专业公司在企业业务中的协作机制，参与中资企业出海大会的运营支持。">I studied how provincial and specialized teams coordinate on enterprise accounts and supported a conference for Chinese companies expanding overseas.</p></div></article>
 <article class="rotation-record reveal" id="rotation-3"><span class="rotation-number">03</span><div class="rotation-context"><time data-en="2025 Dec - 2026 Jan" data-zh="2025 年 12 月 - 2026 年 1 月">2025 Dec - 2026 Jan</time><h3 data-en="Mobile Department MVNO Team" data-zh="移动部 MVNO 团队">Mobile Department MVNO Team</h3></div><div class="rotation-copy"><strong data-en="Product requirements for overseas mobile services" data-zh="海外移动通信产品需求">Product requirements for overseas mobile services</strong><p data-en="I consolidated feature requests for the MVNO team and tracked changes across product iterations." data-zh="与 MVNO 团队梳理海外移动通信产品的功能需求，跟进版本迭代。">I consolidated feature requests for the MVNO team and tracked changes across product iterations.</p></div></article>
@@ -89,6 +216,7 @@
 <footer class="interior-footer section"><div class="interior-footer-main"><h2 data-en="The next&lt;br&gt;&lt;em&gt;conversation.&lt;/em&gt;" data-zh="下一次&lt;br&gt;&lt;em&gt;对话。&lt;/em&gt;">The next<br><em>conversation.</em></h2><div class="contact-links"><a href="mailto:js6363@columbia.edu">Email</a><a href="https://www.linkedin.com/in/jingshan-shi/" target="_blank" rel="noreferrer">LinkedIn</a><button type="button" data-wechat-open><span data-en="WeChat" data-zh="微信">WeChat</span><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></button></div></div><div class="colophon"><span>© 2026 Jingshan “William” Shi</span><span data-en="A personal space. Always in progress." data-zh="一个人的空间，持续生长。">A personal space. Always in progress.</span><a class="" href="./#top" data-local-link="./#top"><span data-en="Back to my space" data-zh="回到我的空间">Back to my space</span><img src="assets/arrow-up-right.svg" alt="" width="19" height="19"></a></div></footer>
 <dialog class="wechat-dialog" aria-labelledby="wechat-title"><button class="dialog-close icon-button" type="button" data-wechat-close data-aria-en="Close WeChat QR code" data-aria-zh="关闭微信二维码" aria-label="Close WeChat QR code"><img src="assets/close.svg" alt="" width="24" height="24"></button><div class="wechat-layout"><div class="wechat-copy"><p class="eyebrow" data-en="A conversation, continued." data-zh="让对话，继续。">A conversation, continued.</p><h2 data-en="Let&#x27;s stay&lt;br&gt;&lt;em&gt;in touch.&lt;/em&gt;" data-zh="微信联系，&lt;br&gt;&lt;em&gt;从这里开始。&lt;/em&gt;" id="wechat-title">Let's stay<br><em>in touch.</em></h2><p data-en="Scan with WeChat to add me. On your phone, save this image and open it in WeChat." data-zh="用微信扫一扫添加我。在手机上，也可以保存二维码后在微信中识别。">Scan with WeChat to add me. On your phone, save this image and open it in WeChat.</p><a class="understated-link" data-wechat-download href="assets/wechat_en.jpg" download><span data-en="Save QR code" data-zh="保存二维码">Save QR code</span><img src="assets/arrow-down.svg" alt="" width="18" height="18"></a></div><div class="wechat-code"><img data-wechat-image src="assets/wechat_en.jpg" alt="William's WeChat QR code" width="1224" height="1605" loading="lazy"></div></div></dialog>
 <script src="site-shell.js?v=closer2"></script>
+<script src="inference.js?v=1"></script>
 
 </body>
 </html>

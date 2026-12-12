@@ -21,6 +21,7 @@ const runtimeFiles = [
   "case-studies.css",
   "case-studies.js",
   "experience.html",
+  "inference.js",
   "photography.html",
   "field-notes.css",
   "studio.css",
