@@ -9,34 +9,48 @@
   const themeToggle = $('[data-theme-toggle]');
   const themeMenu = $('#theme-menu');
   const colorScheme = matchMedia('(prefers-color-scheme: dark)');
-  let themePreference = root.dataset.themePreference || 'system';
+  let themePreference = root.dataset.themePreference;
   let wechatTrigger = null;
   const wechatDialog = $('.wechat-dialog');
 
   function updateThemeControls() {
     const zh = root.lang === 'zh';
-    const labels = zh ? {system:'跟随系统',light:'浅色',dark:'深色'} : {system:'Follow system',light:'Light',dark:'Dark'};
+    const labels = zh ? {hongkong:'香港昼夜',system:'跟随系统',light:'浅色',dark:'深色'} : {hongkong:'Hong Kong time',system:'Follow system',light:'Light',dark:'Dark'};
     const actual = zh ? (root.dataset.theme === 'dark' ? '当前深色' : '当前浅色') : (root.dataset.theme === 'dark' ? 'currently dark' : 'currently light');
     const label = `${zh ? '外观' : 'Appearance'}: ${labels[themePreference]} · ${actual}`;
     themeToggle.setAttribute('aria-label', label);
     themeToggle.title = label;
-    $('[data-theme-icon]').src = `assets/theme-${themePreference}.svg`;
+    $('[data-theme-icon]').src = themePreference === 'hongkong' ? 'assets/harbour.svg' : `assets/theme-${themePreference}.svg`;
     themeMenu.setAttribute('aria-label', zh ? '颜色主题' : 'Color theme');
     $$('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === themePreference)));
   }
   function applyTheme(preference, persist = false) {
-    themePreference = ['system','light','dark'].includes(preference) ? preference : 'system';
-    const actual = themePreference === 'system' ? (colorScheme.matches ? 'dark' : 'light') : themePreference;
     root.classList.add('theme-changing');
-    root.dataset.theme = actual;
-    root.dataset.themePreference = themePreference;
-    $('meta[name="theme-color"]').content = actual === 'dark' ? '#1b1b18' : '#f7f4ed';
+    themePreference = portfolioLight.set(preference);
     updateThemeControls();
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-changing')));
     if (persist) {
       try { localStorage.setItem('field-notes-theme', themePreference); } catch { /* Optional preference. */ }
     }
   }
+  const cityClock = $('[data-clock]');
+  function updateClock() {
+    if (document.hidden) return;
+    const now = portfolioLight.clock();
+    if (cityClock) {
+      const time = now.toISOString().slice(11,16);
+      cityClock.dateTime = time;
+      cityClock.textContent = time;
+    }
+    if (themePreference === 'hongkong') {
+      portfolioLight.set(themePreference);
+      updateThemeControls();
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+  document.addEventListener('visibilitychange', updateClock);
+
   function closeThemeMenu(restoreFocus = false) {
     themeMenu.hidden = true;
     themeToggle.setAttribute('aria-expanded','false');
@@ -86,6 +100,7 @@
   }
 
   themeToggle.addEventListener('click', () => {
+    closeMenu();
     const open = themeMenu.hidden;
     themeMenu.hidden = !open;
     themeToggle.setAttribute('aria-expanded', String(open));
@@ -108,6 +123,7 @@
   });
   languageButton.addEventListener('click', () => setLanguage(root.lang === 'en' ? 'zh' : 'en'));
   menuButton.addEventListener('click', () => {
+    closeThemeMenu();
     const open = !header.classList.contains('menu-open');
     header.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));

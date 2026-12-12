@@ -39,11 +39,11 @@
       : shown.length === 1 ? 'Your table for tonight.' : 'Your shortlist of ' + shown.length + '.';
   }
 
-  function show(step) {
+  function show(step, focus = true) {
     if (step === 'result') updateResult();
     for (const panel of steps) {
       panel.hidden = panel.dataset.diningStep !== step;
-      if (!panel.hidden) panel.querySelector('h3').focus();
+      if (focus && !panel.hidden) panel.querySelector('h3').focus();
     }
   }
 
@@ -58,5 +58,10 @@
   document.addEventListener('field-notes:language', () => {
     if (!resultTitle.closest('[data-dining-step]').hidden) updateResult();
   });
+  const count = new URLSearchParams(location.search).get('choices');
+  if (count === '1' || count === '3') {
+    trial.querySelector('[name="dining-count"][value="' + count + '"]').checked = true;
+    show('cuisines', false);
+  }
   trial.hidden = false;
 })();

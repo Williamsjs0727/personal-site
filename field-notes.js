@@ -97,51 +97,183 @@
   });
 
   const stage = select('.cover-stage');
-  const scenes = Array.from(document.querySelectorAll('input[name="cover-scene"]'));
+  const scenes = [...document.querySelectorAll('input[name="cover-scene"]')];
   const plates = scenes.map(input => document.getElementById(input.getAttribute('aria-controls')));
   const reel = stage.closest('.cover-reel');
-  const hotspot = select('.room-object');
+  const model = select('.room-object');
+  const coast = select('.room-coast');
+  const observerOptions = {passive:true};
+  const precise = matchMedia('(hover:hover) and (pointer:fine)');
+  const opts = {duration:230,easing:'cubic-bezier(.2,.7,.2,1)'};
   reel.classList.add('track-ready');
 
   function markScene(index) {
     scenes[index].checked = true;
     plates.forEach((plate, i) => { plate.inert = i !== index; });
   }
-  const track = createGalleryTrack(stage, markScene);
-  function selectedIndex() {
-    return Math.max(0, scenes.findIndex(input => input.checked));
-  }
-  function selectScene(index, objectBounds) {
-    const previous = track.index;
-    track.show(index);
-    if (previous === index || motion.matches) return;
-    if (objectBounds && objectBounds.width) {
-      const print = plates[index].querySelector('.model-print');
-      const target = print.getBoundingClientRect();
-      const x = objectBounds.left + objectBounds.width / 2 - target.left - target.width / 2;
-      const y = objectBounds.top + objectBounds.height / 2 - target.top - target.height / 2;
-      const scale = Math.min(1, Math.max(.24, objectBounds.width / target.width));
-      print.animate([
-        {transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')', opacity: .5},
-        {transform: 'none', opacity: 1}
-      ], {duration: 280, easing: 'cubic-bezier(.22,.72,.24,1)'});
-    } else {
-      plates[index].animate([{opacity: .74}, {opacity: 1}], {duration: 200});
+  function highlight(control, value) {
+    for (const option of control.parentNode.children) {
+      option.setAttribute('aria-pressed',String(option === control));
     }
+    return value;
   }
-  scenes.forEach((input, i) => input.addEventListener('change', () => {
+  function reveal(el) {
+    if (motion.matches || !el.animate) return;
+    el.getAnimations().forEach(animation => animation.cancel());
+    el.animate([{opacity:.45, translate:'0 5px'}, {opacity:1, translate:'0 0'}],opts);
+  }
+  const track = createGalleryTrack(stage, markScene);
+  const selectedIndex = () => Math.max(0,scenes.findIndex(input => input.checked));
+  let transition;
+  function selectScene(index, origin) {
+    if (track.index === index) return;
+    transition?.skipTransition();
+    if (motion.matches || !origin || !document.startViewTransition) {
+      track.show(index);
+      if (!motion.matches && !origin) reveal(plates[index]);
+      return;
+    }
+    // The photo opens from the actual aperture, even in a short or narrow window.
+    const bounds = stage.getBoundingClientRect();
+    const from = origin.getBoundingClientRect();
+    const rect = [from.top-bounds.top,bounds.right-from.right,bounds.bottom-from.bottom,from.left-bounds.left];
+    root.style.setProperty('--origin',rect.map(n=>Math.max(0,n)+'px').join(' '));
+    stage.style.viewTransitionName='exhibit';
+    const active = document.startViewTransition(()=>track.show(index));
+    transition = active;
+    active.finished.finally(()=>{
+      if (transition !== active) return;
+      transition = null;
+      stage.style.viewTransitionName='';
+    });
+  }
+  scenes.forEach((input,i) => input.addEventListener('change',()=>{
     if (input.checked) selectScene(i);
   }));
-  hotspot.addEventListener('click', event => {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const bounds = hotspot.getBoundingClientRect();
-    select('#model-motion').checked = true;
-    selectScene(scenes.indexOf(select('#reel-dome')), bounds);
-    if (event.detail === 0) select('#reel-dome').focus({preventScroll: true});
+  for (const [hotspot, index] of [[model,1],[coast,3]]) {
+    hotspot.addEventListener('click',event=>{
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectScene(index,hotspot);
+      if (!event.detail) scenes[index].focus({preventScroll:true});
+    });
+  }
+  select('.identity').addEventListener('click',()=>selectScene(0));
+  reel.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && track.index) {
+      selectScene(0);
+      scenes[0].focus({preventScroll:true});
+    }
   });
-  addEventListener('pageshow', () => track.show(selectedIndex()));
+  addEventListener('pageshow',()=>track.show(selectedIndex()));
   track.show(selectedIndex());
+
+  const portrait = select('.plate-person');
+  let pending = 0;
+  function resetDepth() {
+    cancelAnimationFrame(pending);
+    portrait.style.removeProperty('--near-x');
+    portrait.style.removeProperty('--near-y');
+    portrait.style.removeProperty('--glint');
+  }
+  portrait.addEventListener('pointermove',event=>{
+    if (!precise.matches || motion.matches || event.pointerType !== 'mouse') return;
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(()=>{
+      const box = portrait.getBoundingClientRect();
+      const x = (event.clientX - box.left)/box.width - .5;
+      const y = (event.clientY - box.top)/box.height - .5;
+      portrait.style.setProperty('--near-x', (x*14).toFixed(1)+'px');
+      portrait.style.setProperty('--near-y', (y*7).toFixed(1)+'px');
+      portrait.style.setProperty('--glint', ((x+.5)*100).toFixed(1)+'%');
+    });
+  },observerOptions);
+  portrait.addEventListener('pointerleave',resetDepth);
+  motion.addEventListener('change',resetDepth);
+
+  const shore = select('.shore-photo');
+  const notes = [...document.querySelectorAll('.coast-text p')];
+  let view = 0;
+  // Always crop from the original photograph, independently of the screen's aspect ratio.
+  function focusCoast() {
+    const w = shore.clientWidth, h = shore.clientHeight;
+    const fit = Math.max(w/2400,h/1351);
+    const fullWidth = 2400*fit, fullHeight = 1351*fit;
+    const small = w<=760;
+    const [x,y,zoom] = [[.54,.54,1],[.78,.355,small?1.65:2.05],[.525,.722,small?2:2.62]][view];
+    const targetX = (small ? .5 : .61)*w;
+    const targetY = (small ? .35 : .48)*h;
+    const dx = targetX-w*.5-(x-.5)*fullWidth*zoom;
+    const dy = targetY-h*.5-(y-.5)*fullHeight*zoom;
+    const limit = (v,l)=>Math.min(l,Math.max(-l,v));
+    const tx = limit(dx,(fullWidth*zoom-w)*.5);
+    const ty = limit(dy,(fullHeight*zoom-h)*.5);
+    shore.style.transform = 'translate('+tx+'px,'+ty+'px) scale('+zoom+')';
+  }
+  new ResizeObserver(focusCoast).observe(shore);
+  for (const button of document.querySelectorAll('[data-coast]')) {
+    button.addEventListener('click',()=>{
+      view = highlight(button,Number(button.dataset.coast));
+      notes.forEach((item,i)=>{item.hidden=i!==view;});
+      focusCoast();
+      reveal(notes[view]);
+    });
+  }
+  select('.coast-options').hidden = false;
+
+  const selected = select('.selected-work');
+  const allProjects = select('.work-index');
+  const extra = select('.more-picks');
+  const options = [...document.querySelectorAll('[data-edit]')];
+  function edit(choice, animate = true) {
+    const option = options.find(button=>button.dataset.edit===choice);
+    highlight(option);
+    selected.hidden = choice==='all';
+    allProjects.hidden = !selected.hidden;
+    extra.hidden = choice!=='three';
+    if (animate) reveal(selected.hidden ? allProjects : selected);
+    queueHighlight();
+  }
+  for (const button of options) button.addEventListener('click',()=>edit(button.dataset.edit));
+  select('.edit-choices').hidden = false;
+  select('[data-archive]').addEventListener('click',()=>{
+    edit('all');
+    options[2].focus({preventScroll:true});
+    select('#work').scrollIntoView({behavior:'instant'});
+  });
+  select('[data-turn]').addEventListener('click',()=>{
+    const orbit = select('#model-orbit');
+    if (!orbit.hidden) orbit.checked = true;
+    selectScene(1);
+    scenes[1].focus({preventScroll:true});
+    select('#top').scrollIntoView({behavior:'instant'});
+  });
+  const crops = {laptop:[458,615,298,283],rain:[961,700,218,187],bottle:[1344,614,205,167]};
+  const drawing = select('.drawing > img');
+  const crop = select('.crop');
+  const detailImage = crop.querySelector('img');
+  const captions = [...document.querySelectorAll('.study-notes p')];
+  const parts = [...document.querySelectorAll('[data-part]')];
+  for (const [i,button] of parts.entries()) {
+    button.addEventListener('click',()=>{
+      highlight(button);
+      const box = crops[button.dataset.part];
+      crop.hidden = !box;
+      drawing.hidden = Boolean(box);
+      captions.forEach((el,n)=>{el.hidden = i!==n;});
+      if (box) {
+        const [x,y,w,h]=box;
+        crop.style.aspectRatio = w+'/'+h;
+        crop.style.width = (w/h>1.15 ? 57 : 51)+'%';
+        detailImage.style.width = (1600/w*100)+'%';
+        detailImage.style.left = (-100*x/w)+'%';
+        detailImage.style.top = (-100*y/h)+'%';
+      }
+      reveal(box ? crop : drawing);
+      reveal(captions[i]);
+    });
+  }
+  select('.detail-choices').hidden = false;
 
   const nav = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
   const sections = nav.map(link => select(link.getAttribute('href')));
@@ -165,5 +297,6 @@
   addEventListener('scroll', queueHighlight, {passive: true});
   addEventListener('resize', queueHighlight);
   document.addEventListener('field-notes:language', queueHighlight);
+  edit('three',false);
   highlightSection();
 })();
