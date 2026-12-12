@@ -57,7 +57,7 @@
   cue([61], '填写个人资料', 'Complete a profile');
   cue([60], '常吃的菜系', 'Favourite cuisines');
   cue([59], '喜欢的口味', 'Favourite flavours');
-  cue([58], '饮食习惯', 'Dietary requirements');
+  cue([58], '与饮食有关的信仰偏好', 'Dietary customs');
   cue([57], '素食偏好', 'Vegetarian preferences');
   cue([56], '食物过敏', 'Food allergies');
   cue([55], '不喜欢的食材', 'Foods to avoid');
@@ -71,6 +71,7 @@
   cue([3], '查看消息列表', 'Open messages');
   cue([4], '约朋友一起吃饭', 'Make dinner plans');
 
+  const stage = $('.answer-studio');
   const video = $('video');
   const still = $('.answer-reel');
   const touch = $('.answer-touch');
@@ -123,7 +124,7 @@
   for (const type of types) button(tabs, () => switchTo(type, count)).dataset.type = type;
   for (const n of [1,3]) {
     button(quantities, () => {
-      if (n === count) return;
+      if (n === count && index() === 1) return;
       switchTo(subject, n, 1);
     }).dataset.count = n;
   }
@@ -137,7 +138,7 @@
     play.querySelector('span').textContent = title;
     play.querySelector('path').setAttribute('d', playing ? 'M4 2h4v14H4zM11 2h4v14h-4z' : 'M3 1.5v15L16 9z');
     caption.setAttribute('aria-live',playing ? 'off' : 'polite');
-    previous.disabled = index() === 0 && elapsed < frameSeconds;
+    previous.disabled = index() === 0;
     next.disabled = isLast();
   }
   function translate() {
@@ -156,7 +157,7 @@
     label(next,local('下一步','Next step'));
     label(slider,local('演示进度','Walkthrough progress'));
     $('.answer-tip').textContent = isDecision()
-      ? local('点手机里的 1 或 3 改路线，点 Next 逐步看。其余偏好沿用原稿示例。','Tap 1 or 3 on the phone to branch, or Next to step through. Other preferences are preset.')
+      ? local('可直接点手机里的 1、3 或候选卡片。偏好沿用原稿示例。','Tap 1, 3 or a card on the phone. Other preferences are preset.')
       : local('这是原型回放，不会收集资料或发送消息。','This walkthrough collects no data and sends no messages.');
     if (caseLink) {
       const target = 'enno.html?story='+subject+'&choices='+count;
@@ -193,7 +194,7 @@
     touch.append(box);
   }
   function hotspots() {
-    const hadFocus = touch.contains(document.activeElement);
+    const hadFocus = touch.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
     touch.replaceChildren();
     const n = current();
     let point = [214,711];
@@ -253,7 +254,7 @@
       const dest = [['film',71],['dinner',148],['friends',225],['profile',303]];
       for (const [type,x] of dest) {
         const name = type === 'profile' ? local('个人主页','Profile') : local(...subjects[type]);
-        area(name,x,814,76,79,()=>{
+        area(local('原型导航 · ','App navigation · ')+name,x,814,76,79,()=>{
           if (!caseStudy && ['profile','friends'].includes(type)) {
             location.href = 'enno.html?story=friends&step='+(type==='profile'?0:1)+'&lang='+document.documentElement.lang+'#answer';
           } else if (type==='friends' || type==='profile') switchTo('friends',count,type==='profile'?0:1);
@@ -331,7 +332,7 @@
   // once decoding is ready. Slow connections and low-power mode keep all controls.
   function tick(now) {
     if (!playing) return;
-    if (usingVideo && (video.ended || now-lastTick>750 && lastMedia===video.currentTime)) {
+    if (usingVideo && (video.ended || (now-lastTick>750 && lastMedia===video.currentTime))) {
       if (video.ended) elapsed=duration;
       origin=now-elapsed*1000;
       usingVideo=false;
@@ -350,6 +351,11 @@
   function startPlaying() {
     if (playing) return;
     if (atEnd()) switchTo(subject,count);
+    const bounds = stage.getBoundingClientRect();
+    if (bounds.top < 74 || bounds.bottom > innerHeight - 6) {
+      const target = matchMedia('(max-width:760px)').matches ? $('.answer-transport') : stage;
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    }
     playing=true;
     const token=++playToken;
     origin=performance.now()-elapsed*1000;
@@ -361,7 +367,7 @@
       video.src='assets/answer-'+cut+'.mp4';
     }
     video.muted=true;
-    video.currentTime=elapsed;
+    if (video.readyState >= 1) video.currentTime=elapsed;
     video.play().then(()=>{
       if (token!==playToken || !playing) return;
       if (Math.abs(video.currentTime-elapsed)>.08) video.currentTime=elapsed;
@@ -378,7 +384,8 @@
   slider.addEventListener('input',()=>{
     pause();
     elapsed=Number(slider.value);
-    render(true);
+    if (atEnd() || lastIndex===frames.length-1) updateControls();
+    render();
   });
   player.addEventListener('keydown',event=>{
     if (event.target===slider || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -397,7 +404,15 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{
       if (playing && !entry.isIntersecting) pause();
-    }).observe($('.answer-studio'));
+    }).observe(stage);
   }
+  // Let the light move across the glass without moving touch targets.
+  const shine = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  stage.addEventListener('pointermove',event=>{
+    if (!shine.matches) return;
+    const b=stage.getBoundingClientRect();
+    stage.style.setProperty('--shine-x',((event.clientX-b.x)/b.width*100).toFixed(1)+'%');
+    stage.style.setProperty('--shine-y',((event.clientY-b.y)/b.height*100).toFixed(1)+'%');
+  });
   switchTo(subject,count,Number.parseInt(query.get('step'),10)||0);
 })();

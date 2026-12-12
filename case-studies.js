@@ -59,7 +59,7 @@
     if (!resultTitle.closest('[data-dining-step]').hidden) updateResult();
   });
   const count = new URLSearchParams(location.search).get('choices');
-  if (count === '1' || count === '3') {
+  if (location.hash === '#dining-demo' && (count === '1' || count === '3')) {
     trial.querySelector('[name="dining-count"][value="' + count + '"]').checked = true;
     show('cuisines', false);
   }
