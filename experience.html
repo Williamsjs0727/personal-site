@@ -7,7 +7,7 @@
   <script src="appearance.js?v=closer2"></script>
   <link rel="preload" href="assets/baskervville-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="field-notes.css?v=type-20261204">
-  <link rel="stylesheet" href="interior.css?v=eb-20261212">
+  <link rel="stylesheet" href="interior.css?v=ai-20261212">
   <link rel="stylesheet" href="studio.css?v=type-20261204">
   <link rel="stylesheet" href="closer.css?v=closer2">
   <meta name="description" content="Explore William Shi’s experience in product, brand and operations, ICT projects, AI infrastructure and education at Columbia and UCL.">
@@ -95,7 +95,7 @@
             <use href="#pane" fill="url(#glass-face)" fill-opacity=".9" stroke="#f7ffff" stroke-width="2"/>
             <use href="#pane" transform="translate(13.44 0) scale(.93)" stroke="#729aae" stroke-opacity=".48"/>
             <path d="m46 6 134 53q12 5 24 0l135-53" stroke="white" stroke-width="2"/>
-            <path class="lit-edge" d="m37 12 143 57q12 5 24 0l143-57" stroke="#ffb467" stroke-width="3"/>
+            <path d="m37 12 143 57q12 5 24 0l143-57" stroke="#ffb467" stroke-width="3" style="opacity:var(--edge,0)"/>
           </g>
           <g id="rack">
             <path d="M0-31 28-42 56-31 28-20Z" fill="#547584" stroke="#b5d6e3"/>
@@ -108,9 +108,9 @@
             </g>
             <path d="m33-16 18-7m-18 14 18-7M33-2l18-7M33 5l18-7M33 12l18-7" stroke="#426172" stroke-width="1.4"/>
           </g>
-          <g id="wires" stroke="#508797" stroke-width="1.6" stroke-linecap="round">
-            <path d="M-66-24H-109M-66-12H-100L-114-17H-123M-67 0H-133M-66 12H-100L-114 17H-123M-66 24H-109"/>
-            <path d="M-114-23H-121M-140 0H-137M-114 23H-121" stroke="#b06b40" stroke-width="4"/>
+          <g id="wires" stroke="#447886" stroke-width="1.75" stroke-linecap="round">
+            <path d="M-44-21H-77L-88-17H-99M-54-14H-80L-94-9H-117M-66-3H-126M-69 4H-109M-61 12H-86L-98 8H-116M-46 18H-73L-80 15H-100M-36 23H-64L-76 27H-81"/>
+            <path d="M-99-17H-102M-117-9H-120M-126-3H-129M-109 4H-112M-116 8H-119M-100 15H-103M-81 27H-84" stroke="#c9783b" stroke-width="4"/>
           </g>
           <g id="nodes">
             <path d="M100 0 192-38 285 0 192 38ZM100 0H285M192-38V38M139-21 241 19M139 21 241-19M139-21 139 21 241-19V19Z" stroke="#2f687b" stroke-width="1.8"/>
@@ -142,8 +142,7 @@
           <g class="stack-plane" data-plane="2">
             <use href="#deck"/>
             <g transform="translate(192 -1)">
-              <use href="#wires" transform="rotate(22) scale(.92 .7)"/><use href="#wires" transform="rotate(-22) scale(.92 .7)"/>
-              <use href="#wires" transform="rotate(158) scale(.92 .7)"/><use href="#wires" transform="rotate(202) scale(.92 .7)"/>
+              <use href="#wires"/><use href="#wires" transform="scale(-1 1)"/>
               <path d="M-79-8 0-40 79-8V6L0 38-79 6Z" fill="#194e50" stroke="#91d5be" stroke-width="2"/>
               <path d="M-79-8 0-40 79-8 0 24Z" fill="#42817d" stroke="#daeddf" stroke-width="1.5"/>
               <path d="M-61-12 0-36 61-12V-5L0 19-61-5Z" fill="url(#copper)"/>
@@ -188,7 +187,7 @@
     </div>
     <figcaption class="stack-notes">
       <div class="stack-kicker"><span data-en="Inference example" data-zh="推理示例">Inference example</span><span class="stack-position" aria-hidden="true"></span></div>
-      <h5 id="inference-title" data-en="How does AI turn a transcript into minutes?" data-zh="一段会议记录，如何变成一份摘要？">How does AI turn a transcript into minutes?</h5>
+      <h5 id="inference-title" data-en="How does AI turn a transcript into minutes?" data-zh="一段会议记录，&lt;br&gt;如何变成摘要？">How does AI turn a transcript into minutes?</h5>
       <div id="stack-explanation" aria-live="polite" aria-atomic="true">
         <p data-frame="4" data-en="In the meeting app, you select a transcript and ask for the decisions and next steps. The app sends the text and your instructions to a model service." data-zh="在会议应用里选中记录，点「生成摘要」。应用把原文和「提取决定与待办事项」的指令一起发给模型服务。">In the meeting app, you select a transcript and ask for the decisions and next steps. The app sends the text and your instructions to a model service.</p>
         <p data-frame="3" data-en="The model service receives the request through an API, breaks the text into tokens and schedules the inference work on available GPUs." data-zh="模型服务通过 API 接收请求，把文本拆成模型能处理的词元，再把推理任务分配给可用的 GPU。">The model service receives the request through an API, breaks the text into tokens and schedules the inference work on available GPUs.</p>

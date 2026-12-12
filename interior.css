@@ -233,10 +233,8 @@
 .stack-scene { position:relative; width:100%; max-width:656px; justify-self:center; aspect-ratio:600/512; container-type:inline-size; }
 .stack-drawing { display:block; width:100%; height:100%; color:var(--trace); overflow:visible; }
 .stack-plane { transition:transform .38s var(--turn),color .3s; }
-.stack-drawing .lit-edge { opacity:var(--edge,0); transition:opacity .3s; }
-.stack-plane.active,.stack-plane.hovering { transform:translateY(-5px); color:var(--glint); }
-.stack-plane.active { --edge:1; }
-.stack-plane.hovering { --edge:.75; }
+.stack-plane.active { transform:translateY(-5px); color:var(--glint); --edge:1; }
+.stack-plane.hovering:not(.active) { transform:translateY(-2px); }
 .stack-scene .plane-label {
   display:flex; align-items:center; position:absolute; left:0;
   width:100%; height:20.3%; padding:0 0 0 68%;
@@ -250,7 +248,7 @@
 .plane-label>span { display:grid; gap:2px; }
 .plane-label small { font:600 clamp(10px,2.2cqw,13px)/1.1 var(--sans); font-variant-numeric:tabular-nums; letter-spacing:.12em; }
 .plane-label strong { font:600 clamp(13px,3.26cqw,20px)/1.28 var(--sans); color:var(--ink); }
-.plane-label[aria-pressed="true"],.plane-label[aria-pressed="true"] strong,.plane-label:hover strong { color:var(--signal); }
+.plane-label[aria-pressed="true"],.plane-label[aria-pressed="true"] strong { color:var(--signal); }
 .stack-notes { min-width:0; padding-right:clamp(0px,.65vw,16px); }
 .stack-kicker { display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--muted); font:600 11px/1.5 var(--sans); text-transform:uppercase; letter-spacing:.13em; }
 .stack-position { letter-spacing:.05em; color:var(--signal); font-variant-numeric:tabular-nums; }
@@ -292,6 +290,6 @@
   .stack-actions>span { font-size:11px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .stack-plane,.stack-drawing .lit-edge { transition:none; }
-  .stack-plane.active,.stack-plane.hovering { transform:none; }
+  .stack-plane { transition:none; }
+  .stack-plane.active,.stack-plane.hovering:not(.active) { transform:none; }
 }
