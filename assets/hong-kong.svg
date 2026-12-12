@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 300" fill="none">
+  <defs>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#728896" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ac7962" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#5a747e"/><stop offset="1" stop-color="#203e50"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#f9d899"/><stop offset="1" stop-color="#e68352"/>
+    </linearGradient>
+    <path id="shore" d="M0 229v-19l20-8 9 6 22-4 15 7h35v-17h13v-20h12v26h22v-16h8v-30h13v26h17v-31h9v-8h8v8h10v58h13v-41h11v12h11v-25h9v36h10v-67h8v-5h12v48h14v-21h14v55h9v-87h19v63h16v-42h7v-14h8v14h7v46h20v-21h12v-50h19v60l21-4v-29h12v54h10v-25h15v-56h22v66h18v-36h13v20h16v-52h17v64h20v-36h9v-23h15v52h21v-49h17v-23h16v76h20v-48h17v36h17v-45h28v45h20v-18h27v38h27v-65h12v-21h17v59h25v-24h15v-25h18v48h13v-37h14v20h17v-33h16v16h18v28h20v-70h10v-7h14v51h8v-24h19v61h25v-12h18v-31h18v22h25v-31h51v34h14v-17h14v44h32v-30h30v8h40l29 13H1400V229H0Z"/>
+    <g id="skyline">
+      <use href="#shore" fill="url(#glass)" opacity=".84"/>
+      <path d="M326 228V129l6-7v-11h18v11l6 7v99m55 0V60l4-9 3-10h24l4 12 4 8v167m99 0v-87l10-12 13 12v87m76 0v-94l10-5 4-10h14l10 16v93m67 0v-90l32-45v37l14 20v78m77 0v-79l13-26 13 26v79m78 0v-80h6v-12h20v12h6v80" fill="url(#glass)"/>
+      <path d="M412 62h37M416 53h29m-18-12v183m5-183v183m8-178v178M752 228l47-78-46-12 46 90m-46-90 32-45v-28m-7 36V67m21 83-14-20-32 8m32-8v96m104-104V89" stroke="#c7dfe7" stroke-width="1.6" opacity=".59"/>
+      <path d="M225 229v-13h37v-10h24v-8h41v10h35v-23h25v21h91v-19h39v15h61v-6h45v9h98v-16h15v24h64v-21h15v24h73q50-31 87-24l49 19 14 11h79v7" fill="#1d3948"/>
+      <path d="M268 209h45m15-40h23m64-87h23m62 70h8m46 6h14m92 15h11m-11 7h11m94-31h13m55 44h16m61-15h13" stroke="#f5bb77" stroke-width="2.5" stroke-dasharray="3 4"/>
+    </g>
+    <mask id="water">
+      <path stroke="#fff" stroke-width="2.4" stroke-dasharray="33 5 13 12 86 11 8 2" d="M0 234h1400M-45 239h1445M-21 245h1421M-67 252h1467M-99 260h1499M-12 270h1412M-65 281h1465"/>
+    </mask>
+  </defs>
+  <circle cx="929" cy="104" r="58" fill="url(#sun)"/>
+  <path d="M0 180Q100 145 135 150L252 97l31-3 22 3 49-20 73 33 70-18 27 5 69 37 40-16 60 12 39-8 86 24 46-12 31 7 72-37 36-6 43-14 25 9 57-6 142 50 54-9 76 30v68H0Z" fill="url(#haze)"/>
+  <use href="#skyline"/>
+  <path stroke="#536679" d="M0 229h1400"/>
+  <g mask="url(#water)" opacity=".42"><use href="#skyline" transform="translate(0 363) scale(1 -.58)"/><path d="M862 296l65-68 91 68" fill="#ffa662"/></g>
+</svg>

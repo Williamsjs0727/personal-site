@@ -6,24 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f4ed">
   <title>An ideal bag — William Shi</title><link rel="icon" href="data:,">
-  <script>
-    (() => {
-      let preference = 'system';
-      try {
-        const saved = localStorage.getItem('field-notes-theme');
-        if (['system', 'light', 'dark'].includes(saved)) preference = saved;
-      } catch { /* Theme preference is optional. */ }
-      const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.dataset.themePreference = preference;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1b1b18' : '#f7f4ed';
-    })();
-  </script>
+  <script src="appearance.js?v=closer2"></script>
   <link rel="preload" href="assets/baskervville-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="field-notes.css?v=type-20261204">
   <link rel="stylesheet" href="interior.css?v=type-20261204">
   <link rel="stylesheet" href="case-studies.css?v=type-20261204">
   <link rel="stylesheet" href="studio.css?v=type-20261204">
+  <link rel="stylesheet" href="closer.css?v=closer2">
   <link rel="canonical" href="https://jingshan-shi.com/ideal-bag.html">
   <meta name="description" content="I started with the things my interview partner actually carries. A laptop needs its own opening, a wet umbrella needs to stay away from the rest, and a bottle should be easy to reach.">
   <meta property="og:type" content="article"><meta property="og:site_name" content="William Shi">
@@ -38,12 +27,12 @@
 <header class="masthead">
   <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
   <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
-    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
+    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a class="career-link" href="experience.html#career" data-local-link="experience.html#career"><span data-en="Experience" data-zh="履历">Experience</span></a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
   </nav>
   <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
 </header>
 <main id="content" class="case-main">
-  <a class="case-back" href="./#work" data-local-link="./#work"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
+  <a class="case-back" href="index.html?edit=all#work" data-local-link="index.html?edit=all#work"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
   <section class="case-spread archive-spread">
     <div class="case-text">
       <p class="eyebrow" data-en="Human-centred design / Columbia course project" data-zh="以人为本的设计 / 哥伦比亚大学课程项目">Human-centred design / Columbia course project</p>
@@ -57,8 +46,93 @@
     <div><p class="eyebrow" data-en="Second iteration" data-zh="第二次迭代">Second iteration</p><h2 data-en="The bag, &lt;em&gt;revised.&lt;/em&gt;" data-zh="理想的包 · &lt;em&gt;再设计。&lt;/em&gt;">The bag, <em>revised.</em></h2></div>
     <div><p data-en="I compared an AI-generated proposal with my partner’s feedback. One detail made the trade-off clear. The proposed bottle pocket sat so low that the bottle could fall out. The revision brings stability and ease of access back into the same decision." data-zh="我把 AI 生成的方案和受访者的反馈逐项对照。其中一个细节是水瓶袋的位置太低，走动时瓶子容易掉出来。再设计时，我把能否稳稳固定与是否方便拿取放在一起考虑。">I compared an AI-generated proposal with my partner’s feedback. One detail made the trade-off clear. The proposed bottle pocket sat so low that the bottle could fall out. The revision brings stability and ease of access back into the same decision.</p><a class="archive-study-image" href="assets/bag-redesign.webp"><img src="assets/bag-redesign.webp" width="1600" height="900" alt="Annotated redesign with details of the pockets, bottle and charging cable" data-alt-en="Annotated redesign with details of the pockets, bottle and charging cable" data-alt-zh="再设计原稿，逐处标出隔层、水瓶位置与充电线的改进" loading="lazy"></a><div class="archive-sources"><a class="understated-link" href="https://drive.google.com/file/d/1LJMdZwtt1IKzxzYCn52uuAWbZQTI84Nr/view" target="_blank" rel="noreferrer"><span data-en="Open the redesign slides" data-zh="打开再设计原稿">Open the redesign slides</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div></div>
   </section>
+  <section class="case-reading commute" id="commute" aria-labelledby="commute-title">
+    <div>
+      <p class="eyeline" data-en="Hong Kong · A new concept" data-zh="香港 · 新概念草图">Hong Kong · A new concept</p>
+      <h2 id="commute-title" data-en="What I’d &lt;em&gt;carry now.&lt;/em&gt;" data-zh="换我自己背呢？">What I’d <em>carry now.</em></h2>
+      <p data-en="I’d keep the separate sleeve and turn the backpack on its side. Short handles for a crowded train, a longer strap when I need both hands." data-zh="我想保留独立隔层，把原先的背包横过来。挤地铁时用短提手，腾出两只手拍照时，就换成长肩带。">I’d keep the separate sleeve and turn the backpack on its side. Short handles for a crowded train, a longer strap when I need both hands.</p>
+    </div>
+    <fieldset class="carry-study">
+      <legend class="visually-hidden" data-en="Explore the bag concept" data-zh="切换通勤包草图">Explore the bag concept</legend>
+      <input class="visually-hidden" type="radio" name="load" id="carry-hand" checked>
+      <input class="visually-hidden" type="radio" name="load" id="carry-computer">
+      <input class="visually-hidden" type="radio" name="load" id="carry-camera">
+      <div class="carry-plate">
+        <svg viewBox="0 0 640 464" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="napa" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#101821"/><stop offset=".2" stop-color="#3e464b"/><stop offset=".5" stop-color="#1c272e"/><stop offset=".9" stop-color="#10181d"/><stop offset="1" stop-color="#283239"/>
+            </linearGradient>
+            <linearGradient id="rear" x2="0" y2="1"><stop stop-color="#0c1318"/><stop offset="1" stop-color="#213746"/></linearGradient>
+            <linearGradient id="zip"><stop stop-color="#ced0bd"/><stop offset=".28" stop-color="#a38d71"/><stop offset=".6" stop-color="#efddc4"/><stop offset=".9" stop-color="#a29e8e"/><stop offset="1" stop-color="#d3cfb9"/></linearGradient>
+            <linearGradient id="metal" x2=".92" y2=".4"><stop stop-color="#f5f8fb"/><stop offset=".54" stop-color="#a8b4b9"/><stop offset="1" stop-color="#e6e5df"/></linearGradient>
+            <radialGradient id="lens"><stop stop-color="#182835"/><stop offset=".5" stop-color="#294c59"/><stop offset=".8" stop-color="#5a8189"/><stop offset="1" stop-color="#152733"/></radialGradient>
+            <radialGradient id="shade"><stop stop-color="#192934" stop-opacity=".45"/><stop offset="1" stop-color="#192934" stop-opacity="0"/></radialGradient>
+            <pattern id="grain" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 2l1 1m2-2 1-1" stroke="#aad3e7" stroke-width=".45" opacity=".28"/></pattern>
+            <path id="case-body" d="M133 183Q180 158 321 180T507 177Q513 192 510 232L532 377Q534 400 515 406Q396 422 129 407Q109 403 113 380L128 227Z"/>
+            <path id="handles" d="M241 206Q236 76 317 75Q394 71 404 203"/>
+            <path id="long" d="M128 222Q19 155 103 91Q187 28 398 38Q613 45 544 215"/>
+            <path id="foot" d="M130 375Q317 394 518 374"/>
+          </defs>
+          <ellipse cx="322" cy="411" rx="273" ry="30" fill="url(#shade)"/>
+          <g class="shoulder">
+            <use href="#long" stroke="#17232c" stroke-width="18"/>
+            <use href="#long" stroke="#63727a" stroke-width="12"/>
+            <use href="#long" stroke="#1d2a32" stroke-width="10"/>
+          </g>
+          <g class="rear-handle"><use href="#handles" transform="translate(7 -20)" stroke="#15252e" stroke-width="14"/></g>
+          <use href="#case-body" transform="translate(12 -12)" fill="url(#rear)" stroke="#09161c" stroke-width="4"/>
+          <path d="M144 177Q195 150 330 169T519 168L504 187Q447 212 329 185T131 200Z" fill="#10151b"/>
+          <g class="commute-pc">
+            <rect x="168" y="60" width="310" height="218" rx="12" fill="url(#metal)" stroke="#6f797c" stroke-width="3"/>
+            <path d="M176 63H466" stroke="white" opacity=".85"/>
+            <circle cx="323" cy="167" r="12" fill="#76828a"/>
+            <path d="M168 45h310m-310-6v12m310-12v12" stroke="#475968" stroke-width="1.4"/>
+            <text x="323" y="34" fill="#26343e" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18">14″</text>
+          </g>
+          <g class="commute-cam">
+            <rect x="269" y="82" width="178" height="107" rx="11" fill="#1b252e" stroke="#131b22" stroke-width="3"/>
+            <path d="M274 84v-8h32v8m28 0 13-22h43l11 22" fill="#27303b"/>
+            <path d="M273 102h170m-164-11h24" stroke="url(#metal)" stroke-width="3"/>
+            <rect x="279" y="113" width="27" height="67" rx="6" fill="#0f1721"/>
+            <circle cx="366" cy="134" r="47" fill="#10161f" stroke="#8597a6" stroke-width="3"/>
+            <circle cx="366" cy="134" r="39" fill="url(#lens)" stroke="#55666d"/>
+            <circle cx="366" cy="134" r="16" fill="#0c141d"/>
+            <circle cx="375" cy="122" r="6" fill="#ffffff73"/>
+          </g>
+          <use href="#case-body" fill="url(#napa)" stroke="#0e171c" stroke-width="3"/>
+          <use href="#case-body" fill="url(#grain)"/>
+          <path d="M138 186Q181 162 319 183T504 182" stroke="url(#zip)" stroke-width="4" stroke-dasharray="2 1"/>
+          <path d="m483 188 8-2 15 37-6 2Z" fill="url(#zip)"/>
+          <use href="#foot" stroke="#070e13" stroke-width="4"/>
+          <use href="#foot" transform="translate(0 3)" stroke="#778384" stroke-dasharray="3 3"/>
+          <g class="short-handle">
+            <use href="#handles" stroke="#121a22" stroke-width="19"/>
+            <use href="#handles" stroke="#58636a" stroke-width="15"/>
+            <use href="#handles" stroke="url(#napa)" stroke-width="13"/>
+          </g>
+          <path d="M228 195h25l-1 36-12 12-12-11zm162 0h27l1 37-12 11-13-11z" fill="#152129" stroke="#687074"/>
+          <g fill="url(#zip)"><circle cx="241" cy="224" r="4"/><circle cx="405" cy="224" r="4"/></g>
+          <path d="M126 203q-16-5-13 15t11 9M518 202q20-5 18 10t-16 12" stroke="url(#zip)" stroke-width="6"/>
+          <path d="M162 271Q263 292 428 277" stroke="#171d23" stroke-width="3"/>
+          <path d="M162 269Q263 290 428 275" stroke="#92a4b1" opacity=".62"/>
+          <text x="322" y="256" font-size="14" font-style="italic" fill="#cdbca1" font-family="Baskervville,serif" text-anchor="middle">W.</text>
+        </svg>
+      </div>
+      <div class="carry-controls">
+        <label for="carry-hand" data-en="By hand" data-zh="手提">By hand</label>
+        <label for="carry-computer" data-en="Laptop" data-zh="电脑">Laptop</label>
+        <label for="carry-camera" data-en="Camera" data-zh="相机">Camera</label>
+      </div>
+      <div class="carry-questions" aria-live="polite">
+        <p data-en="On a packed train, can the strap tuck away without catching on a handle?" data-zh="车厢拥挤时，肩带能不能顺手收起来，不勾住提手？">On a packed train, can the strap tuck away without catching on a handle?</p>
+        <p data-en="Could a 14-inch laptop slide out while the handles lie flat?" data-zh="放倒两只提手，能顺着拉链抽出一台 14 英寸电脑吗？">Could a 14-inch laptop slide out while the handles lie flat?</p>
+        <p data-en="With the bag across my body, can I reach the camera before the light changes?" data-zh="斜挎着走路，能不能趁光线还没变，单手拿出相机？">With the bag across my body, can I reach the camera before the light changes?</p>
+      </div>
+    </fieldset>
+  </section>
 </main>
 <footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="domie.html" data-local-link="domie.html"><span data-en="Next project · Domie" data-zh="下一件作品 · Domie">Next project · Domie</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
-<script src="site-shell.js?v=gallery-20261204b"></script>
+<script src="site-shell.js?v=closer2"></script>
 </body>
 </html>

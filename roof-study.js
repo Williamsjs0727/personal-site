@@ -7,6 +7,9 @@
     const controls = study.querySelector('.roof-controls');
     const range = study.querySelector('.roof-range');
     const stops = [...controls.querySelectorAll('[data-roof-stop]')];
+    const projectLink = document.querySelector('.roof-link');
+    const requested = new URLSearchParams(location.search).get('roof');
+    if (requested && /^\d{1,2}$/.test(requested) && Number(requested) <= last) range.value = requested;
     let ready = false;
     let failed = false;
     let animation = 0;
@@ -14,6 +17,13 @@
     function paint(value) {
       value = Math.max(0, Math.min(last, Math.round(value)));
       range.value = String(value);
+      if (projectLink) {
+        projectLink.dataset.localLink = 'domie.html?roof=' + value + '#folding-study';
+        const url = new URL(projectLink.href);
+        url.searchParams.set('roof', value);
+        projectLink.href = url.href;
+      }
+      study.dispatchEvent(new CustomEvent('roof:paint', {detail:value / last}));
       const zh = document.documentElement.lang === 'zh';
       const percent = Math.round(value / last * 100);
       range.setAttribute('aria-valuetext', zh ? '顶棚已展开 ' + percent + '%' : percent + '% extended');

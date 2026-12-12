@@ -6,6 +6,11 @@ const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = resolve(siteRoot, 'dist');
 const runtimeFiles = [
   "index.html",
+  "appearance.js",
+  "answer-player.css",
+  "answer-player.js",
+  "closer.css",
+  "canopy.js",
   "domie.html",
   "enno.html",
   "nyc.html",
@@ -16,6 +21,7 @@ const runtimeFiles = [
   "case-studies.css",
   "case-studies.js",
   "experience.html",
+  "inference.js",
   "photography.html",
   "field-notes.css",
   "studio.css",
@@ -28,7 +34,10 @@ const runtimeFiles = [
   "experience-cmi.html"
 ];
 const runtimeAssets = [
+  ...['dinner1', 'dinner3', 'film1', 'film3', 'friends', 'start'].flatMap(cut =>
+    [`assets/answer-${cut}.mp4`, `assets/answer-${cut}.webp`]),
   "assets/analytics-map.png",
+  "assets/hong-kong.svg",
   "assets/bag-original.webp",
   "assets/bag-redesign.webp",
   "assets/enno-jobs.webp",

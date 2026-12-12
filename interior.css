@@ -50,10 +50,6 @@
 .rotation-topic+.rotation-topic{margin-top:25px;padding-top:23px;border-top:1px solid var(--line)}
 .rotation-topic h4{margin:0;font:600 17px/1.5 var(--sans);color:var(--ink)}
 .rotation-copy .rotation-topic p{font-size:14px;line-height:1.8;margin-top:9px}
-.ai-layers{margin:12px 0 0;padding-inline-start:1.45rem;color:var(--muted)}
-.ai-layers li{padding:8px 0 9px .28rem;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65}
-.ai-layers li::marker{font-size:11px;color:var(--muted)}
-.ai-layers strong{display:block;color:var(--ink)}
 @media(min-width:901px){
   .rotation-record--detailed{row-gap:26px}
   .rotation-record--detailed .rotation-copy{
@@ -213,3 +209,87 @@
 .gallery-lightbox .lightbox-text { max-width: 64ch; }
 .gallery-lightbox .lightbox-text p { max-width: none; }
 .gallery-lightbox [data-gallery-note]:not([hidden]) { margin-top: 4px; color: var(--ink); font-size: 13px; }
+
+/* An exploded view of the physical and software layers behind inference. */
+.ai-stack {
+  grid-column:2 / -1; --diagram-bg:#eef4f2; --diagram-glow:#ffffffdf;
+  --trace:#65808a; --glint:#bb5420; --turn:cubic-bezier(.23,.76,.32,1);
+  position:relative; min-width:0; display:grid; align-items:center;
+  grid-template-columns:minmax(0,1.45fr) minmax(286px,1fr);
+  gap:clamp(18px,3.25vw,56px); padding:clamp(20px,2.5vw,42px);
+  border:1px solid var(--rim); border-radius:22px;
+  background:radial-gradient(ellipse at 22% 20%,var(--diagram-glow),transparent 55%),var(--diagram-bg);
+  box-shadow:inset 0 0 0 1px #8aa5ac18,0 14px 40px #12374d09;
+  scroll-margin-top:18px; overflow:hidden; isolation:isolate;
+}
+:root[data-theme="dark"] .ai-stack {
+  --diagram-bg:#11232f; --diagram-glow:#31515c; --trace:#bad5db; --glint:#ffbc87;
+}
+.ai-stack::before {
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.2;
+  background:radial-gradient(var(--trace) .75px,transparent 1px) 0 0/18px 18px;
+  mask-image:linear-gradient(90deg,black,transparent 71%);
+}
+.stack-scene { position:relative; width:100%; max-width:656px; justify-self:center; aspect-ratio:600/512; container-type:inline-size; }
+.stack-drawing { display:block; width:100%; height:100%; color:var(--trace); overflow:visible; }
+.stack-plane { transition:transform .38s var(--turn),color .3s; }
+.stack-plane.active { transform:translateY(-5px); color:var(--glint); --edge:1; }
+.stack-plane.hovering:not(.active) { transform:translateY(-2px); }
+.stack-scene .plane-label {
+  display:flex; align-items:center; position:absolute; left:0;
+  width:100%; height:20.3%; padding:0 0 0 68%;
+  text-align:left; color:var(--muted); background:transparent;
+  border-radius:12px; touch-action:manipulation; outline-offset:0;
+}
+.plane-label[data-layer="4"] { top:9%; }
+.plane-label[data-layer="3"] { top:29.3%; }
+.plane-label[data-layer="2"] { top:49.6%; }
+.plane-label[data-layer="1"] { top:69.9%; }
+.plane-label>span { display:grid; gap:2px; }
+.plane-label small { font:600 clamp(10px,2.2cqw,13px)/1.1 var(--sans); font-variant-numeric:tabular-nums; letter-spacing:.12em; }
+.plane-label strong { font:600 clamp(13px,3.26cqw,20px)/1.28 var(--sans); color:var(--ink); }
+.plane-label[aria-pressed="true"],.plane-label[aria-pressed="true"] strong { color:var(--signal); }
+.stack-notes { min-width:0; padding-right:clamp(0px,.65vw,16px); }
+.stack-kicker { display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--muted); font:600 11px/1.5 var(--sans); text-transform:uppercase; letter-spacing:.13em; }
+.stack-position { letter-spacing:.05em; color:var(--signal); font-variant-numeric:tabular-nums; }
+.stack-notes h5 { color:var(--ink); font:400 clamp(30px,3vw,49px)/1.12 var(--serif); text-wrap:balance; letter-spacing:-.04em; margin:18px 0; }
+:lang(zh) .stack-notes h5 { font-size:clamp(25px,2.25vw,39px); line-height:1.42; letter-spacing:.01em; }
+#stack-explanation { display:grid; }
+#stack-explanation p { grid-area:1 / 1; color:var(--muted); font:400 clamp(14px,1.02vw,17px)/1.85 var(--sans); text-wrap:pretty; margin:0; }
+#stack-explanation p:not(.active) { visibility:hidden; }
+.stack-actions { display:flex; gap:12px 16px; align-items:center; flex-wrap:wrap; margin-top:clamp(20px,2.3vw,40px); }
+.stack-actions>span { color:var(--muted); font-size:12px; }
+.stack-play { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:12px 19px; min-height:46px; border-radius:34px; background:var(--ink); color:var(--paper); font:600 14px/1.45 var(--sans); }
+.stack-play:hover { background:var(--signal); }
+.stack-progress { height:2px; margin-top:22px; background:linear-gradient(to right,var(--signal) var(--fraction,0%),var(--line) var(--fraction,0%)); }
+.ai-stack:not(.ready) #stack-explanation { display:block; }
+.ai-stack:not(.ready) #stack-explanation p { visibility:visible; margin-bottom:1em; }
+@media(min-width:601px) and (max-width:1100px) {
+  .ai-stack { grid-column:1 / -1; gap:14px; padding:20px; }
+  .rotation-record--detailed .rotation-copy { grid-column:2 / -1; }
+}
+@media(max-width:900px) {
+  .rotation-record--detailed { row-gap:23px; }
+  .rotation-record--detailed .rotation-topic { max-width:none; }
+}
+@media(max-width:800px) {
+  .ai-stack { grid-column:1 / -1; grid-template-columns:1fr; padding:16px; gap:10px; }
+  .ai-stack::before { mask-image:linear-gradient(black,transparent 75%); }
+  .stack-scene { max-width:458px; }
+  .stack-notes { border-top:1px solid var(--line); padding:19px 4px 4px; }
+  .stack-notes h5,:lang(zh) .stack-notes h5 { margin:11px 0 12px; font-size:clamp(23px,5.9vw,30px); line-height:1.32; }
+  .stack-progress { margin-top:17px; }
+  .stack-actions { margin-top:17px; }
+  .stack-play { font-size:13px; min-height:44px; padding:11px 15px; }
+}
+@media(max-width:440px) {
+  .ai-stack { padding:14px 12px; }
+  .plane-label strong { font-size:clamp(12px,3.8cqw,14px); }
+  .stack-kicker { font-size:10px; }
+  #stack-explanation p { font-size:14px; line-height:1.7; }
+  .stack-actions>span { font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .stack-plane { transition:none; }
+  .stack-plane.active,.stack-plane.hovering:not(.active) { transform:none; }
+}

@@ -9,7 +9,7 @@
   const themeToggle = $('[data-theme-toggle]');
   const themeMenu = $('#theme-menu');
   const colorScheme = matchMedia('(prefers-color-scheme: dark)');
-  let themePreference = root.dataset.themePreference || 'system';
+  let themePreference = root.dataset.themePreference;
   let wechatTrigger = null;
   const wechatDialog = $('.wechat-dialog');
 
@@ -25,18 +25,27 @@
     $$('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === themePreference)));
   }
   function applyTheme(preference, persist = false) {
-    themePreference = ['system','light','dark'].includes(preference) ? preference : 'system';
-    const actual = themePreference === 'system' ? (colorScheme.matches ? 'dark' : 'light') : themePreference;
     root.classList.add('theme-changing');
-    root.dataset.theme = actual;
-    root.dataset.themePreference = themePreference;
-    $('meta[name="theme-color"]').content = actual === 'dark' ? '#1b1b18' : '#f7f4ed';
+    themePreference = portfolioLight.set(preference);
     updateThemeControls();
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-changing')));
     if (persist) {
       try { localStorage.setItem('field-notes-theme', themePreference); } catch { /* Optional preference. */ }
     }
   }
+  const cityClock = $('[data-clock]');
+  function updateClock() {
+    if (document.hidden) return;
+    const time = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(11,16);
+    cityClock.dateTime = time;
+    cityClock.textContent = time;
+  }
+  if (cityClock) {
+    updateClock();
+    setInterval(updateClock, 30000);
+    document.addEventListener('visibilitychange', updateClock);
+  }
+
   function closeThemeMenu(restoreFocus = false) {
     themeMenu.hidden = true;
     themeToggle.setAttribute('aria-expanded','false');
@@ -59,10 +68,17 @@
   }
   function updateLocalLinks() {
     $$('[data-local-link]').forEach(link => {
-      const url = new URL(link.dataset.localLink, location.href);
+      const href = link.dataset.localLink;
+      const target = href.startsWith('./#') ? 'index.html' + href.slice(2) : href;
+      const url = new URL(target, location.href);
       url.searchParams.set('lang', root.lang);
-      link.href = `${url.pathname}${url.search}${url.hash}`;
+      link.href = url.href;
     });
+    const invitation = $('[data-photo-invitation]');
+    if (invitation) {
+      const subject = root.lang === 'zh' ? '香港的黄昏，推荐一个拍照的地方' : 'A spot to photograph Hong Kong at dusk';
+      invitation.href = 'mailto:js6363@columbia.edu?subject=' + encodeURIComponent(subject);
+    }
     $$('[data-cv-link]').forEach(link => { link.href = link.dataset[root.lang === 'zh' ? 'hrefZh' : 'hrefEn']; });
   }
   function setLanguage(language) {
@@ -86,6 +102,7 @@
   }
 
   themeToggle.addEventListener('click', () => {
+    closeMenu();
     const open = themeMenu.hidden;
     themeMenu.hidden = !open;
     themeToggle.setAttribute('aria-expanded', String(open));
@@ -108,6 +125,7 @@
   });
   languageButton.addEventListener('click', () => setLanguage(root.lang === 'en' ? 'zh' : 'en'));
   menuButton.addEventListener('click', () => {
+    closeThemeMenu();
     const open = !header.classList.contains('menu-open');
     header.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
