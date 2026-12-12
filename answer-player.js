@@ -157,7 +157,7 @@
     label(next,local('下一步','Next step'));
     label(slider,local('演示进度','Walkthrough progress'));
     $('.answer-tip').textContent = isDecision()
-      ? local('可直接点手机里的 1、3 或候选卡片。偏好沿用原稿示例。','Tap 1, 3 or a card on the phone. Other preferences are preset.')
+      ? local('点手机里的「1」「3」或候选卡片就能接手。其余偏好已预设。','Tap 1, 3 or a card on the phone. Other preferences are preset.')
       : local('这是原型回放，不会收集资料或发送消息。','This walkthrough collects no data and sends no messages.');
     if (caseLink) {
       const target = 'enno.html?story='+subject+'&choices='+count;
@@ -177,7 +177,9 @@
   function pickCard(i) {
     selected = i;
     manualResult = true;
-    seek(frames.length-1);
+    pause();
+    elapsed = duration;
+    render(true);
   }
   function drawResult() {
     if (!manualResult || selected === 1) return;
@@ -353,7 +355,9 @@
     if (atEnd()) switchTo(subject,count);
     const bounds = stage.getBoundingClientRect();
     if (bounds.top < 74 || bounds.bottom > innerHeight - 6) {
-      const target = matchMedia('(max-width:760px)').matches ? $('.answer-transport') : stage;
+      const mobile = matchMedia('(max-width:760px)').matches;
+      const fits = bounds.bottom - switcher.getBoundingClientRect().top + 108 < innerHeight;
+      const target = mobile ? (fits ? switcher : $('.answer-transport')) : stage;
       target.scrollIntoView({block:'start',behavior:'instant'});
     }
     playing=true;
@@ -384,7 +388,7 @@
   slider.addEventListener('input',()=>{
     pause();
     elapsed=Number(slider.value);
-    if (atEnd() || lastIndex===frames.length-1) updateControls();
+    if (index()===frames.length-1) updateControls();
     render();
   });
   player.addEventListener('keydown',event=>{

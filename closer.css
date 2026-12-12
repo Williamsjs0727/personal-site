@@ -255,7 +255,7 @@ body .masthead .theme-toggle img { width:20px; }
 :lang(zh) .studio-home .contact-main h2 { font-size:clamp(33px,3.55vw,63px); }
 .studio-home .contact-main h2 em { color:var(--headline-accent); }
 .contact-link { flex-shrink:0; }
-.contact-invitation p { color:var(--muted); font:400 clamp(15px,1.15vw,19px)/1.75 var(--sans); max-width:52ch; margin-top:18px; }
+.contact-invitation p { color:var(--muted); font:400 clamp(15px,1.15vw,19px)/1.75 var(--sans); max-width:62ch; text-wrap:balance; margin-top:18px; }
 .more-picks .dome-print { margin:0; }
 .more-picks .dome-study { padding-bottom:0; border:0; }
 @media(min-width:761px) {
