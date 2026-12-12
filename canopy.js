@@ -10,7 +10,7 @@
   const turn = Math.PI * 2;
   const rad = Math.PI / 180;
   const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
-  const initial = 26;
+  const initial = 312;
   let yaw = initial, elevation = 24;
   let opened = Number(study.querySelector('input[type=range]').value) / 24;
   let dirty = 0, drag;
@@ -73,7 +73,7 @@
     trace(ellipse(.997,0),'#ffefd0bf',1.6*unit);
     const faces=[];
     // A fixed quarter shell with a round opening. Six mobile ribs share the cap.
-    const opening = .52;
+    const opening = .56;
     const start = -opening;
     const span = (.16+.84*opened)*(turn-opening*2);
     const angles = Array.from({length:7},(_,i)=>start-span*i/6);
@@ -92,7 +92,7 @@
       for(let j=0;j<10;j++) surface(a+j*delta,a+(j+1)*delta,false);
     }
     // Hoop section around the circular hatch. Its boundary lies on the shell.
-    const hole = t => Math.sqrt(Math.max(0,1-((t-.391)/.337)**2))*.395;
+    const hole = t => Math.sqrt(Math.max(0,1-((t-.391)/.337)**2))*.414;
     for(let i=0;i<2;i++) {
       const sign=i?-1:1;
       const points=curve(40,t=>rib(sign*opening,t)).concat(curve(60,t=>rib(sign*hole(1-t),1-t)));

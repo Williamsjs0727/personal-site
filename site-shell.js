@@ -73,9 +73,11 @@
   }
   function updateLocalLinks() {
     $$('[data-local-link]').forEach(link => {
-      const url = new URL(link.dataset.localLink, location.href);
+      const href = link.dataset.localLink;
+      const target = href.startsWith('./#') ? 'index.html' + href.slice(2) : href;
+      const url = new URL(target, location.href);
       url.searchParams.set('lang', root.lang);
-      link.href = `${url.pathname}${url.search}${url.hash}`;
+      link.href = url.href;
     });
     $$('[data-cv-link]').forEach(link => { link.href = link.dataset[root.lang === 'zh' ? 'hrefZh' : 'hrefEn']; });
   }

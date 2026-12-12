@@ -10,7 +10,7 @@
     <linearGradient id="sun" x2="0" y2="1">
       <stop stop-color="#f9d899"/><stop offset="1" stop-color="#e68352"/>
     </linearGradient>
-    <path id="shore" d="M0 229v-19l20-8 9 6 22-4 15 7h35v-17h13v-20h12v26h22v-16h8v-30h13v26h17v-31h9v-8h8v8h10v58h13v-41h11v12h11v-25h9v36h10v-67h8v-5h12v48h14v-21h14v55h9v-87h19v63h16v-42h7v-14h8v14h7v46h20v-21h12v-50h19v60l21-4v-29h12v54h10v-25h15v-56h22v66h18v-36h13v20h16v-52h17v64h20v-36h9v-23h15v52h21v-49h17v-23h16v76h20v-48h17v36h17v-45h28v45h20v-18h27v38h27v-65h12v-21h17v59h25v-24h15v-25h18v48h13v-37h14v20h17v-33h16v16h18v28h20v-70h10v-7h14v51h8v-24h19v61h25v-12h18v-31h18v22h25v-31h51v34h14v-17h14v44h32v-30h30v8h40l29 13H1400v14Z"/>
+    <path id="shore" d="M0 229v-19l20-8 9 6 22-4 15 7h35v-17h13v-20h12v26h22v-16h8v-30h13v26h17v-31h9v-8h8v8h10v58h13v-41h11v12h11v-25h9v36h10v-67h8v-5h12v48h14v-21h14v55h9v-87h19v63h16v-42h7v-14h8v14h7v46h20v-21h12v-50h19v60l21-4v-29h12v54h10v-25h15v-56h22v66h18v-36h13v20h16v-52h17v64h20v-36h9v-23h15v52h21v-49h17v-23h16v76h20v-48h17v36h17v-45h28v45h20v-18h27v38h27v-65h12v-21h17v59h25v-24h15v-25h18v48h13v-37h14v20h17v-33h16v16h18v28h20v-70h10v-7h14v51h8v-24h19v61h25v-12h18v-31h18v22h25v-31h51v34h14v-17h14v44h32v-30h30v8h40l29 13H1400V229H0Z"/>
     <g id="skyline">
       <use href="#shore" fill="url(#glass)" opacity=".84"/>
       <path d="M326 228V129l6-7v-11h18v11l6 7v99m55 0V60l4-9 3-10h24l4 12 4 8v167m99 0v-87l10-12 13 12v87m76 0v-94l10-5 4-10h14l10 16v93m67 0v-90l32-45v37l14 20v78m77 0v-79l13-26 13 26v79m78 0v-80h6v-12h20v12h6v80" fill="url(#glass)"/>
@@ -27,8 +27,4 @@
   <use href="#skyline"/>
   <path stroke="#536679" d="M0 229h1400"/>
   <g mask="url(#water)" opacity=".42"><use href="#skyline" transform="translate(0 363) scale(1 -.58)"/><path d="M862 296l65-68 91 68" fill="#ffa662"/></g>
-  <g transform="translate(535 236)" fill="#112e3d">
-    <path d="M0 15h90l-8 9H10zm14-12h61v13H14zm15 0v-5h19v5z"/><path d="M16 7h57m-56 5h55" stroke="#fedfa4" stroke-width="2" stroke-dasharray="3 2"/>
-    <path d="M49 4V-9m-5 5h10" stroke="#112e3d"/>
-  </g>
 </svg>

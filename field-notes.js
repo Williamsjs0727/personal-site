@@ -102,7 +102,7 @@
   const reel = stage.closest('.cover-reel');
   const model = select('.room-object');
   const coast = select('.room-coast');
-  const observerOptions = {passive:true};
+  const query = new URLSearchParams(location.search);
   const precise = matchMedia('(hover:hover) and (pointer:fine)');
   const opts = {duration:230,easing:'cubic-bezier(.2,.7,.2,1)'};
   reel.classList.add('track-ready');
@@ -111,11 +111,10 @@
     scenes[index].checked = true;
     plates.forEach((plate, i) => { plate.inert = i !== index; });
   }
-  function highlight(control, value) {
+  function highlight(control) {
     for (const option of control.parentNode.children) {
       option.setAttribute('aria-pressed',String(option === control));
     }
-    return value;
   }
   function reveal(el) {
     if (motion.matches || !el.animate) return;
@@ -138,13 +137,13 @@
     const from = origin.getBoundingClientRect();
     const rect = [from.top-bounds.top,bounds.right-from.right,bounds.bottom-from.bottom,from.left-bounds.left];
     root.style.setProperty('--origin',rect.map(n=>Math.max(0,n)+'px').join(' '));
-    stage.style.viewTransitionName='exhibit';
+    root.classList.add('opening-window');
     const active = document.startViewTransition(()=>track.show(index));
     transition = active;
     active.finished.finally(()=>{
       if (transition !== active) return;
       transition = null;
-      stage.style.viewTransitionName='';
+      root.classList.remove('opening-window');
     });
   }
   scenes.forEach((input,i) => input.addEventListener('change',()=>{
@@ -166,7 +165,8 @@
     }
   });
   addEventListener('pageshow',()=>track.show(selectedIndex()));
-  track.show(selectedIndex());
+  const requestedScene = scenes.findIndex(scene=>scene.id==='reel-'+query.get('scene'));
+  track.show(requestedScene < 0 ? selectedIndex() : requestedScene);
 
   const portrait = select('.plate-person');
   let pending = 0;
@@ -187,9 +187,12 @@
       portrait.style.setProperty('--near-y', (y*7).toFixed(1)+'px');
       portrait.style.setProperty('--glint', ((x+.5)*100).toFixed(1)+'%');
     });
-  },observerOptions);
+  },{passive:true});
   portrait.addEventListener('pointerleave',resetDepth);
-  motion.addEventListener('change',resetDepth);
+  motion.addEventListener('change',()=>{
+    resetDepth();
+    if (motion.matches) transition?.skipTransition();
+  });
 
   const shore = select('.shore-photo');
   const notes = [...document.querySelectorAll('.coast-text p')];
@@ -213,7 +216,8 @@
   new ResizeObserver(focusCoast).observe(shore);
   for (const button of document.querySelectorAll('[data-coast]')) {
     button.addEventListener('click',()=>{
-      view = highlight(button,Number(button.dataset.coast));
+      highlight(button);
+      view = Number(button.dataset.coast);
       notes.forEach((item,i)=>{item.hidden=i!==view;});
       focusCoast();
       reveal(notes[view]);
@@ -231,7 +235,10 @@
     selected.hidden = choice==='all';
     allProjects.hidden = !selected.hidden;
     extra.hidden = choice!=='three';
-    if (animate) reveal(selected.hidden ? allProjects : selected);
+    if (animate) {
+      history.replaceState({...history.state, reading:choice}, '');
+      reveal(selected.hidden ? allProjects : selected);
+    }
     queueHighlight();
   }
   for (const button of options) button.addEventListener('click',()=>edit(button.dataset.edit));
@@ -241,6 +248,7 @@
     options[2].focus({preventScroll:true});
     select('#work').scrollIntoView({behavior:'instant'});
   });
+  select('[data-turn]').hidden = select('#model-orbit').hidden;
   select('[data-turn]').addEventListener('click',()=>{
     const orbit = select('#model-orbit');
     if (!orbit.hidden) orbit.checked = true;
@@ -297,6 +305,7 @@
   addEventListener('scroll', queueHighlight, {passive: true});
   addEventListener('resize', queueHighlight);
   document.addEventListener('field-notes:language', queueHighlight);
-  edit('three',false);
+  const reading = history.state?.reading || query.get('edit');
+  edit(options.some(btn=>btn.dataset.edit===reading) ? reading : 'three',false);
   highlightSection();
 })();
