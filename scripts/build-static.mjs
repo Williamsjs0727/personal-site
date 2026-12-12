@@ -7,6 +7,8 @@ const outputRoot = resolve(siteRoot, 'dist');
 const runtimeFiles = [
   "index.html",
   "appearance.js",
+  "answer-player.css",
+  "answer-player.js",
   "closer.css",
   "canopy.js",
   "domie.html",
@@ -31,8 +33,9 @@ const runtimeFiles = [
   "experience-cmi.html"
 ];
 const runtimeAssets = [
+  ...['dinner1', 'dinner3', 'film1', 'film3', 'friends', 'start'].flatMap(cut =>
+    [`assets/answer-${cut}.mp4`, `assets/answer-${cut}.webp`]),
   "assets/analytics-map.png",
-  "assets/harbour.svg",
   "assets/hong-kong.svg",
   "assets/bag-original.webp",
   "assets/bag-redesign.webp",

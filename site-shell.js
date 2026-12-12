@@ -15,12 +15,12 @@
 
   function updateThemeControls() {
     const zh = root.lang === 'zh';
-    const labels = zh ? {hongkong:'香港昼夜',system:'跟随系统',light:'浅色',dark:'深色'} : {hongkong:'Hong Kong time',system:'Follow system',light:'Light',dark:'Dark'};
+    const labels = zh ? {system:'跟随系统',light:'浅色',dark:'深色'} : {system:'Follow system',light:'Light',dark:'Dark'};
     const actual = zh ? (root.dataset.theme === 'dark' ? '当前深色' : '当前浅色') : (root.dataset.theme === 'dark' ? 'currently dark' : 'currently light');
     const label = `${zh ? '外观' : 'Appearance'}: ${labels[themePreference]} · ${actual}`;
     themeToggle.setAttribute('aria-label', label);
     themeToggle.title = label;
-    $('[data-theme-icon]').src = themePreference === 'hongkong' ? 'assets/harbour.svg' : `assets/theme-${themePreference}.svg`;
+    $('[data-theme-icon]').src = `assets/theme-${themePreference}.svg`;
     themeMenu.setAttribute('aria-label', zh ? '颜色主题' : 'Color theme');
     $$('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === themePreference)));
   }
@@ -36,20 +36,15 @@
   const cityClock = $('[data-clock]');
   function updateClock() {
     if (document.hidden) return;
-    const now = portfolioLight.clock();
-    if (cityClock) {
-      const time = now.toISOString().slice(11,16);
-      cityClock.dateTime = time;
-      cityClock.textContent = time;
-    }
-    if (themePreference === 'hongkong') {
-      portfolioLight.set(themePreference);
-      updateThemeControls();
-    }
+    const time = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(11,16);
+    cityClock.dateTime = time;
+    cityClock.textContent = time;
   }
-  updateClock();
-  setInterval(updateClock, 30000);
-  document.addEventListener('visibilitychange', updateClock);
+  if (cityClock) {
+    updateClock();
+    setInterval(updateClock, 30000);
+    document.addEventListener('visibilitychange', updateClock);
+  }
 
   function closeThemeMenu(restoreFocus = false) {
     themeMenu.hidden = true;
@@ -79,6 +74,11 @@
       url.searchParams.set('lang', root.lang);
       link.href = url.href;
     });
+    const invitation = $('[data-photo-invitation]');
+    if (invitation) {
+      const subject = root.lang === 'zh' ? '香港的黄昏，推荐一个拍照的地方' : 'A spot to photograph Hong Kong at dusk';
+      invitation.href = 'mailto:js6363@columbia.edu?subject=' + encodeURIComponent(subject);
+    }
     $$('[data-cv-link]').forEach(link => { link.href = link.dataset[root.lang === 'zh' ? 'hrefZh' : 'hrefEn']; });
   }
   function setLanguage(language) {

@@ -245,6 +245,16 @@
   }
   for (const button of options) button.addEventListener('click',()=>edit(button.dataset.edit));
   select('.edit-choices').hidden = false;
+  document.querySelectorAll('[data-open-answer]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      edit('one', false);
+      const player = select('[data-answer-player]');
+      player.scrollIntoView({block:'start', behavior:'instant'});
+      player.dispatchEvent(new Event('answer:play'));
+    });
+  });
   select('[data-archive]').addEventListener('click',()=>{
     edit('all');
     options[2].focus({preventScroll:true});
@@ -307,7 +317,7 @@
   addEventListener('scroll', queueHighlight, {passive: true});
   addEventListener('resize', queueHighlight);
   document.addEventListener('field-notes:language', queueHighlight);
-  const reading = history.state?.reading || query.get('edit');
+  const reading = location.hash === '#answer' ? 'one' : history.state?.reading || query.get('edit');
   edit(options.some(btn=>btn.dataset.edit===reading) ? reading : 'three',false);
   highlightSection();
 })();
