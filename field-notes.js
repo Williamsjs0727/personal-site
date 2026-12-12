@@ -125,8 +125,8 @@
   const selectedIndex = () => Math.max(0,scenes.findIndex(input => input.checked));
   let transition;
   function selectScene(index, origin) {
-    if (track.index === index) return;
     transition?.skipTransition();
+    if (track.index === index) return;
     if (motion.matches || !origin || !document.startViewTransition) {
       track.show(index);
       if (!motion.matches && !origin) reveal(plates[index]);
@@ -234,6 +234,8 @@
     highlight(option);
     selected.hidden = choice==='all';
     allProjects.hidden = !selected.hidden;
+    select('#work-title > span:first-child').hidden = selected.hidden;
+    select('#work-title > span:last-child').hidden = !selected.hidden;
     extra.hidden = choice!=='three';
     if (animate) {
       history.replaceState({...history.state, reading:choice}, '');
