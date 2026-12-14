@@ -3,12 +3,11 @@
   const root = document.documentElement;
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
-  const header = $('.masthead');
+  const header = $('.site-head');
   const languageButton = $('[data-language]');
-  const menuButton = $('.menu-toggle');
+  const menuButton = $('.burger');
   const themeToggle = $('[data-theme-toggle]');
   const themeMenu = $('#theme-menu');
-  const colorScheme = matchMedia('(prefers-color-scheme: dark)');
   let themePreference = root.dataset.themePreference;
   let wechatTrigger = null;
   const wechatDialog = $('.wechat-dialog');
@@ -24,15 +23,10 @@
     themeMenu.setAttribute('aria-label', zh ? '颜色主题' : 'Color theme');
     $$('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === themePreference)));
   }
-  function applyTheme(preference, persist = false) {
-    root.classList.add('theme-changing');
-    themePreference = portfolioLight.set(preference);
+  window.addEventListener('harbour:theme', () => {
+    themePreference = root.dataset.themePreference;
     updateThemeControls();
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-changing')));
-    if (persist) {
-      try { localStorage.setItem('field-notes-theme', themePreference); } catch { /* Optional preference. */ }
-    }
-  }
+  });
   const cityClock = $('[data-clock]');
   function updateClock() {
     if (document.hidden) return;
@@ -52,7 +46,8 @@
     if (restoreFocus) themeToggle.focus({preventScroll:true});
   }
   function closeMenu(restoreFocus = false) {
-    header.classList.remove('menu-open');
+    header.classList.remove('open');
+    menuButton.firstElementChild.src='assets/menu.svg';
     menuButton.setAttribute('aria-expanded','false');
     menuButton.setAttribute('aria-label', root.lang === 'zh' ? '打开菜单' : 'Open menu');
     if (restoreFocus) menuButton.focus({preventScroll:true});
@@ -69,7 +64,7 @@
   function updateLocalLinks() {
     $$('[data-local-link]').forEach(link => {
       const href = link.dataset.localLink;
-      const target = href.startsWith('./#') ? 'index.html' + href.slice(2) : href;
+      const target = href;
       const url = new URL(target, location.href);
       url.searchParams.set('lang', root.lang);
       link.href = url.href;
@@ -82,14 +77,14 @@
     $$('[data-cv-link]').forEach(link => { link.href = link.dataset[root.lang === 'zh' ? 'hrefZh' : 'hrefEn']; });
   }
   function setLanguage(language) {
-    root.lang = language === 'zh' ? 'zh' : 'en';
+    root.lang = language === 'en' ? 'en' : 'zh';
     $$('[data-en][data-zh]').forEach(node => { node.innerHTML = node.dataset[root.lang]; });
     $$('[data-aria-en][data-aria-zh]').forEach(node => node.setAttribute('aria-label', node.dataset[root.lang === 'zh' ? 'ariaZh' : 'ariaEn']));
     $$('[data-alt-en][data-alt-zh]').forEach(image => {
       image.alt = image.dataset[root.lang === 'zh' ? 'altZh' : 'altEn'];
     });
-    languageButton.setAttribute('aria-label', root.lang === 'en' ? 'Switch to Chinese' : 'Switch to English');
-    menuButton.setAttribute('aria-label', header.classList.contains('menu-open') ? (root.lang === 'zh' ? '关闭菜单' : 'Close menu') : (root.lang === 'zh' ? '打开菜单' : 'Open menu'));
+    languageButton.setAttribute('aria-label', root.lang === 'en' ? '切换到中文' : 'Switch to English');
+    menuButton.setAttribute('aria-label', header.classList.contains('open') ? (root.lang === 'zh' ? '关闭菜单' : 'Close menu') : (root.lang === 'zh' ? '打开菜单' : 'Open menu'));
     if (document.body.dataset.titleEn) document.title = document.body.dataset[root.lang === 'zh' ? 'titleZh' : 'titleEn'];
     updateThemeControls();
     updateWechat();
@@ -101,6 +96,9 @@
     document.dispatchEvent(new CustomEvent('field-notes:language', {detail:root.lang}));
   }
 
+  themeToggle.parentElement.addEventListener('focusout', e=>{
+    if(!themeToggle.parentElement.contains(e.relatedTarget))closeThemeMenu();
+  });
   themeToggle.addEventListener('click', () => {
     closeMenu();
     const open = themeMenu.hidden;
@@ -108,31 +106,30 @@
     themeToggle.setAttribute('aria-expanded', String(open));
   });
   $$('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
-    applyTheme(button.dataset.themeChoice, true);
+    portfolioLight.set(button.dataset.themeChoice, true);
     closeThemeMenu(true);
   }));
-  colorScheme.addEventListener('change', () => { if (themePreference === 'system') applyTheme('system'); });
+
   addEventListener('storage', event => {
-    if (event.key === 'field-notes-theme') applyTheme(event.newValue);
     if (event.key === 'field-notes-language') setLanguage(event.newValue);
   });
   addEventListener('pageshow', event => {
     if (!event.persisted) return;
     try {
-      applyTheme(localStorage.getItem('field-notes-theme'));
       setLanguage(localStorage.getItem('field-notes-language') || root.lang);
-    } catch { applyTheme(themePreference); updateLocalLinks(); }
+    } catch { updateLocalLinks(); }
   });
   languageButton.addEventListener('click', () => setLanguage(root.lang === 'en' ? 'zh' : 'en'));
   menuButton.addEventListener('click', () => {
     closeThemeMenu();
-    const open = !header.classList.contains('menu-open');
-    header.classList.toggle('menu-open', open);
+    const open = !header.classList.contains('open');
+    header.classList.toggle('open', open);
+    menuButton.firstElementChild.src=open?'assets/close.svg':'assets/menu.svg';
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? (root.lang === 'zh' ? '关闭菜单' : 'Close menu') : (root.lang === 'zh' ? '打开菜单' : 'Open menu'));
   });
-  $$('.main-nav a').forEach(link => link.addEventListener('click', () => closeMenu()));
-  matchMedia('(max-width:600px)').addEventListener('change', () => closeMenu());
+  $$('.site-head nav a').forEach(link => link.addEventListener('click', () => closeMenu()));
+  matchMedia('(max-width:760px)').addEventListener('change', () => closeMenu());
   document.addEventListener('click', event => {
     if (!themeToggle.parentElement.contains(event.target)) closeThemeMenu();
     if (!header.contains(event.target)) closeMenu();
@@ -140,7 +137,7 @@
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     if (!themeMenu.hidden) closeThemeMenu(true);
-    if (header.classList.contains('menu-open')) closeMenu(true);
+    if (header.classList.contains('open')) closeMenu(true);
   });
 
   if (wechatDialog) {
@@ -164,7 +161,16 @@
   }
 
   if (document.body.classList.contains('interior-page')) {
-    header.classList.add('is-scrolled');
+    const cover = $('.photography-cover, .experience-cover');
+    function alignNav(){
+      const inside = cover && cover.getBoundingClientRect().bottom > header.offsetHeight / 2;
+      header.classList.toggle('on-paper', !inside);
+      header.classList.toggle('solid', scrollY>header.offsetHeight*.55);
+    }
+    window.addEventListener('scroll', alignNav, {passive:true});
+    window.addEventListener('resize', alignNav);
+    header.addEventListener('focusout', e=>{if(!header.contains(e.relatedTarget))closeMenu()});
+    alignNav();
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
@@ -173,10 +179,40 @@
       root.classList.add('motion-ready');
     }
   }
+  const back = $('.case-back')
+  const visit = history.state?.galleryVisit
+  const wall = './?piece=' + document.body.dataset.case + '#projects'
+  if (back && document.body.dataset.case !== 'domie') $('.end-gallery').dataset.localLink = wall
+  if (window === window.top && back && (visit || document.body.dataset.case !== 'domie')) {
+    const label = back.querySelector('span')
+    label.dataset.zh = '返回展位'
+    label.dataset.en = 'Back to exhibit'
+    // A direct case link has no parent gallery. Its own wall is the destination.
+    back.dataset.localLink = visit?.home || wall
+  }
+  // A hard refresh loads the canonical case document. The gallery is still
+  // the previous history entry, but the visitor may have changed works.
+  if (window === window.top && visit && back) {
+    addEventListener('popstate', event => {
+      if (event.state?.booth && location.pathname === '/') {
+        history.scrollRestoration = 'manual'
+        if (visit.exhibit !== undefined) {
+          const booth = {...event.state.booth, anchor:'projects', offset:0}
+          history.replaceState({...event.state, booth, exhibit:visit.exhibit, catalog:false}, '', back.href)
+        }
+        location.reload()
+      }
+    })
+    back.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
+      event.preventDefault()
+      history.back()
+    })
+  }
   let language;
   try { language = localStorage.getItem('field-notes-language'); } catch { /* Optional preference. */ }
   const requested = new URLSearchParams(location.search).get('lang');
   const restoredNavigation = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-  applyTheme(themePreference);
+
   setLanguage(restoredNavigation ? (language || requested) : (['en','zh'].includes(requested) ? requested : language));
 })();

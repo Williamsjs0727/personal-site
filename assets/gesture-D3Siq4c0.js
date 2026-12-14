@@ -1,0 +1,1 @@
+function r(a,t){if(t.pointerType!=="touch")return!0;if(!a.axis){const x=Math.abs(t.clientX-a.x),s=Math.abs(t.clientY-a.y);if(Math.max(x,s)<8)return!1;a.axis=x>s*1.25?"x":"y"}return a.axis==="x"}export{r as h};

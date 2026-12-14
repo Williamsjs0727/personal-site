@@ -28,28 +28,28 @@
   function cue(ids, zh, en) {
     for (const id of ids) copy[id] = [zh, en];
   }
-  cue([5], '今晚去哪儿吃？', 'Where should we eat?');
-  cue([48], '今晚看什么？', 'What should we watch?');
-  cue([32,33,46,47], '一个答案，还是三个选择？', 'One answer or a shortlist?');
-  cue([22,25], '和谁一起吃饭？', 'Who’s coming to dinner?');
-  cue([21,31], '什么时候见面？', 'When should we meet?');
-  cue([19,20], '人均预算是多少？', 'Set a price range');
-  cue([18,30], '挑出三种想吃的菜系', 'Choose up to three cuisines');
+  cue([5], '选择餐厅', 'Choosing a restaurant');
+  cue([48], '选择电影', 'Choosing a film');
+  cue([32,33,46,47], '一项推荐或三个备选', 'One suggestion or a shortlist');
+  cue([22,25], '选择用餐同伴', 'Select dinner companions');
+  cue([21,31], '约定见面时间', 'Set a meeting time');
+  cue([19,20], '设定人均预算', 'Set a budget per person');
+  cue([18,30], '选择至多三种菜系', 'Choose up to three cuisines');
   cue([17,29], '选定用餐地点', 'Choose a location');
-  cue([16,24], '想安静聊天，还是热闹一点？', 'A quiet table or a lively room?');
-  cue([15,28], '需要哪些餐厅服务？', 'Check dining services');
-  cue([27], '三家入围，选一家或继续筛选', 'Choose a table or narrow it down');
-  cue([26,44], '先排除一个选项', 'Rule out one option');
+  cue([16,24], '选择用餐氛围', 'Choose a dining atmosphere');
+  cue([15,28], '选择餐厅服务', 'Select dining services');
+  cue([27], '从三家餐厅中选择，或继续筛选', 'Choose one of three restaurants or refine the list');
+  cue([26,44], '排除一个选项', 'Rule out one option');
   cue([1,23], '今晚的餐厅', 'Tonight’s table');
-  cue([41,13], '真人电影还是动画？', 'Live action or animation?');
-  cue([40,12], '想看哪一类电影？', 'Pick a genre');
-  cue([39,11], '选看片语言', 'Choose a language');
-  cue([38,10], '考虑上映时间', 'Select a release period');
-  cue([37,9], '选电影分级', 'Choose an age rating');
-  cue([36,7], '想看系列电影吗？', 'In the mood for a series?');
-  cue([35,6], '偏爱什么样的结局？', 'What kind of ending?');
+  cue([41,13], '真人电影或动画', 'Live action or animation');
+  cue([40,12], '选择电影类型', 'Pick a genre');
+  cue([39,11], '选择影片语言', 'Choose a language');
+  cue([38,10], '选择上映时间范围', 'Select a release period');
+  cue([37,9], '选择电影分级', 'Choose an age rating');
+  cue([36,7], '是否偏好系列电影', 'Preference for a film series');
+  cue([35,6], '选择偏好的结局', 'Choose a type of ending');
   cue([14,8], '选择播放格式', 'Pick a viewing format');
-  cue([45], '三部入围，选一部或继续筛选', 'Choose a film or narrow it down');
+  cue([45], '从三部影片中选择，或继续筛选', 'Choose one of three films or refine the list');
   cue([43], '选择主演年龄段', 'Pick an age range for the lead');
   cue([34,42], '今晚的电影', 'Tonight’s film');
   cue([62], '从欢迎页进入', 'Open Answer');
@@ -57,7 +57,7 @@
   cue([61], '填写个人资料', 'Complete a profile');
   cue([60], '常吃的菜系', 'Favourite cuisines');
   cue([59], '喜欢的口味', 'Favourite flavours');
-  cue([58], '与饮食有关的信仰偏好', 'Dietary customs');
+  cue([58], '宗教饮食习惯', 'Religious dietary practices');
   cue([57], '素食偏好', 'Vegetarian preferences');
   cue([56], '食物过敏', 'Food allergies');
   cue([55], '不喜欢的食材', 'Foods to avoid');
@@ -149,7 +149,7 @@
       tab.setAttribute('aria-pressed',String(tab.dataset.type === subject));
     }
     for (const el of quantities.children) {
-      el.textContent = el.dataset.count === '1' ? local('一个答案','Pick one') : local('三个备选','Show three');
+      el.textContent = el.dataset.count === '1' ? local('一项推荐','Suggest one') : local('三个备选','Show three');
       el.setAttribute('aria-pressed',String(Number(el.dataset.count) === count));
     }
     quantities.hidden = !isDecision();
@@ -157,8 +157,8 @@
     label(next,local('下一步','Next step'));
     label(slider,local('演示进度','Walkthrough progress'));
     $('.answer-tip').textContent = isDecision()
-      ? local('点手机里的「1」「3」或候选卡片就能接手。其余偏好已预设。','Tap 1, 3 or a card on the phone. Other preferences are preset.')
-      : local('这是原型回放，不会收集资料或发送消息。','This walkthrough collects no data and sends no messages.');
+      ? local('点选手机上的「1」「3」或推荐卡片。其余偏好已预设。','Tap 1, 3 or a card on the phone. Other preferences are preset.')
+      : local('原型回放不会收集资料或发送消息。','This walkthrough collects no data and sends no messages.');
     if (caseLink) {
       const target = 'enno.html?story='+subject+'&choices='+count;
       caseLink.dataset.localLink = target+'#answer';
@@ -258,7 +258,11 @@
         const name = type === 'profile' ? local('个人主页','Profile') : local(...subjects[type]);
         area(local('原型导航 · ','App navigation · ')+name,x,814,76,79,()=>{
           if (!caseStudy && ['profile','friends'].includes(type)) {
-            location.href = 'enno.html?story=friends&step='+(type==='profile'?0:1)+'&lang='+document.documentElement.lang+'#answer';
+            const link = document.createElement('a');
+            link.href = 'enno.html?story=friends&step='+(type==='profile'?0:1)+'&lang='+document.documentElement.lang+'#answer';
+            player.append(link);
+            link.click();
+            link.remove();
           } else if (type==='friends' || type==='profile') switchTo('friends',count,type==='profile'?0:1);
           else switchTo(type,count);
         });
@@ -286,6 +290,9 @@
     slider.value = elapsed;
     slider.style.setProperty('--elapsed',elapsed/duration*100+'%');
     tap.classList.toggle('is-tapping',playing && !isLast() && elapsed%frameSeconds >= frameSeconds-.58);
+    if (caseStudy) player.dispatchEvent(new CustomEvent('answer:frame',{
+      detail:{index:i,count:frames.length,cut,progress:elapsed/duration,playing}
+    }));
   }
   function pause() {
     playing = false;
@@ -354,7 +361,7 @@
     if (playing) return;
     if (atEnd()) switchTo(subject,count);
     const bounds = stage.getBoundingClientRect();
-    if (bounds.top < 74 || bounds.bottom > innerHeight - 6) {
+    if (!player.closest('.folio-track') && (bounds.top < 74 || bounds.bottom > innerHeight - 6)) {
       const mobile = matchMedia('(max-width:760px)').matches;
       const fits = bounds.bottom - switcher.getBoundingClientRect().top + 108 < innerHeight;
       const target = mobile ? (fits ? switcher : $('.answer-transport')) : stage;
@@ -398,6 +405,16 @@
       seek(index()+(event.key==='ArrowRight'?1:-1));
     }
   });
+  if (caseStudy) {
+    player.addEventListener('answer:read',()=>render());
+    player.addEventListener('answer:travel',event=>{
+      pause();
+      elapsed=Math.min(1,Math.max(0,event.detail))*duration;
+      render();
+      updateControls();
+    });
+  }
+  player.addEventListener('answer:pause',pause);
   player.addEventListener('answer:play',()=>{
     play.focus({preventScroll:true});
     startPlaying();

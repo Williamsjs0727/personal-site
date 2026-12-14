@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f4ed">
   <title>ENNO · The student job search — William Shi</title><link rel="icon" href="data:,">
-  <script src="appearance.js?v=closer2"></script>
+  <script src="appearance.js?v=harbour"></script>
   <link rel="preload" href="assets/baskervville-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="field-notes.css?v=type-20261204">
   <link rel="stylesheet" href="interior.css?v=type-20261204">
@@ -14,40 +14,60 @@
   <link rel="stylesheet" href="studio.css?v=type-20261204">
   <link rel="stylesheet" href="closer.css?v=closer2">
   <link rel="canonical" href="https://jingshan-shi.com/job-search.html">
-  <meta name="description" content="ENNO helps students in the UK explore jobs at technology and business startups. The prototype opens with a questionnaire and includes separate screens for browsing opportunities and reading a role in detail.">
+  <meta name="description" content="ENNO helps students in the UK explore startup roles, from a short preference questionnaire to a detailed internship listing.">
   <meta property="og:type" content="article"><meta property="og:site_name" content="William Shi">
   <meta property="og:title" content="ENNO · The student job search — William Shi">
-  <meta property="og:description" content="ENNO helps students in the UK explore jobs at technology and business startups. The prototype opens with a questionnaire and includes separate screens for browsing opportunities and reading a role in detail.">
+  <meta property="og:description" content="ENNO helps students in the UK explore startup roles, from a short preference questionnaire to a detailed internship listing.">
   <meta property="og:url" content="https://jingshan-shi.com/job-search.html">
   <meta property="og:image" content="https://jingshan-shi.com/assets/enno-jobs.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="harbour.css">
+  <link rel="stylesheet" href="/folio.css">
+  <link rel="stylesheet" href="/next.css">
 </head>
 <body class="interior-page case-page" data-case="job-search" data-title-en="ENNO · The student job search — William Shi" data-title-zh="ENNO · 英国学生求职原型 — 石京山">
 <a class="skip" href="#content" data-en="Skip to case study" data-zh="跳至案例正文">Skip to case study</a>
-<header class="masthead">
-  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
-  <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
-    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a class="career-link" href="experience.html#career" data-local-link="experience.html#career"><span data-en="Experience" data-zh="履历">Experience</span></a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
+<header class="site-head">
+  <a class="wordmark" href="./#top" data-local-link="./#top" aria-label="Jingshan “William” Shi home" data-aria-en="Jingshan “William” Shi home" data-aria-zh="石京山的首页">JS</a>
+  <nav id="mainmenu" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
+    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a>
+    <a href="./#career" data-local-link="./#career" data-en="Experience" data-zh="履历">Experience</a>
+    <a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a>
+    <a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
   </nav>
-  <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
+  <div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div>
+  <button class="languages" data-language aria-label="Switch to Chinese"><span>中</span><span aria-hidden="true">/</span><span>EN</span></button>
+  <button class="burger" aria-expanded="false" aria-controls="mainmenu" aria-label="Open menu"><img src="assets/menu.svg" alt=""></button>
 </header>
 <main id="content" class="case-main">
-  <a class="case-back" href="index.html?edit=all#work" data-local-link="index.html?edit=all#work"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
+  <a class="case-back" href="./?edit=all&amp;piece=job-search#projects" data-local-link="./?edit=all&amp;piece=job-search#projects"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
   <section class="case-spread archive-spread">
     <div class="case-text">
-      <p class="eyebrow" data-en="UK students / Job-search prototype" data-zh="英国学生 / 求职应用原型">UK students / Job-search prototype</p>
-      <h1 data-en="ENNO&lt;em&gt;.&lt;/em&gt;" data-zh="ENNO&lt;em&gt;.&lt;/em&gt;">ENNO<em>.</em></h1>
-      <p class="case-intro" data-en="ENNO helps students in the UK explore jobs at technology and business startups. The prototype opens with a questionnaire and includes separate screens for browsing opportunities and reading a role in detail." data-zh="ENNO 是为英国学生设计的求职应用，关注科技和商业初创公司的机会。原型从一份入门问卷开始，学生可以浏览岗位，再点进具体职位。">ENNO helps students in the UK explore jobs at technology and business startups. The prototype opens with a questionnaire and includes separate screens for browsing opportunities and reading a role in detail.</p>
+      <p class="eyebrow" data-en="Selected work　 /　 Student job search" data-zh="精选作品　 /　 英国学生求职">Selected work　 /　 Student job search</p>
+      <h1 lang="en">ENNO</h1>
+      <p class="case-intro" data-en="ENNO helps students in the UK explore roles at technology and business startups. A short questionnaire sets their preferences before they browse openings and read about each team." data-zh="ENNO 面向在英国求职的学生，收录科技与商业领域初创企业的岗位。学生先通过问卷设定偏好，再浏览职位，了解团队与工作内容。">ENNO helps students in the UK explore roles at technology and business startups. A short questionnaire sets their preferences before they browse openings and read about each team.</p>
       <a class="button case-action" href="https://modao.cc/app/Hxh6IPpr7ycgmLNkCPrV5#screen=sl04y25ll64kaxm" target="_blank" rel="noreferrer"><span data-en="Open the prototype" data-zh="打开求职原型">Open the prototype</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a>
     </div>
-    <figure class="study-figure"><div class="archive-plate job-plate"><img src="assets/enno-jobs.webp" width="200" height="400" alt="Purple ENNO welcome screen with Sign Up and Log In" data-alt-en="Purple ENNO welcome screen with Sign Up and Log In" data-alt-zh="紫色 ENNO 欢迎页，有注册和登录两个入口"><img src="assets/enno-vacancy.webp" width="647" height="1171" alt="A detail from the original Busuu internship screen" data-alt-en="A detail from the original Busuu internship screen" data-alt-zh="原型中 Busuu 实习岗位详情的局部"></div><figcaption class="case-caption" data-en="Two original screens · Welcome and an excerpt from a Busuu internship listing." data-zh="两张原始界面 · 欢迎页与 Busuu 实习岗位详情的局部。">Two original screens · Welcome and an excerpt from a Busuu internship listing.</figcaption></figure>
+    <figure class="study-figure"><div class="archive-plate job-plate"><img src="assets/enno-jobs.webp" width="200" height="400" alt="Purple ENNO welcome screen with Sign Up and Log In" data-alt-en="Purple ENNO welcome screen with Sign Up and Log In" data-alt-zh="紫色 ENNO 欢迎页，有注册和登录两个入口"><img src="assets/enno-vacancy.webp" width="647" height="1171" alt="A detail from the original Busuu internship screen" data-alt-en="A detail from the original Busuu internship screen" data-alt-zh="原型中 Busuu 实习岗位详情的局部"></div><figcaption class="case-caption" data-en="Prototype screens · Welcome page and detail from the Busuu internship listing." data-zh="原型界面 · 欢迎页与 Busuu 实习岗位详情节选。">Prototype screens · Welcome page and detail from the Busuu internship listing.</figcaption></figure>
   </section>
   <section class="case-reading archive-reading">
-    <div><p class="eyebrow" data-en="Inside the prototype" data-zh="原型里的一个岗位">Inside the prototype</p><h2 data-en="What does the role involve?" data-zh="这份实习具体做什么？">What does the role involve?</h2></div>
-    <div><p data-en="The Busuu example lists the product team, the London location, the requirements and the work involved. The shared prototype lets you move between this listing, the questionnaire and the undergraduate home screen." data-zh="以 Busuu 为例，职位页写明了伦敦工作地点、产品团队、申请要求和工作内容。打开原型，也可以从页面目录直接进入入门问卷或本科生首页。">The Busuu example lists the product team, the London location, the requirements and the work involved. The shared prototype lets you move between this listing, the questionnaire and the undergraduate home screen.</p></div>
+    <div><p class="eyebrow" data-en="Listing design" data-zh="岗位信息设计">Listing design</p><h2 data-en="Inside an internship listing." data-zh="一份实习的轮廓。">Inside an internship listing.</h2></div>
+    <div><p data-en="The Busuu listing introduces the London product team before outlining the requirements and day-to-day work. The prototype menu also links to the questionnaire and the undergraduate home screen." data-zh="以 Busuu 的伦敦实习为例，职位页先呈现团队和地点，再展开申请要求与工作内容。原型目录也可直达偏好问卷与本科生首页。">The Busuu listing introduces the London product team before outlining the requirements and day-to-day work. The prototype menu also links to the questionnaire and the undergraduate home screen.</p></div>
   </section>
 </main>
-<footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="ideal-bag.html" data-local-link="ideal-bag.html"><span data-en="Next project · An ideal bag" data-zh="下一件作品 · 理想的包">Next project · An ideal bag</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
-<script src="site-shell.js?v=closer2"></script>
+<footer class="case-end">
+  <a class="case-next" href="lyft-journey.html" data-local-link="lyft-journey.html" data-next="lyft-journey" aria-label="Next project · Lyft AR Pickup Point" data-aria-en="Next project · Lyft AR Pickup Point" data-aria-zh="下一件作品 · Lyft AR Pickup Point">
+    <div class="next-label" id="next"><b data-zh="下一件作品" data-en="Next project">Next project</b><i>04 / 05</i></div>
+    <div class="next-name"><strong lang="en">Lyft AR Pickup Point</strong><small data-zh="乘客旅程与 AR 接驾" data-en="Rider journey & AR pickup">Rider journey & AR pickup</small></div>
+    <svg class="next-arrow" viewBox="0 0 72 28" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M1 14H69M56 1l13 13-13 13"/></svg>
+    <div class="next-print mount" aria-hidden="true"><img class="next-still" loading="lazy" decoding="async" src="assets/lyft-pickup.webp" alt=""></div>
+  </a>
+  <span>© Jingshan “William” Shi</span>
+  <a class="end-gallery" href="./#projects" data-local-link="./#projects" data-zh="返回展厅" data-en="Back to gallery">Back to gallery</a>
+</footer>
+<script src="site-shell.js?v=harbour"></script>
+<script type="module" src="/src/folio/study.js"></script>
+<script type="module" src="/src/next.js"></script>
 </body>
 </html>

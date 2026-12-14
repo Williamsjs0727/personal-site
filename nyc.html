@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f4ed">
   <title>Finding a home in New York — William Shi</title><link rel="icon" href="data:,">
-  <script src="appearance.js?v=closer2"></script>
+  <script src="appearance.js?v=harbour"></script>
   <link rel="preload" href="assets/baskervville-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="field-notes.css?v=type-20261204">
   <link rel="stylesheet" href="interior.css?v=type-20261204">
@@ -21,40 +21,60 @@
   <meta property="og:url" content="https://jingshan-shi.com/nyc.html">
   <meta property="og:image" content="https://jingshan-shi.com/assets/analytics-map.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="harbour.css">
+  <link rel="stylesheet" href="/folio.css">
+  <link rel="stylesheet" href="/next.css">
 </head>
 <body class="interior-page case-page" data-case="nyc" data-title-en="Finding a home in New York — William Shi" data-title-zh="在纽约，住哪里？ — 石京山">
 <a class="skip" href="#content" data-en="Skip to case study" data-zh="跳至案例正文">Skip to case study</a>
-<header class="masthead">
-  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
-  <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
-    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a class="career-link" href="experience.html#career" data-local-link="experience.html#career"><span data-en="Experience" data-zh="履历">Experience</span></a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
+<header class="site-head">
+  <a class="wordmark" href="./#top" data-local-link="./#top" aria-label="Jingshan “William” Shi home" data-aria-en="Jingshan “William” Shi home" data-aria-zh="石京山的首页">JS</a>
+  <nav id="mainmenu" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
+    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a>
+    <a href="./#career" data-local-link="./#career" data-en="Experience" data-zh="履历">Experience</a>
+    <a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a>
+    <a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
   </nav>
-  <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
+  <div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div>
+  <button class="languages" data-language aria-label="Switch to Chinese"><span>中</span><span aria-hidden="true">/</span><span>EN</span></button>
+  <button class="burger" aria-expanded="false" aria-controls="mainmenu" aria-label="Open menu"><img src="assets/menu.svg" alt=""></button>
 </header>
 <main id="content" class="case-main">
-  <a class="case-back" href="index.html?edit=all#work" data-local-link="index.html?edit=all#work"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
+  <a class="case-back" href="./?edit=all&amp;piece=nyc#projects" data-local-link="./?edit=all&amp;piece=nyc#projects"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
   <section class="case-spread">
     <div class="case-text">
-      <p class="eyebrow" data-en="New York / Data analysis" data-zh="纽约 / 数据分析">New York / Data analysis</p>
-      <h1 data-en="Finding a place&lt;br&gt;&lt;em&gt;in New York.&lt;/em&gt;" data-zh="在纽约，&lt;br&gt;&lt;em&gt;住哪里？&lt;/em&gt;">Finding a place<br><em>in New York.</em></h1>
-      <p class="case-intro" data-en="My teammate and I wanted to find somewhere affordable, quiet and green. We brought historical rents, street trees and 311 complaints together by ZIP code to see how those priorities might line up." data-zh="我和队友想找一个租得起、相对安静又有绿意的纽约社区。我们把历史租金、街道树木和 311 投诉按邮区放在一起比较。">My teammate and I wanted to find somewhere affordable, quiet and green. We brought historical rents, street trees and 311 complaints together by ZIP code to see how those priorities might line up.</p>
+      <p class="eyebrow" data-en="Selected work　 /　 Urban data" data-zh="精选作品　 /　 城市数据分析">Selected work　 /　 Urban data</p>
+      <h1 lang="en">New York</h1><p class="case-line" data-en="Finding a place in New York." data-zh="在纽约，住哪里？">Finding a place in New York.</p>
+      <p class="case-intro" data-en="My teammate and I wanted to find a quiet, green neighbourhood within budget. We compared historical rents, street trees and 311 reports across New York ZIP codes." data-zh="在纽约寻找住处，租金、安静程度与绿意都影响选择。我和队友按邮区对照历史租金、街道树木与 311 投诉，观察这些条件在城市中的分布。">My teammate and I wanted to find a quiet, green neighbourhood within budget. We compared historical rents, street trees and 311 reports across New York ZIP codes.</p>
       <a class="button case-action" href="https://github.com/Williamsjs0727/Group1-Final-Project" target="_blank" rel="noreferrer"><span data-en="Explore the analysis" data-zh="打开完整分析">Explore the analysis</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a>
     </div>
     <figure class="study-figure">
       <div class="map-sheet"><img src="assets/analytics-map.png" width="1466" height="1090" alt="Map of existing street trees and new tree requests in New York City" data-alt-en="Map of existing street trees and new tree requests in New York City" data-alt-zh="纽约现有街道树木与新增植树请求的分布图"></div>
-      <figcaption class="case-caption"><strong data-en="Greenery / Original project map." data-zh="绿化 / 项目原图。">Greenery / Original project map.</strong> <span data-en="Green marks are existing trees. Red marks show requests for new ones." data-zh="绿点代表已有树木，红点代表新增植树请求。">Green marks are existing trees. Red marks show requests for new ones.</span></figcaption>
+      <figcaption class="case-caption"><strong data-en="Street trees / Original map" data-zh="街道树木 / 原始地图">Street trees / Original map</strong> <span data-en="Green marks existing trees. Red marks requests for new plantings." data-zh="绿点标示现有树木，红点标示新增植树申请。">Green marks existing trees. Red marks requests for new plantings.</span></figcaption>
     </figure>
   </section>
   <section class="case-reading">
-    <div><p class="eyebrow" data-en="Method / January 2024" data-zh="分析方法 / 2024 年 1 月">Method / January 2024</p><h2 data-en="Three ways to read a neighbourhood." data-zh="用三个维度读一个街区。">Three ways to read a neighbourhood.</h2></div>
+    <div><p class="eyebrow" data-en="Method / January 2024" data-zh="分析方法 / 2024 年 1 月">Method / January 2024</p><h2 data-en="Ten ZIP codes, three measures." data-zh="十个邮区，三组数据。">Ten ZIP codes, three measures.</h2></div>
     <div><dl>
-        <div><dt data-en="Rent" data-zh="租金">Rent</dt><dd data-en="A January 2024 query selects ZIP codes with average rents ranking in the highest or lowest five." data-zh="一条查询以 2024 年 1 月的平均租金排序，取排名最高和最低的各五档邮区。">A January 2024 query selects ZIP codes with average rents ranking in the highest or lowest five.</dd></div>
-        <div><dt data-en="Trees" data-zh="树木">Trees</dt><dd data-en="The query counts trees within each ZIP code, so the map can be read alongside a figure for each area." data-zh="按邮区汇总树木数量，把地图上的分布变成可以与租金并排比较的数值。">The query counts trees within each ZIP code, so the map can be read alongside a figure for each area.</dd></div>
-        <div><dt data-en="311 reports" data-zh="311 投诉">311 reports</dt><dd data-en="January complaint counts give context about reported local problems. The type of complaint matters when looking specifically for quiet streets." data-zh="同月的投诉数量提供了街区问题的线索。如果更关心街道是否安静，还需要区分具体投诉类别。">January complaint counts give context about reported local problems. The type of complaint matters when looking specifically for quiet streets.</dd></div>
+        <div><dt data-en="Rent" data-zh="租金">Rent</dt><dd data-en="We selected the five ZIP codes with the highest average rents in January 2024 and the five with the lowest." data-zh="按 2024 年 1 月的平均月租排序，选取租金最高和最低的各五个邮区。">We selected the five ZIP codes with the highest average rents in January 2024 and the five with the lowest.</dd></div>
+        <div><dt data-en="Trees" data-zh="树木">Trees</dt><dd data-en="We counted street trees in each ZIP code and compared the totals with rent. The areas vary in size, so tree counts alone cannot establish density." data-zh="按邮区统计街道树木总数，与月租对照。各邮区面积不同，树木总数无法直接反映绿化密度。">We counted street trees in each ZIP code and compared the totals with rent. The areas vary in size, so tree counts alone cannot establish density.</dd></div>
+        <div><dt data-en="311 reports" data-zh="311 投诉">311 reports</dt><dd data-en="The January totals include all kinds of 311 reports. Assessing how quiet a neighbourhood is requires a separate look at noise complaints." data-zh="同月的 311 投诉涵盖多类问题。若要判断街区是否安静，还需单独查看噪音投诉。">The January totals include all kinds of 311 reports. Assessing how quiet a neighbourhood is requires a separate look at noise complaints.</dd></div>
       </dl><a class="understated-link" href="https://github.com/Williamsjs0727/Group1-Final-Project/blob/main/queries/rent_trees_complaints_correlation.sql" target="_blank" rel="noreferrer"><span data-en="Read the ZIP-code query" data-zh="查看邮区对比查询">Read the ZIP-code query</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div>
   </section>
 </main>
-<footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="lyft-ar.html" data-local-link="lyft-ar.html"><span data-en="Next project · Lyft AR pickup" data-zh="下一件作品 · Lyft AR 接驾原型">Next project · Lyft AR pickup</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
-<script src="site-shell.js?v=closer2"></script>
+<footer class="case-end">
+  <a class="case-next" href="./#career" data-local-link="./#career" data-next="career" aria-label="Continue to experience" data-aria-en="Continue to experience" data-aria-zh="继续看履历">
+    <div class="next-label" id="next"><b data-zh="继续参观" data-en="Continue to">Continue to</b></div>
+    <div class="next-name"><strong data-zh="履历" data-en="Experience">Experience</strong><small data-zh="香港 · 纽约 · 伦敦" data-en="Hong Kong · New York · London">Hong Kong · New York · London</small></div>
+    <svg class="next-arrow" viewBox="0 0 72 28" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M1 14H69M56 1l13 13-13 13"/></svg>
+    <div class="next-print mount" aria-hidden="true"><img class="next-still" loading="lazy" decoding="async" src="assets/harbour.webp" alt=""></div>
+  </a>
+  <span>© Jingshan “William” Shi</span>
+  <a class="end-gallery" href="./#projects" data-local-link="./#projects" data-zh="返回展厅" data-en="Back to gallery">Back to gallery</a>
+</footer>
+<script src="site-shell.js?v=harbour"></script>
+<script type="module" src="/src/folio/study.js"></script>
+<script type="module" src="/src/next.js"></script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+html[data-photo-tour=loading] .photography-page :is(.photography-cover,.exhibition),
+html[data-photo-tour] .photography-page .interior-footer{display:none}
+.photography-page .site-head:has(.photo-wall-back){gap:clamp(10px,2vw,32px)}
+.photography-page .site-head .wordmark{margin-right:0}
+.photo-wall-back{margin-right:auto;display:flex;align-items:center;min-height:44px;white-space:nowrap;letter-spacing:.03em;font-size:clamp(13px,1.05vw,20px)}
+.photography-page .site-head:not(.on-paper) .theme-toggle{--ui-icon-filter:invert(1)}
+.gallery-lightbox .photo-wall-link:not([hidden]){display:flex;align-items:center}
+@media(max-width:1000px){
+ .photography-page .site-head nav{gap:1.8vw}
+}
+@media(max-width:490px){
+ .photography-page .gallery-lightbox .wall-album{left:auto;right:calc(3vw + 55px);translate:none;font-size:13px}
+ .photography-page .gallery-lightbox .projector{font-size:13px;gap:.48em}
+ .photography-page .gallery-lightbox .dialog-close{right:3vw}
+}
+@media(max-width:370px){
+ .photography-page .gallery-lightbox :is(.projector,.wall-album){font-size:12px;letter-spacing:0}
+ .photography-page .gallery-lightbox .projector{left:3vw}
+}
+@media(max-width:420px){
+ .photography-page .site-head:has(.photo-wall-back){padding-inline:3vw;gap:2.5vw}
+ .photo-wall-back{font-size:12px}
+}

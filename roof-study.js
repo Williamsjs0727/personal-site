@@ -23,6 +23,13 @@
         url.searchParams.set('roof', value);
         projectLink.href = url.href;
       }
+      const back = document.querySelector('[data-case="domie"] .case-back');
+      if (back && !document.body.classList.contains('in-gallery')) {
+        back.dataset.localLink = './?roof=' + value + '#work';
+        const target = new URL(back.href);
+        target.searchParams.set('roof', value);
+        back.href = target.href;
+      }
       study.dispatchEvent(new CustomEvent('roof:paint', {detail:value / last}));
       const zh = document.documentElement.lang === 'zh';
       const percent = Math.round(value / last * 100);

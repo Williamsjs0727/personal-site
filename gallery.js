@@ -1,12 +1,38 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  if (root.hasAttribute('data-photo-tour')) return;
   const find = selector => document.querySelector(selector);
   const frames = [...document.querySelectorAll('[data-gallery-photo]')];
   const filters = [...document.querySelectorAll('[data-gallery-filter]')];
   const dialog = find('.gallery-lightbox');
   const film = find('[data-gallery-film]');
   const closeButton = find('[data-gallery-close]');
+  // A print opened from the home wall closes to that same wall. The
+  // gallery's own filter / viewer history stays independent of this path.
+  const entry = new URLSearchParams(location.search);
+  const coast = entry.get('coast');
+  const fromWall = /^(11|14|05)-[01]$/.test(coast);
+  const backToWall = () => find('[data-return-wall]')?.href || './?coast=' + coast + '&offset=' + (Number(entry.get('offset')) || 0) + '&lang=' + root.lang + '#notes';
+  const album = document.createElement('button');
+  if (fromWall) {
+    album.className = 'wall-album';
+    album.type = 'button';
+    dialog.append(album);
+    const syncWall = () => {
+      for (const a of document.querySelectorAll('a[href$="#notes"]')) {
+        a.dataset.localLink = a.href = backToWall();
+      }
+      const label = find('.page-path a span');
+      label.dataset.zh = '返回摄影展位';
+      label.dataset.en = 'Back to photograph';
+      label.textContent = label.dataset[root.lang];
+      album.textContent = root.lang === 'zh' ? '浏览全部 18 幅' : 'All 18 photographs';
+    };
+    syncWall();
+    document.addEventListener('field-notes:language',syncWall);
+    album.addEventListener('click', () => requestClose(true));
+  }
   let filter = 'all';
   let collection = [];
   let origin = null;
@@ -19,8 +45,8 @@
     const count = visibleFrames().length;
     const zh = root.lang === 'zh';
     find('[data-gallery-status]').textContent = zh
-      ? '正在展出 ' + count + ' 张照片 / 共 ' + frames.length + ' 张'
-      : count + ' photographs on view / ' + frames.length + ' frames';
+      ? '展出 ' + count + ' 幅 / 共 ' + frames.length + ' 幅'
+      : count + ' of ' + frames.length + ' photographs';
     for (const frame of frames) {
       frame.querySelector('button').setAttribute('aria-label', (zh ? '打开照片：' : 'Open photograph: ') + titleOf(frame));
     }
@@ -69,6 +95,41 @@
     return slide;
   }
 
+  // A visitor starts the screening explicitly. Manual navigation, leaving
+  // the tab or closing the room stops it. Each work receives a full interval.
+  const projector = find('[data-projector]');
+  const screening = find('[data-screening]');
+  let playing = false;
+  let reel = 0;
+  function setPlayback(on) {
+    clearTimeout(reel);
+    playing = !!on && dialog.open && !document.hidden;
+    const zh = root.lang === 'zh';
+    projector.textContent = playing ? (zh ? '暂停放映' : 'Pause slideshow') : (zh ? '放映' : 'Play slideshow');
+    projector.setAttribute('aria-pressed', String(playing));
+    dialog.classList.toggle('projecting', playing);
+    if (playing) {
+      reel = setTimeout(() => {
+        if (track.index === collection.length-1) setPlayback(false);
+        else track.show(track.index+1);
+      }, 6500);
+    }
+  }
+  projector.addEventListener('click', () => {
+    if (!playing && track.index === collection.length-1) track.show(0);
+    setPlayback(!playing);
+  });
+  screening.addEventListener('click', () => {
+    const frame = visibleFrames()[0];
+    if (!frame) return;
+    openFromIndex(frame);
+    origin = screening;
+    setPlayback(true);
+    projector.focus({preventScroll:true});
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) setPlayback(false); });
+  film.addEventListener('pointerdown', () => setPlayback(false));
+  film.addEventListener('wheel', () => setPlayback(false),{passive:true});
   function renderPhoto(index) {
     const frame = collection[index];
     if (!dialog.open || !frame) return;
@@ -78,6 +139,8 @@
       const img = slide.firstElementChild;
       if (Math.abs(i - index) <= 1 && !img.hasAttribute('src')) img.src = collection[i].querySelector('img').src;
     }
+    document.dispatchEvent(new CustomEvent('photography:print', {detail:frame.dataset.galleryPhoto}));
+    if (playing) setPlayback(true);
     const filterButton = filters.find(button => button.dataset.galleryFilter === filter);
     find('[data-gallery-position]').textContent = filterButton.textContent + ' · ' + (index + 1) + ' / ' + collection.length;
     const url = new URL(location.href);
@@ -90,6 +153,7 @@
   const track = createGalleryTrack(film, renderPhoto);
 
   function openFrame(frame, direct = false) {
+    album.hidden = !direct;
     if (!dialog.open) {
       collection = visibleFrames();
       const original = collection.find(item => item.dataset.galleryPhoto === history.state?.galleryOrigin);
@@ -103,14 +167,19 @@
     track.show(collection.indexOf(frame));
   }
 
-  function requestClose() {
+  function requestClose(toAlbum = false) {
     if (!dialog.open || closing) return;
-    if (history.state?.galleryViewer) {
+    setPlayback(false);
+    if (fromWall && directEntry && toAlbum !== true) {
+      closing = true;
+      location.replace(backToWall());
+    } else if (history.state?.galleryViewer) {
       closing = true;
       history.back();
     } else {
       const url = new URL(location.href);
       url.searchParams.delete('photo');
+      if(toAlbum === true)url.hash='frames';
       history.replaceState(history.state, '', url);
       dialog.close();
     }
@@ -147,14 +216,16 @@
     history.replaceState(history.state, '', url);
   });
 
-  for (const frame of frames) frame.querySelector('button').addEventListener('click', () => {
+  function openFromIndex(frame) {
     const url = new URL(location.href);
     url.searchParams.set('photo', frame.dataset.galleryPhoto);
     history.pushState({...history.state, galleryViewer: true, galleryOrigin: frame.dataset.galleryPhoto}, '', url);
     openFrame(frame);
-  });
+  }
+  for (const frame of frames) frame.querySelector('button').addEventListener('click', () => openFromIndex(frame));
 
   function movePhoto(step) {
+    setPlayback(false);
     track.show((track.index + step + collection.length) % collection.length);
   }
   find('[data-gallery-previous]').addEventListener('click', () => movePhoto(-1));
@@ -167,6 +238,7 @@
     movePhoto(event.key === 'ArrowLeft' ? -1 : 1);
   });
   dialog.addEventListener('close', () => {
+    setPlayback(false);
     closing = false;
     if (dialog.open) return;
     if (!find('dialog[open]')) document.body.classList.remove('modal-open');
@@ -176,11 +248,13 @@
   });
   document.addEventListener('field-notes:language', () => {
     updateLabels();
+    setPlayback(playing);
     if (dialog.open) {
       collection.forEach((frame, index) => labelSlide(frame, film.children[index]));
       renderPhoto(track.index);
     }
   });
+  setPlayback(false);
   addEventListener('popstate', restoreLocation);
   restoreLocation();
 })();

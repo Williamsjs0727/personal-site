@@ -1,0 +1,47 @@
+.bag-track{--dusk:#e4ded4;--cloud:#f5f1e9;--tab:#5d5146;height:calc(454svh - var(--head))}
+@media(max-width:760px) and (orientation:portrait){
+ .bag-track{height:calc(340svh - var(--head))}
+}
+:root[data-theme=dark] .bag-track{--cloud:#21232b;--dusk:#44444a;--tab:#e8dbca}
+.bag-track .ride-pin{background:radial-gradient(ellipse at 68% 42%,var(--cloud),transparent 54%),linear-gradient(137deg,var(--paper) 15%,var(--dusk))}
+.bag-track .ride-viewport:before{inset:84% 14% 0;transform:rotate(-3deg);filter:blur(10px);opacity:.64;background:radial-gradient(ellipse closest-side,#362a248f,transparent)}
+:root[data-theme=dark] .bag-track .ride-viewport:before{background:radial-gradient(ellipse closest-side,#0a0909ef,transparent)}
+.bag-track .ride-viewport canvas{cursor:grab;touch-action:pan-y pinch-zoom;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 98%,transparent),linear-gradient(0deg,transparent,#000 4%,#000 96%,transparent)}
+.bag-track .ride-viewport canvas:active{cursor:grabbing}
+.bag-track .ride-name{font-size:clamp(40px,min(5.3vw,10svh),115px);white-space:nowrap;margin:.24em 0 .48em -.04em}
+.bag-track .ride-eyebrow{color:var(--tab)}
+.bag-track .ride-copy p{max-width:31em}
+.bag-marks button{
+  position:absolute;transform:translateY(-50%);padding-left:calc(var(--lead) + 10px);
+  font:500 clamp(13px,1.12vw,19px)/1.4 var(--sans);letter-spacing:.06em;white-space:nowrap
+}
+.bag-marks button:first-child{padding-left:0;padding-right:calc(var(--lead) + 10px);transform:translate(-100%,-50%)}
+.bag-marks button:before,.bag-marks button:after{content:'';position:absolute;left:0;top:50%}
+.bag-marks button:before{height:1px;width:var(--lead);background:color-mix(in srgb,var(--tab) 60%,transparent)}
+.bag-marks button:after{width:9px;height:9px;border-radius:100%;background:#d37349;border:1.5px solid #fff1d9;box-shadow:0 0 0 5px #eadfc340,0 1px 5px #371f143d;transform:translate(-50%,-50%)}
+.bag-marks button:first-child:before,.bag-marks button:first-child:after{left:auto;right:0}
+.bag-marks button:first-child:after{transform:translate(50%,-50%)}
+.bag-marks button:is(:hover,:focus-visible){color:var(--ember)}
+.bag-marks button:is(:hover,:focus-visible):before{background:currentColor}
+.bag-marks button:is(:hover,:focus-visible):after{box-shadow:0 0 0 7px #e4a2735e}
+.bag-track .bag-reset{position:absolute;top:4%;right:7%;font:500 14px var(--sans);border-bottom:1px solid}
+.bag-paper{overflow:hidden;position:absolute;inset:0;margin:auto;height:auto;width:min(82%,66vh);max-height:90%}
+.bag-paper img{position:absolute;display:block;width:100%;max-width:none}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .bag-track .ride-name{font-size:clamp(32px,9.5vw,61px);margin:0 0 .18em}
+ .bag-track .ride-eyebrow{font-size:clamp(10px,2.7vw,15px);letter-spacing:.02em;justify-self:end}
+ .bag-track .ride-caption{column-gap:8px}
+ :lang(en) .bag-track .ride-eyebrow{letter-spacing:0;text-align:right}
+ .bag-track .ride-copy p{max-width:none}
+ .bag-marks button{font-size:12px}
+ :lang(en) .bag-marks button{font-size:11px;letter-spacing:0}
+ .bag-track .ride-viewport canvas{mask-image:linear-gradient(0deg,transparent,#000 4%,#000 96%,transparent)}
+ .bag-track .bag-reset{font-size:12px;top:0}
+ .bag-paper{width:min(85%,35svh)}
+}
+
+/* Only the case opened from the gallery has a drawing phase. */
+.case-page.in-gallery .bag-track .ride-viewport{scale:var(--drawing-zoom,1)}
+.case-page.in-gallery .bag-track .ride-viewport:before{opacity:calc(.64 * var(--solid,1))}
+.case-page.in-gallery .bag-track canvas{opacity:var(--contours,1)}
+.case-page.in-gallery[data-developing] .bag-track :is(.bag-marks,.bag-reset){opacity:var(--letters,1)!important}

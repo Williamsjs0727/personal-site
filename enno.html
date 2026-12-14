@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f4ed">
   <title>Answer · Dinner and a movie — William Shi</title><link rel="icon" href="data:,">
-  <script src="appearance.js?v=closer2"></script>
+  <script src="appearance.js?v=harbour"></script>
   <link rel="preload" href="assets/baskervville-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="field-notes.css?v=type-20261204">
   <link rel="stylesheet" href="interior.css?v=type-20261204">
@@ -15,30 +15,39 @@
   <link rel="stylesheet" href="closer.css?v=closer2">
   <link rel="stylesheet" href="answer-player.css?v=2">
   <link rel="canonical" href="https://jingshan-shi.com/enno.html">
-  <meta name="description" content="Explore William Shi’s restaurant and film recommendation prototype in six interactive sequences.">
+  <meta name="description" content="Answer is a student design project exploring how the number of suggestions shapes the choice of a restaurant or film.">
   <meta property="og:type" content="article"><meta property="og:site_name" content="William Shi">
   <meta property="og:title" content="Answer · Dinner and a movie — William Shi">
-  <meta property="og:description" content="Explore William Shi’s restaurant and film recommendation prototype in six interactive sequences.">
+  <meta property="og:description" content="Answer is a student design project exploring how the number of suggestions shapes the choice of a restaurant or film.">
   <meta property="og:url" content="https://jingshan-shi.com/enno.html">
   <meta property="og:image" content="https://jingshan-shi.com/assets/enno-03.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="harbour.css">
+  <link rel="stylesheet" href="/folio.css">
+  <link rel="stylesheet" href="/next.css">
 </head>
-<body class="interior-page case-page" data-case="enno" data-title-en="Answer · Dinner and a movie — William Shi" data-title-zh="Answer · 吃什么，看什么？ — 石京山">
+<body class="interior-page case-page" data-case="enno" data-title-en="Answer · Dinner and a movie — William Shi" data-title-zh="Answer · 餐厅与电影推荐 — 石京山">
 <a class="skip" href="#content" data-en="Skip to case study" data-zh="跳至案例正文">Skip to case study</a>
-<header class="masthead">
-  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
-  <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
-    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a class="career-link" href="experience.html#career" data-local-link="experience.html#career"><span data-en="Experience" data-zh="履历">Experience</span></a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
+<header class="site-head">
+  <a class="wordmark" href="./#top" data-local-link="./#top" aria-label="Jingshan “William” Shi home" data-aria-en="Jingshan “William” Shi home" data-aria-zh="石京山的首页">JS</a>
+  <nav id="mainmenu" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
+    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a>
+    <a href="./#career" data-local-link="./#career" data-en="Experience" data-zh="履历">Experience</a>
+    <a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a>
+    <a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
   </nav>
-  <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
+  <div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div>
+  <button class="languages" data-language aria-label="Switch to Chinese"><span>中</span><span aria-hidden="true">/</span><span>EN</span></button>
+  <button class="burger" aria-expanded="false" aria-controls="mainmenu" aria-label="Open menu"><img src="assets/menu.svg" alt=""></button>
 </header>
 <main id="content" class="case-main">
-  <a class="case-back" href="index.html?edit=all#work" data-local-link="index.html?edit=all#work"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
+  <a class="case-back" href="./?edit=all&amp;piece=enno#projects" data-local-link="./?edit=all&amp;piece=enno#projects"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
   <article class="answer-feature" id="answer" data-answer-player aria-labelledby="answer-title">
         <div class="answer-opening">
-          <p class="eyeline" data-en="Product lead &amp;nbsp; / &amp;nbsp; Prototype" data-zh="项目主导 &amp;nbsp; / &amp;nbsp; 交互原型">Product lead &nbsp; / &nbsp; Prototype</p>
+          <p class="eyeline" data-en="Dining and films　 /　 Prototype" data-zh="餐厅与电影推荐　 /　 交互原型">Dining and films　 /　 Prototype</p>
           <h1 id="answer-title" lang="en">Answer<em>.</em></h1>
-          <p class="answer-lead" data-en="At university I led the design of Answer. Before we ask what you like, we ask how much choosing you want to do." data-zh="本科时，我主导设计了 Answer。在问你喜欢什么之前，我想先知道，今天你愿意花多少心思做决定？">At university I led the design of Answer. Before we ask what you like, we ask how much choosing you want to do.</p>
+          <p class="answer-lead" data-en="Some people want a single suggestion for dinner or a film. Others prefer a shortlist. Answer lets them make that choice first." data-zh="选择餐厅或电影时，有人只需一项推荐，有人更愿意比较。Answer 让用户先决定推荐数量。">Some people want a single suggestion for dinner or a film. Others prefer a shortlist. Answer lets them make that choice first.</p>
         </div>
         <div class="answer-switches"></div>
         <div class="answer-studio">
@@ -53,37 +62,37 @@
         </div>
         <div class="answer-playback"></div>
         <div class="answer-links">
-          <a class="read-on" href="#dining-demo"><span data-en="Try your own dinner choices" data-zh="自己选一次餐厅">Try your own dinner choices</span><span aria-hidden="true">↓</span></a>
+          <a class="read-on" href="#dining-demo"><span data-en="Try dining options" data-zh="体验餐厅推荐">Try dining options</span><span aria-hidden="true">↓</span></a>
           <a class="read-on" href="https://js.design/v?i=KM63Du&amp;p=YE90lv-dKO&amp;f=FZkatoptnCOGQLp1FQVkB" target="_blank" rel="noreferrer"><span data-en="63 original screens" data-zh="63 张原始画板">63 original screens</span><span aria-hidden="true">↗</span></a>
         </div>
       </article>
   <section class="case-reading dining-room" id="dining-demo" aria-labelledby="dining-title">
     <div class="dining-intro">
-      <p class="eyebrow" data-en="Answer / Interactive study" data-zh="Answer / 站内试玩">Answer / Interactive study</p>
-      <h2 id="dining-title" data-en="Your table tonight." data-zh="今晚，选哪一家？">Your table tonight.</h2>
-      <p data-en="Try the dining decision with three New York restaurant cards from the original design. Your choices determine which cards appear." data-zh="这段试玩用了原稿里的三张纽约餐厅示例卡。选几家、想吃哪种菜，都会改变你的结果。">Try the dining decision with three New York restaurant cards from the original design. Your choices determine which cards appear.</p>
-      <a class="understated-link" href="https://js.design/v?i=KM63Du&amp;p=YE90lv-dKO&amp;f=FZkatoptnCOGQLp1FQVkB" target="_blank" rel="noreferrer"><span data-en="Browse the original screens" data-zh="前往即时设计">Browse the original screens</span><img src="assets/arrow-up-right.svg" width="18" height="18" alt=""></a>
+      <p class="eyebrow" data-en="Answer / Interactive demo" data-zh="Answer / 交互演示">Answer / Interactive demo</p>
+      <h2 id="dining-title" data-en="Choosing a restaurant." data-zh="一顿晚餐的选择。">Choosing a restaurant.</h2>
+      <p data-en="This demo uses three New York restaurants from the original prototype. The results reflect the number of suggestions and cuisines selected." data-zh="演示选取原型中的三家纽约餐厅。推荐数量和菜系偏好共同决定筛选结果。">This demo uses three New York restaurants from the original prototype. The results reflect the number of suggestions and cuisines selected.</p>
+      <a class="understated-link" href="https://js.design/v?i=KM63Du&amp;p=YE90lv-dKO&amp;f=FZkatoptnCOGQLp1FQVkB" target="_blank" rel="noreferrer"><span data-en="View the original screens" data-zh="查看即时设计原稿">View the original screens</span><img src="assets/arrow-up-right.svg" width="18" height="18" alt=""></a>
     </div>
     <div class="dining-trial" data-dining-trial hidden>
       <section data-dining-step="quantity" aria-labelledby="dining-quantity">
         <p class="dining-step-number" data-en="1 / 3 · Options" data-zh="1 / 3 · 数量">1 / 3 · Options</p>
-        <h3 id="dining-quantity" tabindex="-1" data-en="How many options?" data-zh="想看几家？">How many options?</h3>
+        <h3 id="dining-quantity" tabindex="-1" data-en="Number of suggestions" data-zh="推荐数量">Number of suggestions</h3>
         <div class="dining-quantities" role="radiogroup" aria-labelledby="dining-quantity">
-          <label><input class="visually-hidden" type="radio" name="dining-count" value="1" checked><strong aria-hidden="true">1</strong><span data-en="Choose one for me" data-zh="帮我选一家">Choose one for me</span></label>
+          <label><input class="visually-hidden" type="radio" name="dining-count" value="1" checked><strong aria-hidden="true">1</strong><span data-en="Suggest one" data-zh="推荐一家">Suggest one</span></label>
           <label><input class="visually-hidden" type="radio" name="dining-count" value="3"><strong aria-hidden="true">3</strong><span data-en="Compare up to three" data-zh="最多比较三家">Compare up to three</span></label>
         </div>
-        <div class="dining-actions"><button class="dining-next" type="button" data-dining-go="cuisines"><span data-en="Choose cuisines" data-zh="选菜系">Choose cuisines</span><span aria-hidden="true">→</span></button></div>
+        <div class="dining-actions"><button class="dining-next" type="button" data-dining-go="cuisines"><span data-en="Choose cuisines" data-zh="选择菜系">Choose cuisines</span><span aria-hidden="true">→</span></button></div>
       </section>
       <section data-dining-step="cuisines" aria-labelledby="dining-cuisines" hidden>
         <p class="dining-step-number" data-en="2 / 3 · Cuisine" data-zh="2 / 3 · 菜系">2 / 3 · Cuisine</p>
-        <h3 id="dining-cuisines" tabindex="-1" data-en="What sounds good?" data-zh="今天想吃什么？">What sounds good?</h3>
+        <h3 id="dining-cuisines" tabindex="-1" data-en="Cuisine preferences" data-zh="菜系偏好">Cuisine preferences</h3>
         <div class="dining-cuisines" role="group" aria-labelledby="dining-cuisines" aria-describedby="dining-cuisine-tip">
           <label><input type="checkbox" value="french"><span data-en="French" data-zh="法国菜">French</span></label>
           <label><input type="checkbox" value="italian"><span data-en="Italian" data-zh="意大利菜">Italian</span></label>
           <label><input type="checkbox" value="chinese"><span data-en="Chinese" data-zh="中餐">Chinese</span></label>
         </div>
-        <p class="dining-hint" id="dining-cuisine-tip" data-en="Choose any you like, or leave them open." data-zh="可以多选。没有偏好就直接看结果。">Choose any you like, or leave them open.</p>
-        <div class="dining-actions"><button class="dining-back" type="button" data-dining-go="quantity" data-en="Back" data-zh="上一步">Back</button><button class="dining-next" type="button" data-dining-go="result"><span data-en="Show my selection" data-zh="看结果">Show my selection</span><span aria-hidden="true">→</span></button></div>
+        <p class="dining-hint" id="dining-cuisine-tip" data-en="Select any number of cuisines, or leave all options open." data-zh="可多选，留空则不限菜系。">Select any number of cuisines, or leave all options open.</p>
+        <div class="dining-actions"><button class="dining-back" type="button" data-dining-go="quantity" data-en="Back" data-zh="上一步">Back</button><button class="dining-next" type="button" data-dining-go="result"><span data-en="View results" data-zh="查看结果">View results</span><span aria-hidden="true">→</span></button></div>
       </section>
       <section data-dining-step="result" aria-labelledby="dining-result" hidden>
         <p class="dining-step-number" data-en="3 / 3 · Selection" data-zh="3 / 3 · 结果">3 / 3 · Selection</p>
@@ -93,19 +102,30 @@
           <li data-cuisine="italian" data-single-example><strong lang="en">Nobo</strong><span data-en="Italian · Vegan" data-zh="意大利菜 · 纯素">Italian · Vegan</span></li>
           <li data-cuisine="chinese"><strong lang="en">Ding Dragon</strong><span data-en="Chinese · Lively" data-zh="中餐 · 热闹">Chinese · Lively</span></li>
         </ul>
-        <div class="dining-actions"><button class="dining-back" type="button" data-dining-go="cuisines" data-en="Edit cuisines" data-zh="改菜系">Edit cuisines</button><button class="dining-next" type="button" data-dining-restart data-en="Choose again" data-zh="重新选餐">Choose again</button></div>
+        <div class="dining-actions"><button class="dining-back" type="button" data-dining-go="cuisines" data-en="Edit cuisines" data-zh="调整菜系">Edit cuisines</button><button class="dining-next" type="button" data-dining-restart data-en="Start again" data-zh="重新选择">Start again</button></div>
       </section>
     </div>
   </section>
   <section class="case-reading">
-    <div><p class="eyebrow" data-en="Interaction design" data-zh="交互设计">Interaction design</p><h2 data-en="One choice or a shortlist?" data-zh="给一个答案，还是给一份短名单？">One choice or a shortlist?</h2></div>
-    <div><p data-en="Sometimes one suggestion is enough. Other times, comparing a few places is part of the fun. Asking for the number of options first lets the diner set the shape of the answer before picking a cuisine." data-zh="有时候只想有人帮忙选定一家，有时候又想在几家之间慢慢挑。把推荐数量放在菜系之前，用户可以先决定这次想花多少心思做比较。">Sometimes one suggestion is enough. Other times, comparing a few places is part of the fun. Asking for the number of options first lets the diner set the shape of the answer before picking a cuisine.</p><a class="understated-link" href="https://js.design/f/KM63Du?p=YE90lv-dKO" target="_blank" rel="noreferrer"><span data-en="Explore the original design file" data-zh="查看完整设计文件">Explore the original design file</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a>
-      <a class="understated-link" href="https://drive.google.com/file/d/13JvHc2L1JbwjWKGa_m_7OHvv1nM-cMQg/view" target="_blank" rel="noreferrer"><span data-en="Read the Answer business plan" data-zh="阅读 Answer 商业计划与产品报告">Read the Answer business plan</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div>
+    <div><p class="eyebrow" data-en="Undergraduate project · Design lead" data-zh="本科项目 · 交互设计主导">Undergraduate project · Design lead</p><h2 data-en="One suggestion or a shortlist." data-zh="一项推荐，或三个备选。">One suggestion or a shortlist.</h2></div>
+    <div><p data-en="Diners choose how many recommendations to see before selecting a cuisine. One path suggests a single restaurant. The other offers up to three to compare and filter." data-zh="在餐厅推荐中，用户先选数量，再选菜系。一条路径直接给出一家餐厅，另一条路径最多列出三家，供用户比较和筛选。">Diners choose how many recommendations to see before selecting a cuisine. One path suggests a single restaurant. The other offers up to three to compare and filter.</p><a class="understated-link" href="https://js.design/f/KM63Du?p=YE90lv-dKO" target="_blank" rel="noreferrer"><span data-en="Explore the original design file" data-zh="查看完整设计文件">Explore the original design file</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a>
+      <a class="understated-link" href="https://drive.google.com/file/d/13JvHc2L1JbwjWKGa_m_7OHvv1nM-cMQg/view" target="_blank" rel="noreferrer"><span data-en="Read the business plan and product report" data-zh="阅读商业计划与产品报告">Read the business plan and product report</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div>
   </section>
 </main>
-<footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="nyc.html" data-local-link="nyc.html"><span data-en="Next project · Finding a home in New York" data-zh="下一件作品 · 纽约选址">Next project · Finding a home in New York</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
-<script src="site-shell.js?v=closer2"></script>
+<footer class="case-end">
+  <a class="case-next" href="ideal-bag.html" data-local-link="ideal-bag.html" data-next="ideal-bag" aria-label="Next project · An ideal bag" data-aria-en="Next project · An ideal bag" data-aria-zh="下一件作品 · 下雨天的包">
+    <div class="next-label" id="next"><b data-zh="下一件作品" data-en="Next project">Next project</b><i>02 / 05</i></div>
+    <div class="next-name"><strong data-zh="下雨天的包" data-en="An ideal bag">An ideal bag</strong><small data-zh="产品设计" data-en="Product design">Product design</small></div>
+    <svg class="next-arrow" viewBox="0 0 72 28" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M1 14H69M56 1l13 13-13 13"/></svg>
+    <div class="next-print mount" aria-hidden="true"><img class="next-still" loading="lazy" decoding="async" src="assets/bag-original.webp" alt=""></div>
+  </a>
+  <span>© Jingshan “William” Shi</span>
+  <a class="end-gallery" href="./#projects" data-local-link="./#projects" data-zh="返回展厅" data-en="Back to gallery">Back to gallery</a>
+</footer>
+<script src="site-shell.js?v=harbour"></script>
 <script src="case-studies.js?v=closer2"></script>
 <script src="answer-player.js?v=3"></script>
+<script type="module" src="/src/folio/study.js"></script>
+<script type="module" src="/src/next.js"></script>
 </body>
 </html>

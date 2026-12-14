@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f4ed">
-  <title>The Lyft rider journey — William Shi</title><link rel="icon" href="data:,">
-  <script src="appearance.js?v=closer2"></script>
+  <title>Lyft AR Pickup Point — William Shi</title><link rel="icon" href="data:,">
+  <script src="appearance.js?v=harbour"></script>
   <link rel="preload" href="assets/baskervville-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="field-notes.css?v=type-20261204">
   <link rel="stylesheet" href="interior.css?v=type-20261204">
@@ -14,40 +14,76 @@
   <link rel="stylesheet" href="studio.css?v=type-20261204">
   <link rel="stylesheet" href="closer.css?v=closer2">
   <link rel="canonical" href="https://jingshan-shi.com/lyft-journey.html">
-  <meta name="description" content="Our team mapped the trip from booking to arrival. The difficult moment came between seeing the car on the map and finding it on the street, especially at a crowded venue or an unfamiliar airport.">
+  <meta name="description" content="A rider journey study and an AR pickup prototype for identifying the meeting point on a busy street.">
   <meta property="og:type" content="article"><meta property="og:site_name" content="William Shi">
-  <meta property="og:title" content="The Lyft rider journey — William Shi">
-  <meta property="og:description" content="Our team mapped the trip from booking to arrival. The difficult moment came between seeing the car on the map and finding it on the street, especially at a crowded venue or an unfamiliar airport.">
+  <meta property="og:title" content="Lyft AR Pickup Point — William Shi">
+  <meta property="og:description" content="A rider journey study and an AR pickup prototype for identifying the meeting point on a busy street.">
   <meta property="og:url" content="https://jingshan-shi.com/lyft-journey.html">
   <meta property="og:image" content="https://jingshan-shi.com/assets/lyft-journey.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="harbour.css">
+  <link rel="stylesheet" href="ride.css">
+  <link rel="stylesheet" href="/films.css">
+  <link rel="stylesheet" href="/next.css">
+  <link rel="stylesheet" href="/folio.css">
 </head>
-<body class="interior-page case-page" data-case="lyft-journey" data-title-en="The Lyft rider journey — William Shi" data-title-zh="Lyft 乘客旅程图 — 石京山">
+<body class="interior-page case-page" data-case="lyft-journey" data-title-en="Lyft AR Pickup Point — William Shi" data-title-zh="Lyft AR Pickup Point — 石京山">
 <a class="skip" href="#content" data-en="Skip to case study" data-zh="跳至案例正文">Skip to case study</a>
-<header class="masthead">
-  <a class="identity" href="./#top" data-local-link="./#top" aria-label="Jingshan William Shi home" data-aria-en="Jingshan William Shi home" data-aria-zh="石京山的首页"><span class="mark">W<span>.</span></span><span class="edition" data-en="Portfolio" data-zh="个人作品集">Portfolio</span></a>
-  <nav class="main-nav" id="main-navigation" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
-    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a><a href="./#about" data-local-link="./#about" data-en="About" data-zh="关于">About</a><a class="career-link" href="experience.html#career" data-local-link="experience.html#career"><span data-en="Experience" data-zh="履历">Experience</span></a><a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a><a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
+<header class="site-head">
+  <a class="wordmark" href="./#top" data-local-link="./#top" aria-label="Jingshan “William” Shi home" data-aria-en="Jingshan “William” Shi home" data-aria-zh="石京山的首页">JS</a>
+  <nav id="mainmenu" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
+    <a href="./#work" data-local-link="./#work" data-en="Work" data-zh="作品">Work</a>
+    <a href="./#career" data-local-link="./#career" data-en="Experience" data-zh="履历">Experience</a>
+    <a href="./#notes" data-local-link="./#notes" data-en="Photography" data-zh="摄影">Photography</a>
+    <a href="./#contact" data-local-link="./#contact" data-en="Contact" data-zh="联系">Contact</a>
   </nav>
-  <div class="header-controls"><div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div><button class="language" type="button" data-language aria-label="Switch to Chinese"><span class="lang-en">EN</span><span class="lang-zh">中文</span></button><button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-navigation"><img src="assets/menu.svg" alt="" width="24" height="24"></button></div>
+  <div class="theme-control"><button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Appearance: follow system" aria-expanded="false" aria-controls="theme-menu"><img data-theme-icon src="assets/theme-system.svg" width="22" height="22" alt=""></button><div class="theme-menu" id="theme-menu" role="group" aria-label="Color theme" hidden><button type="button" data-theme-choice="system" aria-pressed="true"><img src="assets/theme-system.svg" width="19" height="19" alt=""><span data-en="Follow system" data-zh="跟随系统">Follow system</span></button><button type="button" data-theme-choice="light" aria-pressed="false"><img src="assets/theme-light.svg" width="19" height="19" alt=""><span data-en="Light" data-zh="浅色">Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false"><img src="assets/theme-dark.svg" width="19" height="19" alt=""><span data-en="Dark" data-zh="深色">Dark</span></button></div></div>
+  <button class="languages" data-language aria-label="Switch to Chinese"><span>中</span><span aria-hidden="true">/</span><span>EN</span></button>
+  <button class="burger" aria-expanded="false" aria-controls="mainmenu" aria-label="Open menu"><img src="assets/menu.svg" alt=""></button>
 </header>
 <main id="content" class="case-main">
-  <a class="case-back" href="index.html?edit=all#work" data-local-link="index.html?edit=all#work"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
-  <section class="case-spread archive-spread">
+  <a class="case-back" href="./?edit=all&amp;piece=lyft-journey#projects" data-local-link="./?edit=all&amp;piece=lyft-journey#projects"><img src="assets/arrow-up-right.svg" width="16" height="16" alt=""><span data-en="Work index" data-zh="作品目录">Work index</span></a>
+  <div class="ride-track" role="region"></div>
+  <section class="case-spread archive-spread" id="original">
     <div class="case-text">
-      <p class="eyebrow" data-en="Lyft / Journey mapping" data-zh="Lyft / 用户旅程研究">Lyft / Journey mapping</p>
-      <h1 data-en="A ride in &lt;em&gt;five stages.&lt;/em&gt;" data-zh="一次乘车的&lt;em&gt;五个阶段。&lt;/em&gt;">A ride in <em>five stages.</em></h1>
-      <p class="case-intro" data-en="Our team mapped the trip from booking to arrival. The difficult moment came between seeing the car on the map and finding it on the street, especially at a crowded venue or an unfamiliar airport." data-zh="我们把一次乘车从下单到抵达画成一张图。其中一个情绪低点出现在会合前，在人多的场馆或陌生机场，屏幕上看得见车，抬头却很难认出来。">Our team mapped the trip from booking to arrival. The difficult moment came between seeing the car on the map and finding it on the street, especially at a crowded venue or an unfamiliar airport.</p>
+      <p class="eyebrow" data-en="01　 /　 Rider journey" data-zh="01　 /　 乘客旅程研究">01　 /　 Rider journey</p>
+      <h1 lang="en">Lyft AR <span>Pickup Point</span></h1><p class="case-line" data-en="A ride in five stages." data-zh="一次乘车的五个阶段。">A ride in five stages.</p>
+      <p class="case-intro" data-en="Our team mapped how riders felt from booking to arrival. A low point emerged just before pickup, when a car visible on the map was hard to identify at a busy venue or unfamiliar airport." data-zh="团队记录了乘客从叫车到抵达的情绪变化。会合前，乘客常能在地图上看到车辆，却难以在拥挤的场馆出口或陌生的机场辨认来车。">Our team mapped how riders felt from booking to arrival. A low point emerged just before pickup, when a car visible on the map was hard to identify at a busy venue or unfamiliar airport.</p>
       <a class="button case-action" href="assets/journey-map.png"><span data-en="Open the full-resolution map" data-zh="打开高清旅程图">Open the full-resolution map</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a>
     </div>
-    <figure class="study-figure"><div class="archive-plate journey-plate"><img src="assets/lyft-journey.webp" width="1680" height="548" alt="Detail of the five-stage map, showing actions, emotions and pain points" data-alt-en="Detail of the five-stage map, showing actions, emotions and pain points" data-alt-zh="五阶段旅程图局部，包含行为、情绪和痛点"></div><figcaption class="case-caption" data-en="The passenger journey · Actions, thoughts, emotions and possible improvements." data-zh="乘客旅程 · 每个阶段里的动作、想法、情绪和改进机会。">The passenger journey · Actions, thoughts, emotions and possible improvements.</figcaption></figure>
+    <figure class="study-figure"><div class="archive-plate journey-plate"><img src="assets/lyft-journey.webp" width="1680" height="548" alt="Detail of the five-stage map, showing actions, emotions and pain points" data-alt-en="Detail of the five-stage map, showing actions, emotions and pain points" data-alt-zh="五阶段旅程图局部，包含行为、情绪和痛点"></div><figcaption class="case-caption" data-en="Rider journey · Actions, thoughts, emotions and opportunities for improvement." data-zh="乘客旅程图 · 各阶段的行为、想法、情绪与改进机会。">Rider journey · Actions, thoughts, emotions and opportunities for improvement.</figcaption></figure>
   </section>
   <section class="case-reading archive-reading">
-    <div><p class="eyebrow" data-en="From the map" data-zh="从旅程图出发">From the map</p><h2 data-en="The moment of meeting." data-zh="从「等车」到「见到司机」。">The moment of meeting.</h2></div>
-    <div><p data-en="The map puts waiting for pickup and meeting the driver in separate columns. The first involves timing and communication. The second asks whether the rider can identify the correct car and safely approach it. That distinction informed the AR pickup study." data-zh="图里把「等车」和「见到司机」分成两段。等车时，乘客关心到达时间以及如何沟通；见面时，则要认出正确的车、确认司机身份，再走向车辆。AR 接驾原型就是从这段落差出发的。">The map puts waiting for pickup and meeting the driver in separate columns. The first involves timing and communication. The second asks whether the rider can identify the correct car and safely approach it. That distinction informed the AR pickup study.</p><div class="archive-sources"><a class="understated-link" href="lyft-ar.html" data-local-link="lyft-ar.html"><span data-en="See the AR pickup prototype" data-zh="对照 AR 接驾原型">See the AR pickup prototype</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a><a class="understated-link" href="https://www.canva.com/design/DAFvXjdhEIA/bAh9f8T-dHQv7OnIJyS4Yw/view" target="_blank" rel="noreferrer"><span data-en="View the original Canva board" data-zh="查看 Canva 原始画板">View the original Canva board</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div></div>
+    <div><p class="eyebrow" data-en="Journey study" data-zh="旅程观察">Journey study</p><h2 data-en="Waiting and meeting." data-zh="等车与会合。">Waiting and meeting.</h2></div>
+    <div><p data-en="While waiting, riders need an arrival estimate and a way to contact the driver. Once the car arrives, they need to identify it, verify the driver and find where to board. That shift informed the AR pickup prototype." data-zh="等车时，乘客关注车辆何时抵达、如何与司机联系。车辆抵达后，乘客需要辨认车辆、核对司机身份，并找到上车位置。这一变化引出了 AR 接驾原型。">While waiting, riders need an arrival estimate and a way to contact the driver. Once the car arrives, they need to identify it, verify the driver and find where to board. That shift informed the AR pickup prototype.</p><div class="archive-sources"><a class="understated-link" href="#pickup"><span data-en="View the AR pickup prototype" data-zh="查看 AR 接驾原型">View the AR pickup prototype</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a><a class="understated-link" href="https://www.canva.com/design/DAFvXjdhEIA/bAh9f8T-dHQv7OnIJyS4Yw/view" target="_blank" rel="noreferrer"><span data-en="View the original Canva board" data-zh="查看 Canva 原始画板">View the original Canva board</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div></div>
+  </section>
+  <section class="case-spread archive-spread" id="pickup">
+    <div class="case-text">
+      <p class="eyebrow" data-en="02　 /　 AR pickup" data-zh="02　 /　 AR 接驾原型">02　 /　 AR pickup</p>
+      <h2 class="case-line" data-en="From map to street." data-zh="从地图到街角。">From map to street.</h2>
+      <p class="case-intro" data-en="An address alone can be hard to locate in a crowded pickup area. Alongside the map, we designed a camera view that places the suggested pickup point in the street scene, with crossings and shopfronts as landmarks." data-zh="在繁忙的接驾区，仅凭地址很难辨认具体位置。我们为地图增加相机视图，将推荐接驾点叠加在街景中，方便乘客对照路口与店面。">An address alone can be hard to locate in a crowded pickup area. Alongside the map, we designed a camera view that places the suggested pickup point in the street scene, with crossings and shopfronts as landmarks.</p>
+      <a class="button case-action" data-film="lyft" aria-haspopup="dialog" href="https://youtu.be/08Axhp8f7EI" target="_blank" rel="noreferrer"><i aria-hidden="true" class="film-mark"></i><span data-en="Watch the concept film · 1:14" data-zh="观看概念短片 · 1 分 14 秒">Watch the concept film · 1:14</span></a>
+    </div>
+    <figure class="study-figure"><div class="archive-plate pickup-plate"><img src="assets/lyft-pickup.webp" width="1000" height="980" alt="Map pickup and AR street-view pickup shown side by side" data-alt-en="Map pickup and AR street-view pickup shown side by side" data-alt-zh="地图接驾与相机街景接驾两张原型并排展示"></div><figcaption class="case-caption" data-en="Confirming pickup · Map and AR views from the original storyboard." data-zh="确认接驾点 · 原型中的地图与 AR 街景视图。">Confirming pickup · Map and AR views from the original storyboard.</figcaption></figure>
+  </section>
+  <section class="case-reading archive-reading">
+    <div><p class="eyebrow" data-en="Prototype sequence" data-zh="原型流程">Prototype sequence</p><h2 data-en="Two views of one pickup point." data-zh="两种视图，同一处接驾点。">Two views of one pickup point.</h2></div>
+    <div><p data-en="The rider enters a destination, confirms the pickup point and shares a live location. The full storyboard shows both the map and AR paths through these steps." data-zh="乘客输入目的地，确认接驾点，再共享实时位置。完整流程图并列呈现地图与 AR 街景两种操作路径。">The rider enters a destination, confirms the pickup point and shares a live location. The full storyboard shows both the map and AR paths through these steps.</p><a class="archive-study-image" href="assets/lyft-navigation.webp"><img src="assets/lyft-navigation.webp" width="2400" height="1604" alt="Original sequence of mobile pickup screens" data-alt-en="Original sequence of mobile pickup screens" data-alt-zh="原始手机接驾流程的多张画板" loading="lazy"></a><div class="archive-sources"><a class="understated-link" href="assets/lyft-navigation.webp"><span data-en="Open the full storyboard" data-zh="打开完整原型图">Open the full storyboard</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a><a class="understated-link" href="#original"><span data-en="Read the rider journey" data-zh="查看乘客旅程图">Read the rider journey</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></div></div>
   </section>
 </main>
-<footer class="case-end"><span>© Jingshan “William” Shi</span><a class="case-next" href="job-search.html" data-local-link="job-search.html"><span data-en="Next project · ENNO" data-zh="下一件作品 · ENNO 求职原型">Next project · ENNO</span><img src="assets/arrow-up-right.svg" width="19" height="19" alt=""></a></footer>
-<script src="site-shell.js?v=closer2"></script>
+<footer class="case-end">
+  <a class="case-next" href="nyc.html" data-local-link="nyc.html" data-next="nyc" aria-label="Next project · Where to live in NYC" data-aria-en="Next project · Where to live in NYC" data-aria-zh="下一件作品 · 在纽约，住哪里？">
+    <div class="next-label" id="next"><b data-zh="下一件作品" data-en="Next project">Next project</b><i>05 / 05</i></div>
+    <div class="next-name"><strong data-zh="在纽约，住哪里？" data-en="Where to live in NYC">Where to live in NYC</strong><small data-zh="城市数据" data-en="Urban data">Urban data</small></div>
+    <svg class="next-arrow" viewBox="0 0 72 28" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M1 14H69M56 1l13 13-13 13"/></svg>
+    <div class="next-print mount" aria-hidden="true"><img class="next-still" loading="lazy" decoding="async" src="assets/analytics-map.png" alt=""></div>
+  </a>
+  <span>© Jingshan “William” Shi</span>
+  <a class="end-gallery" href="./#projects" data-local-link="./#projects" data-zh="返回展厅" data-en="Back to gallery">Back to gallery</a>
+</footer>
+<script src="site-shell.js?v=harbour"></script>
+<script type="module" src="/src/lyft/ride.js"></script>
+<script type="module" src="/src/next.js"></script>
 </body>
 </html>

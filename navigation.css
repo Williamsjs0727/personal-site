@@ -1,0 +1,59 @@
+.site-head{
+  position:fixed;top:0;inset-inline:0;height:var(--head);padding:0 var(--margin);
+  z-index:10;color:var(--pearl);display:flex;align-items:center;gap:3.3vw;
+  font:500 clamp(15px,1.15vw,23px)/1.5 var(--serif);letter-spacing:.125em;
+  transition:color .25s,background .3s;
+}
+.site-head:lang(en){letter-spacing:.025em}
+.site-head.solid{background:#151723c7;backdrop-filter:blur(14px)}
+.site-head.on-paper{color:#102e1b}
+.site-head.on-paper.solid{background:#f9f5e7e6}
+.site-head:not(.on-paper){text-shadow:0 1px 7px #11132470}
+.site-head nav{display:flex;gap:3.45vw;align-items:center}
+.site-head nav a,.languages,.burger{display:inline-flex;align-items:center;min-height:44px}
+.site-head nav a{position:relative}
+.site-head nav a::after{
+  content:"";position:absolute;bottom:4px;left:0;width:100%;border-bottom:1px solid;transform-origin:left;
+  transform:scaleX(0);transition:transform .26s ease-out
+}
+.site-head nav a:hover::after{transform:scaleX(1)}
+.wordmark{margin-right:auto;font:italic 500 clamp(38px,3vw,57px)/1 var(--serif);letter-spacing:-.075em}
+.languages{gap:.53em;letter-spacing:.06em;font-size:.93em;text-shadow:inherit}
+.languages span{opacity:.84}
+.languages .active{font-weight:650;opacity:1}
+.burger{display:none}
+@media(max-width:760px){
+ .site-head{gap:21px;font-size:15px}.site-head .wordmark{font-size:34px}
+ .site-head nav{display:none}
+ .site-head.open nav{position:absolute;display:flex;align-items:start;flex-direction:column;inset:100% 0 auto;background:#171925f7;padding:1em var(--margin) 2em;gap:.3em;font-size:20px;color:var(--pearl)}
+ .site-head.open{background:#171925f7;color:var(--pearl)}
+ .burger{display:flex;position:relative}
+ .burger::after{content:"";position:absolute;inset:0 -13px 0 -7px}
+ .burger img{width:24px}
+ .site-head.open nav{max-height:calc(100svh - var(--head));overflow-y:auto;overscroll-behavior:contain}
+ .site-head.open nav a{min-width:44px;flex-shrink:0}
+ .site-head:not(.on-paper) .burger img,.site-head.open .burger img{filter:invert(1)}
+}
+
+.site-head button{padding:0;background:none;font:inherit;letter-spacing:inherit}
+.site-head .languages{font-size:.93em;letter-spacing:.06em}
+@media(max-height:535px) and (orientation:landscape){.site-head .wordmark{font-size:32px}}
+.site-head .theme-control{position:relative;flex-shrink:0;margin-right:calc(4px - 2.5vw)}
+.site-head .theme-toggle{display:grid;place-items:center;background:none;color:inherit;border:0;min-width:44px;min-height:44px}
+.site-head .theme-toggle img{width:20px;height:20px;filter:none;transition:transform .35s}
+.site-head .theme-toggle:hover img{transform:rotate(-12deg)}
+.site-head:not(.on-paper) .theme-toggle img,.site-head.open .theme-toggle img,html[data-theme=dark] .site-head .theme-toggle img{filter:invert(1)}
+.site-head .theme-menu{position:absolute;z-index:11;top:calc(100% + 6px);right:0;min-width:170px;padding:7px;background:#faf6ecfa;color:#12291f;border-radius:3px;border:1px solid #12291f1c;box-shadow:0 10px 36px #0002;text-shadow:none}
+.site-head .theme-menu[hidden]{display:none}
+.site-head .theme-menu button{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:0 13px;letter-spacing:.035em;text-align:left;font:400 14px/1.4 var(--sans);color:inherit}
+.site-head .theme-menu img{width:18px;height:18px;filter:none}
+.site-head .theme-menu button:hover,.site-head .theme-menu button[aria-pressed=true]{background:#20342a0e}
+.site-head .theme-menu button[aria-pressed=true]::after{content:'';width:5px;height:5px;background:#b94a26;border-radius:50%;margin-left:auto}
+html[data-theme=dark] .site-head .theme-menu{background:#1c1f2bfb;color:var(--pearl);border-color:#ffffff24}
+html[data-theme=dark] .site-head .theme-menu img{filter:invert(1)}
+html[data-theme=dark] .site-head .theme-menu button[aria-pressed=true]::after{background:var(--peach)}
+html[data-theme=dark] .site-head .theme-menu button:is(:hover,[aria-pressed=true]){background:#fff1}
+html[data-theme=dark] .site-head.on-paper{color:var(--pearl)}
+html[data-theme=dark] .site-head.on-paper.solid{background:#171923ea}
+html[data-theme=dark] .site-head .burger img{filter:invert(1)}
+@media(max-width:760px){.site-head .theme-control{margin-right:-8px}.site-head .theme-menu{right:-70px}}

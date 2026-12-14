@@ -425,31 +425,6 @@ body .masthead .theme-toggle img { width:20px; }
 .dining-trial,.case-page .archive-plate { border-radius:16px; }
 .dining-actions .dining-next,.dining-cuisines label,.dining-quantities label { border-radius:16px; }
 .case-page .case-action { border-radius:28px; }
-.case-page .commute { align-items:start; }
-.commute .eyeline { margin:0 0 1.5em; }
-.commute h2 + p { margin-top:20px; max-width:40ch; }
-.carry-study { min-width:0; border:0; margin:0; padding:0; position:relative; }
-.carry-study input { bottom:90px; left:50%; }
-.carry-plate { background:linear-gradient(132deg,#edece6,#dadbd5 78%,#c5ccc9); border:1px solid #fff6; border-radius:16px; }
-.carry-plate svg { display:block; width:100%; height:auto; }
-.carry-plate :is(.commute-pc,.commute-cam) { transform:translateY(155px); opacity:0; transition:transform .5s var(--flow),opacity .25s; }
-.carry-plate :is(.short-handle,.rear-handle) { transform-origin:322px 204px; transition:transform .34s var(--flow); }
-.carry-plate .shoulder { opacity:0; transition:opacity .34s var(--flow); }
-#carry-computer:checked ~ .carry-plate .commute-pc,#carry-camera:checked ~ .carry-plate .commute-cam {
-  transform:translateY(0); opacity:1; transition-delay:.1s;
-}
-#carry-camera:checked ~ .carry-plate .shoulder { opacity:1; }
-#carry-hand:not(:checked) ~ .carry-plate :is(.short-handle,.rear-handle) { transform:scaleY(-.84); }
-.carry-plate .rear-handle { transform-origin:329px 184px; }
-.carry-controls { display:flex; gap:clamp(18px,2.5vw,42px); border-bottom:1px solid var(--line); }
-.carry-controls label { padding:14px 0; cursor:pointer; font:600 14px/1.45 var(--sans); color:var(--muted); }
-.carry-questions p { display:none; padding-top:16px; }
-#carry-hand:checked ~ .carry-questions p:first-child,#carry-computer:checked ~ .carry-questions p:nth-child(2),#carry-camera:checked ~ .carry-questions p:last-child { display:block; }
-#carry-hand:checked ~ .carry-controls [for="carry-hand"],#carry-computer:checked ~ .carry-controls [for="carry-computer"],#carry-camera:checked ~ .carry-controls [for="carry-camera"] { box-shadow:0 1px currentColor; color:var(--ink); }
-#carry-hand:focus-visible ~ .carry-controls [for="carry-hand"],#carry-computer:focus-visible ~ .carry-controls [for="carry-computer"],#carry-camera:focus-visible ~ .carry-controls [for="carry-camera"] { outline:2px solid var(--focus); }
-@media (prefers-reduced-motion:reduce) {
-  .carry-plate g { transition:none !important; }
-}
 @media (min-width:761px) and (max-aspect-ratio: 6/5) {
   .room-portrait { left:55%; height:67%; }
   .room-object .room-plaque { left:56%; top:91%; }

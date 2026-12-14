@@ -1,0 +1,1 @@
+import{s as o}from"../../assets/dome-CV6C6PZA.js";import"../../assets/walk-CeZPn7mM.js";import"../../assets/player-DJFvIOdZ.js";import"../../assets/path-D1otJsHz.js";for(const e of document.querySelectorAll("[data-film]"))e.addEventListener("click",t=>{t.metaKey||t.altKey||t.ctrlKey||t.shiftKey||(t.preventDefault(),o(e.dataset.film,document.querySelector(".model-image")))});

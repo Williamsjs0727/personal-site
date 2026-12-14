@@ -1,0 +1,83 @@
+html[data-screening]{overflow:hidden;overscroll-behavior:none}
+dialog.screening{
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;margin:0;border:none;overflow:hidden;isolation:isolate;overscroll-behavior:contain;
+  background:none;color:#fffaf3;font:500 clamp(13px,1.04vw,20px)/1.45 var(--sans);
+  color-scheme:dark;--shade:0;--film-ui:0;--image:0
+}
+dialog.screening::backdrop{background:transparent}
+.screening [hidden]{display:none!important}
+.screening .film-dark{
+  position:absolute;inset:0;opacity:var(--shade);
+  background:radial-gradient(ellipse at center,#423637,#1c1c28 70%,#101117)
+}
+.screening .film-model{
+  position:absolute;inset:0;width:100%;height:100%;z-index:2;
+  pointer-events:none;transform-origin:0 0
+}
+.roof-film .film-model{filter:brightness(calc(1 - .76 * var(--shade))) saturate(.85)}
+.street-film .film-model{
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),
+    linear-gradient(0deg,transparent,#000 9%,#000 90%,transparent);mask-composite:intersect
+}
+.screening .film-screen{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:var(--film-w);height:var(--film-h);z-index:1;opacity:var(--image);
+  background:#07070b;color:#fffaf3
+}
+.street-film .film-screen{opacity:0}
+.screening.at-screen .film-screen,.screening.flat-screen .film-screen{z-index:3;opacity:var(--image)}
+.screening.flat-screen .film-model{display:none}
+.screening :is(video,iframe,.film-network){display:block;border:0;background:#060709;width:100%;height:100%;max-width:none;object-fit:contain}
+.screening .film-problem{position:absolute;inset:0;display:grid;place-items:center;background:#191922;padding:20px;text-align:center}
+.screening .film-heading,.screening .film-notes{
+  position:absolute;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  left:var(--gutter);right:var(--gutter);text-shadow:0 1px 6px #151219b0
+}
+.screening .film-heading{top:max(1.8vh,env(safe-area-inset-top))}
+.screening .film-heading span{
+  font:italic 500 clamp(23px,2.1vw,44px)/1.05 var(--serif);letter-spacing:-.035em;opacity:var(--film-ui)
+}
+.screening .film-notes{bottom:max(2.1vh,env(safe-area-inset-bottom));opacity:var(--film-ui)}
+.screening .film-list{display:flex;gap:clamp(16px,2vw,42px)}
+.screening :is(button,a),.screening .film-list span{
+  display:inline-flex;align-items:center;justify-content:center;gap:.75em;
+  min-height:44px;white-space:nowrap;font:inherit;color:inherit;letter-spacing:.045em;
+  border:0;background:transparent;padding:0;margin:0;
+  text-decoration:none;text-shadow:inherit;font-variant-numeric:tabular-nums
+}
+.screening .film-list button[aria-pressed=true],.screening .film-list span{color:#ffc29c}
+.screening .film-list :is(button[aria-pressed=true],span):before{
+  content:'';width:6px;height:6px;border-radius:50%;background:currentColor
+}
+.screening .film-exit i{height:9px;width:9px;border:solid currentColor;border-width:0 0 1.4px 1.4px;transform:rotate(45deg)}
+.screening .film-source{font-size:.92em;letter-spacing:0}
+.screening :is(button,a):hover,.screening .film-help{color:#ffc29c}
+.screening :focus-visible{outline:2px solid #ffd3ac;outline-offset:3px}
+@media(max-width:570px){
+  .screening .film-heading,.screening .film-notes{left:4.4vw;right:4.4vw}
+  .screening .film-heading span{font-size:clamp(18px,5.3vw,26px)}
+  .screening .film-notes{font-size:12px;flex-wrap:wrap;row-gap:0}
+  .screening .film-list{gap:14px}
+  .screening .film-notes button{letter-spacing:.015em;gap:6px}
+}
+@media(max-height:520px){
+  .screening .film-heading{top:0}
+  .screening .film-notes{bottom:0}
+  .screening .film-heading span{font-size:20px}
+}
+.case-page .case-action{vertical-align:middle}
+.film-mark{
+  display:inline-block;position:relative;width:1.55em;height:1.55em;
+  border:1px solid currentColor;border-radius:50%;flex:none;box-sizing:border-box
+}
+.film-mark::after{
+  content:'';position:absolute;left:52%;top:50%;transform:translate(-40%,-50%);
+  width:0;height:0;border-block:.29em solid transparent;border-left:.43em solid currentColor
+}
+
+.screening .film-screen:has(.film-network:not([hidden])){min-height:200px}
+.screening .film-source{white-space:normal}
+@media(min-aspect-ratio:23/20) and (max-width:940px){
+  .canopy-film{right:var(--margin)}
+}

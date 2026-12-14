@@ -35,8 +35,8 @@
     const shown = count === 1 && matches.includes(singleExample) ? [singleExample] : matches.slice(0, count);
     for (const card of cards) card.hidden = !shown.includes(card);
     const zh = document.documentElement.lang === 'zh';
-    resultTitle.textContent = zh ? '今晚的选择 · ' + shown.length + ' 家'
-      : shown.length === 1 ? 'Your table for tonight.' : 'Your shortlist of ' + shown.length + '.';
+    resultTitle.textContent = zh ? '推荐结果 · ' + shown.length + ' 家'
+      : shown.length === 1 ? 'One recommendation' : shown.length + ' recommendations';
   }
 
   function show(step, focus = true) {
