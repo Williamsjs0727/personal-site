@@ -1,1 +1,1 @@
-import"../../assets/preload-helper-ckwbz45p.js";import"../../assets/gesture-D3Siq4c0.js";import{m as p}from"../../assets/tour-ufTMVh-D.js";export{p as mount};
+import"../../assets/preload-helper-ckwbz45p.js";import"../../assets/camera-B_o9zwCn.js";import{m as p}from"../../assets/tour-C1J2f9vJ.js";export{p as mount};
