@@ -2,7 +2,7 @@
 // The application sends a request down to compute. Output travels back up.
 export const phases = [
   {layer:1, duration:3000, direction:'power', zh:'持续供能　·　数据中心 → GPU 服务器', en:'Power supply　·　Data centre → GPU servers'},
-  {layer:4, duration:3000, direction:'send', zh:'发起请求　·　AI 应用 → 模型 API', en:'Request　·　Application → Model API'},
+  {layer:4, duration:3000, direction:'send', zh:'整理输入　·　AI 应用', en:'Prepare input　·　Application'},
   {layer:3, duration:3300, direction:'down', zh:'请求下行　·　AI 应用 → 模型服务', en:'Request　·　Application → Model service'},
   {layer:2, duration:3600, direction:'down', zh:'请求下行　·　模型服务 → GPU 集群', en:'Request　·　Model service → GPUs'},
   {layer:3, duration:3200, direction:'up', zh:'结果上行　·　GPU 集群 → 模型服务', en:'Response　·　GPUs → Model service'},
@@ -20,6 +20,59 @@ export function sample(ms) {
   const phase=phases[i]
   const progress=clamp(ms/phase.duration)
   return {...phase,i,progress}
+}
+
+// Each of the six equal-width controls represents its own duration.
+export function timeOnStrip(fraction){
+  const position=clamp(fraction)*phases.length
+  const i=Math.min(phases.length-1,Math.floor(position))
+  return timeAt(i,position-i)
+}
+
+export function bindTimeline(strip,seek){
+  // A tap still visits a single step. A horizontal drag on the same strip
+  // seeks continuously. Let the browser keep vertical scrolling and zoom.
+  let drag=null,pending=0,suppressClick=false
+  function scrub(){
+    pending=0
+    if(drag?.active)seek(timeOnStrip((drag.x-drag.left)/drag.width),'scrub')
+  }
+  strip.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!e.isPrimary)return
+    suppressClick=false
+    const {left,width}=strip.getBoundingClientRect()
+    drag={start:e.clientX,y:e.clientY,id:e.pointerId,left,width}
+  })
+  strip.addEventListener('pointermove',e=>{
+    if(drag?.id!==e.pointerId)return
+    if(!drag.active){
+      const dx=Math.abs(e.clientX-drag.start),dy=Math.abs(e.clientY-drag.y)
+      if(dy>6&&dy>dx){drag=null;return}
+      if(dx<6)return
+      strip.setPointerCapture(e.pointerId)
+      drag.active=suppressClick=true
+      strip.dataset.seeking=''
+    }
+    drag.x=e.clientX
+    if(!pending)pending=requestAnimationFrame(scrub)
+  })
+  function release(e){
+    // On touch, transferring implicit capture from a child button to the
+    // strip fires a bubbling loss on that button. The drag is still active.
+    if(e.type==='lostpointercapture'&&e.target!==strip)return
+    if(e.pointerId!==drag?.id)return
+    cancelAnimationFrame(pending)
+    pending=0
+    if(e.type==='pointerup'&&drag.active){drag.x=e.clientX;scrub()}
+    delete strip.dataset.seeking
+    drag=null
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])strip.addEventListener(type,release)
+  strip.addEventListener('pointerleave',()=>{if(!drag?.active)drag=null})
+  strip.addEventListener('click',e=>{
+    if(suppressClick&&e.detail){e.preventDefault();e.stopPropagation()}
+    suppressClick=false
+  },true)
 }
 
 function install(diagram) {
@@ -192,6 +245,7 @@ function install(diagram) {
   prev.addEventListener('click',()=>select(current-1))
   next.addEventListener('click',()=>select(current+1))
   steps.forEach((step,i)=>step.addEventListener('click',()=>select(i)))
+  bindTimeline(one('.stack-progress'),seek)
   labels.forEach(button=>{
     const layer=Number(button.dataset.layer)
     const plane=one('[data-plane="'+layer+'"]')
@@ -226,6 +280,12 @@ if(typeof document!=='undefined'){
     // Browser scroll restoration runs before the lazy scene is ready. Reserve
     // its native scroll range so a reload partway through the film stays there.
     const navigation=performance.getEntriesByType('navigation')[0]?.type
+    // Installing the controls collapses the six static captions. Realign
+    // a direct record link once, leaving history restoration untouched.
+    if(navigation==='navigate'){
+      const record=document.querySelector('.rotation-record:target:not(#idc)')
+      if(record)record.scrollIntoView({behavior:'instant'})
+    }
     if((navigation==='reload'||navigation==='back_forward')&&'WebGL2RenderingContext' in window)
       track.classList.add('restore-walk')
     // The original player remains usable even without WebGL or the tour bundle.
