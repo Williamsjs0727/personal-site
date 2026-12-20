@@ -17,3 +17,7 @@ Then open `http://localhost:4173/index.html`.
 ## Editing online
 
 For browser-based editing, make changes in the GitHub repository, commit them to `main`, and wait for the Vercel deployment to complete. The site is plain HTML, CSS, JavaScript, and local assets, with no build step required.
+
+## Analytics
+
+See [portfolio analytics](ANALYTICS.md) for the optional Umami build configuration and event definitions.

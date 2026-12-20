@@ -1,4 +1,4 @@
-import { cp, lstat, mkdir, readdir, rm, stat } from 'node:fs/promises';
+import { cp, lstat, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -212,11 +212,34 @@ async function copyInput(relativePath) {
   await cp(source, resolve(outputRoot, relativePath), { force: true, verbatimSymlinks: true });
 }
 
+const analyticsPages = new Set([
+  'index.html', 'domie.html', 'enno.html', 'ideal-bag.html', 'job-search.html',
+  'lyft-journey.html', 'nyc.html', 'experience.html', 'experience-cmi.html', 'photography.html'
+]);
+const configPath = resolve(siteRoot, 'umami-site.json');
+await assertInput(configPath);
+const { websiteId } = JSON.parse(await readFile(configPath, 'utf8'));
+if (typeof websiteId !== 'string' || (websiteId !== '' &&
+    !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(websiteId))) {
+  throw new Error('umami-site.json requires a public Umami website UUID v4 or an empty websiteId');
+}
+if (websiteId) await assertInput(resolve(siteRoot, 'portfolio-analytics.js'));
+
 await assertRegularTree(resolve(siteRoot, 'assets'));
 await rm(outputRoot, { recursive: true, force: true });
 await mkdir(outputRoot, { recursive: true });
 await Promise.all(runtimeFiles.map(copyInput));
 await mkdir(resolve(outputRoot, 'assets'), { recursive: true });
 await Promise.all(runtimeAssets.map(copyInput));
+if (websiteId) {
+  await copyInput('portfolio-analytics.js');
+  for (const page of analyticsPages) {
+    const destination = resolve(outputRoot, page);
+    const html = await readFile(destination, 'utf8');
+    if (!html.includes('</head>')) throw new Error(`Analytics insertion point missing in ${page}`);
+    await writeFile(destination, html.replace('</head>',
+      `  <script defer src="/portfolio-analytics.js" data-website-id="${websiteId}"></script>\n</head>`));
+  }
+}
 
 console.log(`Built ${runtimeFiles.length} runtime files and ${runtimeAssets.length} assets into ${relative(siteRoot, outputRoot)}/`);

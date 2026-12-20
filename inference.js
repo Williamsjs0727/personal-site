@@ -92,6 +92,30 @@ function install(diagram) {
   const attr=(el,name,value)=>el.setAttribute(name,String(value))
   let elapsed=0, started=0, raf=0, playing=false, current=null, distance=0,renderer=null
   const pad=n=>String(n).padStart(2,'0')
+  const demoProgress = new Map()
+  function observeDemo(mode, step, ended = false) {
+    let progress = demoProgress.get(mode)
+    if (progress?.last === step && !ended) return
+    const signal = (kind, detail = {}) => diagram.dispatchEvent(new CustomEvent('portfolio:idc', {
+      bubbles: true, detail: {kind, mode, ...detail},
+    }))
+    if (!progress || (progress.completed && step === 1 && progress.last !== 1)) {
+      progress = {steps: new Set(), completed: false, last: 0}
+      demoProgress.set(mode, progress)
+      signal('start')
+    }
+    progress.last = step
+    if (!progress.steps.has(step)) {
+      progress.steps.add(step)
+      signal('step', {step})
+    }
+    const atEnd = mode === 'manual' ? step === phases.length : ended
+    const complete = atEnd && (mode === 'autoplay' || progress.steps.size === phases.length)
+    if (complete && !progress.completed) {
+      progress.completed = true
+      signal('complete', {outcome: mode === 'autoplay' ? 'end' : 'sequence'})
+    }
+  }
 
   function controls(){
     const zh=document.documentElement.lang==='zh'
@@ -206,6 +230,7 @@ function install(diagram) {
   function tick(){
     elapsed=now()
     render('tick')
+    observeDemo('autoplay', current + 1, elapsed === lengthMs)
     if(elapsed<lengthMs)raf=requestAnimationFrame(tick)
     else{playing=false;controls()}
   }
@@ -223,6 +248,8 @@ function install(diagram) {
     playing=false
     elapsed=Math.max(0,Math.min(lengthMs,ms))
     render(source)
+    if (source === 'step' || source === 'scrub') observeDemo('manual', current + 1)
+    else if (elapsed > 0) observeDemo('scroll', current + 1, elapsed === lengthMs)
     if(update||elapsed===0||elapsed===lengthMs||source==='step')controls()
   }
   function select(i){
@@ -232,6 +259,7 @@ function install(diagram) {
   play.addEventListener('click',()=>{
     if(playing){pause();return}
     if(elapsed>=lengthMs)elapsed=0
+    if(demoProgress.get('autoplay')?.completed)demoProgress.delete('autoplay')
     const box=diagram.getBoundingClientRect()
     const header=document.querySelector('.site-head').offsetHeight
     if(!diagram.closest('.depth-ready') && (box.top<header-1 || box.bottom>innerHeight+1)){
